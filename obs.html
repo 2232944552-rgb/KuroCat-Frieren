@@ -137,19 +137,33 @@
         background: rgba(255, 86, 86, 0.28);
         color: #ff9c9c;
       }
-      /* 多会话气泡栈：容器负责定位，子气泡按会话顺序竖向排列 */
+      /* 多会话气泡栈：以猫头/贴边猫头上方为底锚，新增任务向上堆叠，避免遮挡猫咪 */
       .agent-bubble-stack {
         position: fixed;
-        top: 8px;
+        bottom: var(--agent-bubble-bottom, calc(100vh - 56px));
         left: 50%;
         transform: translateX(-50%);
         display: flex;
-        flex-direction: column;
+        flex-direction: column-reverse;
         align-items: center;
         gap: 4px;
         max-width: 88vw;
         pointer-events: none;
         z-index: 50;
+      }
+      .agent-bubble-stack[data-peek='left'] {
+        left: 6px;
+        right: auto;
+        transform: none;
+        align-items: flex-start;
+        max-width: calc(100vw - 12px);
+      }
+      .agent-bubble-stack[data-peek='right'] {
+        left: auto;
+        right: 6px;
+        transform: none;
+        align-items: flex-end;
+        max-width: calc(100vw - 12px);
       }
       .agent-bubble-stack.hidden {
         display: none;
@@ -176,9 +190,45 @@
         z-index: 50;
       }
       .agent-bubble-text {
+        min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+      }
+      @media (max-width: 340px) {
+        .agent-bubble-stack {
+          max-width: calc(100vw - 12px);
+          gap: 4px;
+        }
+        .agent-bubble {
+          max-width: 100%;
+          padding: 4.5px 10px;
+          border-radius: 14px;
+          font-size: 11.5px;
+          line-height: 1.32;
+          white-space: normal;
+          text-align: center;
+        }
+        .agent-bubble-text {
+          white-space: normal;
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 3;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+        }
+      }
+      @media (max-width: 220px) {
+        .agent-bubble-stack {
+          max-width: calc(100vw - 6px);
+          gap: 3px;
+        }
+        .agent-bubble {
+          padding: 3.5px 8px;
+          border-radius: 12px;
+          font-size: 10.5px;
+          line-height: 1.26;
+        }
       }
       .agent-bubble.leaving {
         opacity: 0;

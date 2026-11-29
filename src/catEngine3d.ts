@@ -34,6 +34,8 @@ import {
   smoothstep,
   type GamepadInputState,
 } from './keyboard3d';
+import type { CatNameTagConfig } from './catNameTag';
+import { CatNameTag3D } from './catNameTag3d';
 
 export type CollarColorId = 'none' | 'red' | 'blue' | 'pink' | 'green';
 
@@ -985,6 +987,7 @@ export class KuroCatEngine3D {
   private readonly bellGroup = new THREE.Group();
   private readonly collarY = 1.32;
   private readonly collarR: number;
+  private readonly nameTag3d: CatNameTag3D;
 
   private readonly ears: Array<{ group: THREE.Group; mesh: THREE.Mesh; s: -1 | 1; tilt: number }> = [];
   private readonly eyes: Array<{
@@ -1563,6 +1566,10 @@ export class KuroCatEngine3D {
     this.collarGroup.add(this.bellGroup);
     this.collarGroup.visible = false;
     this.catRoot.add(this.collarGroup);
+
+    // 3b) Optional Customizable 3D Cat Collar Name Tag
+    this.nameTag3d = new CatNameTag3D(this.collarR);
+    this.catRoot.add(this.nameTag3d.collarTagRoot);
 
     // 4) Head Mount (tracks exact head center y=HEAD_CY inside continuous body mesh!)
     this.headMount.position.set(0, HEAD_CY, 0);
@@ -2715,8 +2722,13 @@ export class KuroCatEngine3D {
     const parent = this.canvas.parentElement;
     const w = Math.max(1, parent ? parent.clientWidth : this.canvas.clientWidth || 640);
     const h = Math.max(1, parent ? parent.clientHeight : this.canvas.clientHeight || 420);
+    const targetDpr = Math.min(1.5, window.devicePixelRatio || 1);
+    const dprChanged = Math.abs(this.renderer.getPixelRatio() - targetDpr) > 1e-3;
+    if (dprChanged) this.renderer.setPixelRatio(targetDpr);
     this.renderer.getSize(this.viewportSize);
-    if (w !== this.viewportSize.x || h !== this.viewportSize.y) this.renderer.setSize(w, h, false);
+    if (dprChanged || w !== this.viewportSize.x || h !== this.viewportSize.y) {
+      this.renderer.setSize(w, h, false);
+    }
     const g = this.desktopStage?.geometry;
     if (g) {
       // Extend the original frustum beyond the desk. Its original pixels and
@@ -2766,7 +2778,15 @@ export class KuroCatEngine3D {
   }
 
   public setGameActive(active: boolean): void {
-    this.gameActive = Boolean(active);
+    const next = Boolean(active);
+    if (this.gameActive === next) return;
+    this.gameActive = next;
+    if (!next && !this.disposed && this.idleTimer !== null && !this.isIdlePacing) {
+      window.clearTimeout(this.idleTimer);
+      this.idleTimer = null;
+      this.nextActiveFrameMs = 0;
+      this.rafId = requestAnimationFrame(this.renderFrame);
+    }
   }
 
   public setFpsCap(cap: number): void {
@@ -2792,6 +2812,7 @@ export class KuroCatEngine3D {
     this.cancelHandover();
     this.canvas.removeEventListener('webglcontextrestored', this.handleContextRestored);
     this.stop();
+    this.nameTag3d.dispose();
     this.desk.dispose();
     this.scene.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
@@ -2909,6 +2930,22 @@ export class KuroCatEngine3D {
     //   60/90/120/144/240 Hz live monitor switches with zero Windows unfocused setTimeout jitter!)
     // - Idle awake: ~18 FPS (55ms); Deep sleep: ~12 FPS (85ms) via low-power timer
     if (busy) {
+      if (this.gameActive) {
+        // Heavy GPU / CAD / game foreground: release VSync rAF between frames so Chromium's
+        // compositor & Windows DWM/MPO/VRR stay idle instead of waking at 120-240 Hz over DirectX viewports.
+        this.nextActiveFrameMs = 0;
+        this.directRafMs = null;
+        const workMs = performance.now() - workStart;
+        const sleepMs = Math.max(8, Math.round(42 - workMs - this.refreshMs * 0.35));
+        this.rafId = null;
+        this.isIdlePacing = false;
+        this.idleTimer = window.setTimeout(() => {
+          this.idleTimer = null;
+          if (this.disposed) return;
+          this.rafId = requestAnimationFrame(this.renderFrame);
+        }, sleepMs);
+        return;
+      }
       const interval = 1000 / (eco30 ? 30 : 60);
       const prev = this.nextActiveFrameMs;
       this.nextActiveFrameMs =
@@ -2921,7 +2958,9 @@ export class KuroCatEngine3D {
     this.nextActiveFrameMs = 0;
     this.directRafMs = null;
     const workMs = performance.now() - workStart;
-    const targetMs = this.sleepAmt > 0.95 ? 85 : 55;
+    const targetMs = this.sleepAmt > 0.95
+      ? (this.gameActive ? 110 : 85)
+      : (this.gameActive ? 75 : 55);
     const sleepMs = Math.max(4, Math.round(targetMs - workMs - this.refreshMs * 0.35));
 
     this.rafId = null;
@@ -2929,6 +2968,7 @@ export class KuroCatEngine3D {
     this.idleTimer = window.setTimeout(() => {
       this.idleTimer = null;
       this.isIdlePacing = false;
+      if (this.disposed) return;
       this.rafId = requestAnimationFrame(this.renderFrame);
     }, sleepMs);
   };
@@ -3001,6 +3041,7 @@ export class KuroCatEngine3D {
     for (const m of this.headsetShaderMats) {
       m.uniforms.uIs3D.value = is3d;
     }
+    this.nameTag3d.setRenderStyle3D(style === '3d');
     if (this.currentSkin) {
       this.setCatSkin(this.currentSkin);
     }
@@ -3225,13 +3266,107 @@ export class KuroCatEngine3D {
 
   public setCollar(id: CollarColorId): void {
     this.collarId = id;
-    if (id === 'none') {
+    if (id === 'none' || this.nameTag3d.isCollarTagActive()) {
       this.collarGroup.visible = false;
     } else {
       this.collarGroup.visible = true;
       this.collarMat.color.set(COLLAR_COLORS[id]);
       this.placeHeadAndCollar();
     }
+  }
+
+  public setNameTag(config: Partial<CatNameTagConfig>): void {
+    this.nameTag3d.setConfig(config);
+    if (this.nameTag3d.isCollarTagActive()) {
+      this.collarGroup.visible = false;
+    } else {
+      this.collarGroup.visible = this.collarId !== 'none';
+      if (this.collarGroup.visible) {
+        this.collarMat.color.set(COLLAR_COLORS[this.collarId as Exclude<CollarColorId, 'none'>]);
+      }
+    }
+    this.placeHeadAndCollar();
+    this.updateNameTag3D(1 / 60);
+    this.wakeRendering();
+  }
+
+  public getNameTagConfig(): Readonly<CatNameTagConfig> {
+    return this.nameTag3d.getConfig();
+  }
+
+  public hitTestNameTagAtClientPoint(clientX: number, clientY: number): boolean {
+    if (this.nameTag3d.hitMeshes.length === 0) return false;
+    const rect = this.canvas.getBoundingClientRect();
+    if (rect.width < 4 || rect.height < 4) return false;
+    const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = -(((clientY - rect.top) / rect.height) * 2 - 1);
+    this.camera.updateMatrixWorld(false);
+    this.raycaster.setFromCamera(this.tmpVec2.set(nx, ny), this.camera);
+    return this.raycaster.intersectObjects(this.nameTag3d.hitMeshes, false).length > 0;
+  }
+
+  public onNameTagPointerMove(clientX: number, clientY: number): boolean {
+    const over = this.hitTestNameTagAtClientPoint(clientX, clientY);
+    this.nameTag3d.setHovered(over);
+    if (over) this.wakeRendering();
+    return over;
+  }
+
+  public callCatByName(): void {
+    if (this.privacyMode) return;
+    this.wake('gentle');
+    this.wakeAt = -100;
+    this.isCross = false;
+    this.annoy = 0;
+    this.curiousUntil = this.elapsed + 2.8;
+    this.sCurious.kick(2.6);
+    this.sEars.kick(2.9);
+    this.sRoll.kick((Math.random() < 0.5 ? -1 : 1) * 1.15);
+    this.sSquash.kick(0.45);
+    this.nameTag3d.triggerGlint();
+    this.nameTag3d.kickTag(1.15);
+    const hx = this.catRoot.position.x + this.headMount.position.x;
+    const hy = this.catRoot.position.y + this.headMount.position.y;
+    const hz = this.catRoot.position.z + this.headMount.position.z;
+    for (let i = 0; i < 2; i++) {
+      this.spawnFx(
+        'heart',
+        new THREE.Vector3(hx + (i === 0 ? -0.34 : 0.34), hy + 0.44 + i * 0.08, hz + 0.25),
+        new THREE.Vector3((i === 0 ? -0.14 : 0.14), 0.52 + i * 0.12, 0.04),
+        0.22,
+        1.15 + i * 0.18,
+      );
+      this.spawnFx(
+        'sparkle',
+        new THREE.Vector3(hx + (i === 0 ? 0.44 : -0.44), hy + 0.22 + i * 0.14, hz + 0.30),
+        new THREE.Vector3((i === 0 ? 0.08 : -0.08), 0.28, 0.02),
+        0.19,
+        0.78 + i * 0.14,
+      );
+    }
+    this.wakeRendering();
+  }
+
+  private updateNameTag3D(dt: number): void {
+    const y = this.collarY - 0.18 * clamp(this.headRot.pitch + 0.06, 0, 0.45);
+    const w = this.spineWeight(y);
+    const dw = (this.spineWeight(y + 0.01) - this.spineWeight(y - 0.01)) / 0.02;
+    this.nameTag3d.update({
+      dt,
+      collarY: y,
+      collarRadiusAtY: this.radiusAtY(y),
+      spineWeight: w,
+      spineSlope: dw,
+      sinkWeight: this.sinkWeight(y),
+      bendX: this.bend.x,
+      bendZ: this.bend.z,
+      squash: this.bend.squash,
+      bellySwell: this.bend.bellySwell,
+      bodyChubbiness: this.currentContour.bodyChubbiness,
+      sleepAmt: this.sleepAmt,
+      scruffAmt: this.scruffAmt,
+      scruffSwing: this.scruffSwing,
+    });
   }
 
   public setHeadphones(active: boolean): void {
@@ -3390,7 +3525,11 @@ export class KuroCatEngine3D {
   }
 
   public setRenderScale(scale: number): void {
-    this.renderScale = clamp(scale, 0.2, 2.0);
+    const next = clamp(scale, 0.2, 2.0);
+    if (Math.abs(next - this.renderScale) > 1e-4) {
+      this.renderScale = next;
+      this.wakeRendering();
+    }
   }
 
   public onPrivacyTyping(): void {
@@ -4094,6 +4233,7 @@ export class KuroCatEngine3D {
 
     this.sSquash.kick(0.32);
     this.sPitch.kick(0.75);
+    this.nameTag3d.onTypingImpulse(paw.side);
     if (this.showKeyBubbles) {
       this.spawnKeyPopup(k.spec.id, k.spec.bubble || k.spec.label || k.spec.id, paw.side);
     }
@@ -4475,6 +4615,7 @@ export class KuroCatEngine3D {
   }
 
   public stopTreatMode(): void {
+    const wasActive = this.treatActive || this.treatPhase !== 'idle' || this.treatAutoDemo;
     this.treatActive = false;
     this.treatAutoDemo = false;
     this.treatSqueezing = false;
@@ -4483,8 +4624,10 @@ export class KuroCatEngine3D {
     this.treatNearTime = 0;
     this.treatSwatUntil = -100;
     this.treatAfterglowUntil = -100;
-    this.wakeRendering();
-    this.emitTreatStatus(true);
+    if (wasActive) {
+      this.wakeRendering();
+      this.emitTreatStatus(true);
+    }
   }
 
   public setTreatFlavor(flavor: TreatFlavor): void {
@@ -5734,6 +5877,7 @@ export class KuroCatEngine3D {
     // Deform one-piece body+head smoothly & sync headMount + optional collar!
     this.deformCatBody();
     this.placeHeadAndCollar();
+    this.updateNameTag3D(dt);
 
     // Sync 3D yawn & angry "老吴~" feline "ω"-lipped yowl mouth (wide open on "老", pursing into rounded "O" on "吴~").
     // Note: tailYowlAmt NEVER closes the eyes so angry V-eyes stay fierce & wide open.

@@ -30,6 +30,8 @@ import {
   type KeyboardOrientation,
   type TailKeyMode,
 } from './tailKeyTypes';
+import type { CatNameTagConfig } from './catNameTag';
+import { CatNameTag2D } from './catNameTag2d';
 
 export const LOGICAL_W = 420;
 export const LOGICAL_H = 440;
@@ -332,6 +334,7 @@ export class KuroCatEngine {
   private chromaKeyBg: string | null = null;
   private embedded = false;
   private dafeiyu = new DaFeiYuRenderer();
+  private readonly nameTag2d = new CatNameTag2D();
   private catTail = {
     heldVks: new Set<number>(),
     targetX: 320,
@@ -463,6 +466,7 @@ export class KuroCatEngine {
   }
 
   public stopTreatMode(): void {
+    const wasActive = this.treatActive || this.treatPhase !== 'idle' || this.treatAutoDemo;
     this.treatActive = false;
     this.treatAutoDemo = false;
     this.treatSqueezing = false;
@@ -471,8 +475,10 @@ export class KuroCatEngine {
     this.treatNearTime = 0;
     this.treatSwatUntil = -10000;
     this.treatAfterglowUntil = -10000;
-    this.wakeAction();
-    this.emitTreatStatus(true);
+    if (wasActive) {
+      this.wakeAction();
+      this.emitTreatStatus(true);
+    }
   }
 
   public setTreatFlavor(flavor: TreatFlavor): void {
@@ -1287,6 +1293,57 @@ export class KuroCatEngine {
     const pt = this.clientToLogical(clientX, clientY);
     if (!pt) return null;
     return this.hitTestCatZoneLogical(pt.x, pt.y);
+  }
+
+  public setNameTag(config: Partial<CatNameTagConfig>): void {
+    this.nameTag2d.setConfig(config);
+    this.wakeAction();
+  }
+
+  public getNameTagConfig(): Readonly<CatNameTagConfig> {
+    return this.nameTag2d.getConfig();
+  }
+
+  public hitTestNameTagAtClientPoint(clientX: number, clientY: number): boolean {
+    const pt = this.clientToLogical(clientX, clientY);
+    if (!pt) return false;
+    return this.nameTag2d.hitTestLogical(pt.x, pt.y);
+  }
+
+  public callCatByName(): void {
+    if (this.privacyMode) return;
+    const now = performance.now();
+    this.wakeCat(now, 'gentle');
+    this.squashSpring.kick(2.0);
+    this.earTwitchLeft = 1;
+    this.earTwitchRight = 0.85;
+    this.curiousUntil = now + 2800;
+    this.nameTag2d.triggerGlint();
+    this.nameTag2d.kick(1.15);
+    const head = this.spinePoint(0.20, 0);
+    for (const s of [-1, 1] as const) {
+      this.fxParticles.push({
+        kind: 'heart',
+        x: head.x + s * 42,
+        y: head.y - 34,
+        vx: s * 14,
+        vy: -42,
+        size: 13,
+        createdAt: now,
+        lifetime: 1050,
+      });
+      this.fxParticles.push({
+        kind: 'sparkle',
+        x: head.x - s * 54,
+        y: head.y - 16,
+        vx: -s * 8,
+        vy: -24,
+        size: 11,
+        createdAt: now,
+        lifetime: 780,
+      });
+    }
+    this.wakeAction();
   }
 
   public onCatTapAtClientPoint(clientX: number, clientY: number): CatHitZone {
@@ -2162,8 +2219,19 @@ export class KuroCatEngine {
 
   public resize(): void {
     const dpr = Math.min(2, Math.max(window.devicePixelRatio || 1, 1));
-    const cssW = Math.max(1, this.embedded ? (this.canvas.clientWidth || 420) : window.innerWidth);
-    const cssH = Math.max(1, this.embedded ? (this.canvas.clientHeight || 440) : window.innerHeight);
+    const parent = this.canvas.parentElement;
+    const cssW = Math.max(
+      1,
+      this.embedded
+        ? (this.canvas.clientWidth || 420)
+        : (parent?.clientWidth || this.canvas.clientWidth || window.innerWidth),
+    );
+    const cssH = Math.max(
+      1,
+      this.embedded
+        ? (this.canvas.clientHeight || 440)
+        : (parent?.clientHeight || this.canvas.clientHeight || window.innerHeight),
+    );
     const nextW = Math.round(cssW * dpr);
     const nextH = Math.round(cssH * dpr);
     if (this.canvas.width !== nextW || this.canvas.height !== nextH) {
@@ -2210,7 +2278,14 @@ export class KuroCatEngine {
   }
 
   public setGameActive(active: boolean): void {
-    this.gameActive = Boolean(active);
+    const next = Boolean(active);
+    if (this.gameActive === next) return;
+    this.gameActive = next;
+    if (!next && this.idleFrameTimer !== null && this.pacingTier === 'action') {
+      window.clearTimeout(this.idleFrameTimer);
+      this.idleFrameTimer = null;
+      this.rafId = requestAnimationFrame(this.renderFrame);
+    }
   }
 
   private computePacingTier(now: number): RenderPacingTier {
@@ -2362,13 +2437,14 @@ export class KuroCatEngine {
     if (this.lastRenderMs > 0 && minIntervalMs > 0) {
       const sinceLast = now - this.lastRenderMs;
       if (sinceLast >= 0 && sinceLast < minIntervalMs) {
-        if (preTier === 'action') {
+        if (preTier === 'action' && !this.gameActive) {
           // Stay VSync-locked on rAF during active typing/animation (eliminates Windows 15.6ms setTimeout 33/50ms stutter!)
           this.pacingTier = 'action';
           this.directRafPrevMs = now;
           this.rafId = requestAnimationFrame(this.renderFrame);
         } else {
-          const preTargetMs = this.getTargetIntervalMs(preTier, eco30);
+          const preTargetMs =
+            preTier === 'action' && this.gameActive ? 42 : this.getTargetIntervalMs(preTier, eco30);
           const remainingMs = preTargetMs - sinceLast;
           this.directRafPrevMs = 0;
           this.scheduleNextFrame(
@@ -2406,7 +2482,7 @@ export class KuroCatEngine {
     // - Ambient cursor-gaze / mouse follow / idle vignettes / peek hover pop-out: ~23 FPS (44ms, matches 33-45ms IPC cadence)
     // - Idle awake (including calmly settled edge-peek): ~15 FPS (66ms); Deep sleep: ~10 FPS (100ms)
     const tier = this.computePacingTier(now);
-    if (tier === 'action') {
+    if (tier === 'action' && !this.gameActive) {
       // Pure VSync-locked rAF pacing while active: 30 FPS eco and high-Hz 60 FPS cap skip frames
       // cleanly at top of renderFrame without Windows unfocused setTimeout 15.6ms quantization jitter.
       this.pacingTier = 'action';
@@ -2417,10 +2493,17 @@ export class KuroCatEngine {
 
     this.directRafPrevMs = 0;
     const workMs = performance.now() - workStart;
-    const targetMs = this.getTargetIntervalMs(tier, eco30);
-    const sleepMs = Math.max(4, Math.round(targetMs - workMs - this.vsyncMs * 0.35));
+    const targetMs =
+      tier === 'action' && this.gameActive
+        ? 42
+        : this.getTargetIntervalMs(tier, eco30);
+    const sleepMs = Math.max(
+      tier === 'action' && this.gameActive ? 8 : 4,
+      Math.round(targetMs - workMs - this.vsyncMs * 0.35),
+    );
 
-    // Pause after drawing so even a slow frame leaves CPU headroom on older hardware (Fixes #9).
+    // Pause after drawing so even a slow frame leaves CPU headroom on older hardware (Fixes #9)
+    // and releases VSync rAF between frames during heavy GPU / CAD / game foreground apps (#152).
     this.scheduleNextFrame(tier, sleepMs);
   };
 
@@ -2948,6 +3031,7 @@ export class KuroCatEngine {
     const activelyMousing =
       this.mouseLeftDown || this.mouseRightDown || now - this.lastMouseMoveAt < 320;
     const rawKeyPt = this.getKeyWorldCenter(spec);
+    this.nameTag2d.onTypingImpulse(rawKeyPt.x < this.kbCenterX ? -1 : 1);
     const useTail = this.shouldUseTailForKey(spec, rawKeyPt, activelyMousing, prevAnyKeyAt, now);
 
     if (this.catBreed === 'dafeiyu') {
@@ -4923,6 +5007,28 @@ export class KuroCatEngine {
     // Layer 3: Exact measured spine-deformable cat silhouette (ears, cheeks, neck, pear belly, grounded hind feet, eyes & tiny whiskers)
     this.drawCatBody(ctx, breath, purrShift);
 
+    // Helper for 2D Cat Collar Name Tag:
+    // Normally drawn AFTER front arms so mouse-reaching/typing shoulder caps never bite into the fish tag;
+    // when paws cover the eyes (privacy mode) or hug a Churu treat stick, keep collar behind paws & treat.
+    const drawCollarNameTag = () => {
+      if (!this.nameTag2d.isCollarActive()) return;
+      const neckPt = this.spinePoint(0.38, breath);
+      this.nameTag2d.step(this.lastDt, neckPt.x + purrShift, this.scruffSwing, this.scruffAmount);
+      const chub = this.customSkin?.contour.bodyChubbiness ?? 1.0;
+      this.nameTag2d.drawCollarTag(ctx, neckPt.x + purrShift, neckPt.y, 52 * chub, this.headTilt);
+    };
+    const pawsCoverCollar =
+      this.privacyMode ||
+      this.leftPaw.mode === 'privacy' ||
+      this.rightPaw.mode === 'privacy' ||
+      this.leftPaw.mode === 'groom' ||
+      this.rightPaw.mode === 'groom' ||
+      this.treatPopScale > 0.01;
+
+    if (pawsCoverCollar) {
+      drawCollarNameTag();
+    }
+
     // Layer 4: True-scale velvety cat paws (tapered idle legs / Plan A gamepad paws / edge-gripping peek paws / poking / grooming / hugging Churu treat!)
     if (!this.gamepadActive && this.tabletActive && peekP < 0.78) {
       this.drawTabletStylus(ctx, peekP);
@@ -4932,6 +5038,10 @@ export class KuroCatEngine {
     }
     this.drawPaw(ctx, this.leftPaw, breath);
     this.drawPaw(ctx, this.rightPaw, breath);
+
+    if (!pawsCoverCollar) {
+      drawCollarNameTag();
+    }
 
     // Layer 4.5: Alive cat comic FX (anger 💢 mark, tail-slam starburst & dust puffs, sleepy Zzz, chin hearts, groom sparkles)
     this.drawCatAliveFx(ctx, performance.now(), breath);

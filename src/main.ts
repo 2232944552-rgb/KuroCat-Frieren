@@ -12,9 +12,21 @@ import {
   type TailKeyMode,
 } from './catEngine';
 import { catAudio } from './audio';
-import { AgentCompanionController, type AgentCompanionEvent } from './agentCompanion';
+import {
+  AgentCompanionController,
+  computeAgentBubbleAnchor,
+  type AgentCompanionEvent,
+} from './agentCompanion';
 import { applyPetInteraction, type PetInteractionEvent } from './petInteraction';
 import { DEFAULT_BUILTIN_CATS, type CatSkinConfig } from './catSkins';
+import {
+  buildNameTagConfigForCat,
+  isNameTagMaterial,
+  resolveCatNameTagEntry,
+  sanitizeTagName,
+  type CatNameTagEntry,
+  type CatNameTagMap,
+} from './catNameTag';
 import {
   getKeyboardLayout,
   isKeyboardLayoutId,
@@ -25,7 +37,7 @@ import {
   type KeySpec,
 } from './keyboardLayout';
 import type { CollarColorId, KuroCatEngine3D } from './catEngine3d';
-import type { HandoverStageHost } from './handoverStage';
+import type { HandoverStageGeometry, HandoverStageHost } from './handoverStage';
 import { TREAT_FLAVORS, type TreatFlavor, type TreatStatusSnapshot } from './treatTypes';
 import {
   applyDomTranslations,
@@ -77,6 +89,7 @@ interface AppSettings {
   liveHidePet?: boolean;
   renderMode?: DesktopRenderMode;
   collarColor?: CollarColorId;
+  catNameTags?: CatNameTagMap;
   headphoneMode?: HeadphoneMode;
   tabletMode?: 'auto' | 'mouse' | 'tablet';
   gamepadMode?: 'auto' | 'off' | 'on';
@@ -199,6 +212,7 @@ let settings: AppSettings = {
   liveHidePet: false,
   renderMode: '3d',
   collarColor: 'none',
+  catNameTags: {},
   headphoneMode: 'off',
   tabletMode: 'auto',
   gamepadMode: 'auto',
@@ -243,6 +257,14 @@ const btnTailDoneEl = document.getElementById('btn-tail-done') as HTMLButtonElem
 const btnTailCancelEl = document.getElementById('btn-tail-cancel') as HTMLButtonElement;
 const tailModeBadgeEl = document.getElementById('tail-mode-badge') as HTMLSpanElement;
 const tailKeysCountEl = document.getElementById('tail-keys-count') as HTMLSpanElement;
+const nameTagRowEl = document.getElementById('nametag-row') as HTMLDivElement | null;
+const nameTagInputEl = document.getElementById('nametag-input') as HTMLInputElement | null;
+const nameTagClearBtnEl = document.getElementById('nametag-clear-btn') as HTMLButtonElement | null;
+const nameTagMatRowEl = document.getElementById('nametag-mat-row') as HTMLDivElement | null;
+let nameTagComposing = false;
+let nameTagDebounceTimer: number | null = null;
+let lastSyncedTagBreed = '';
+const petStageEl = document.getElementById('pet-stage') as HTMLDivElement | null;
 const agentBubbleEl = document.getElementById('agent-bubble') as HTMLDivElement | null;
 const treatHudPillEl = document.getElementById('treat-hud-pill') as HTMLDivElement | null;
 const treatHudDotEl = document.getElementById('treat-hud-dot') as HTMLSpanElement | null;
@@ -253,8 +275,20 @@ const isTauriRuntime = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in
 const stageHost: HandoverStageHost | undefined =
   isTauriRuntime && isWindowsPlatform()
     ? {
-        begin: (stageId) => invoke('begin_handover_stage', { stageId }),
-        end: (stageId) => invoke('end_handover_stage', { stageId }),
+        begin: async (stageId) => {
+          const g = await invoke<HandoverStageGeometry>('begin_handover_stage', { stageId });
+          if (g && Number.isFinite(g.baseWidth) && g.baseWidth > 0) {
+            document.documentElement.style.setProperty('--pet-stage-w', `${g.baseWidth}px`);
+          }
+          return g;
+        },
+        end: async (stageId) => {
+          try {
+            await invoke('end_handover_stage', { stageId });
+          } finally {
+            document.documentElement.style.removeProperty('--pet-stage-w');
+          }
+        },
       }
     : undefined;
 let appliedCatId: string | null = null;
@@ -392,6 +426,7 @@ function startTreatModeDesktop(flavor?: string): void {
   if (engine.getPeekEdge() !== 'none' || (engine3d?.getPeekEdge() ?? 'none') !== 'none') {
     engine.setPeekEdge('none');
     engine3d?.setPeekEdge('none');
+    scheduleAgentBubbleLayout();
     void invoke('set_peek_edge', { edge: 'none' }).catch(() => {});
   }
 
@@ -434,6 +469,295 @@ let gpuEcoActive = false;
 let tabletActive = false;
 let gamepadActive = false;
 
+const MIN_BUBBLE_STAGE_W_LOG = 280;
+
+type BubbleHeadroomInsets = {
+  top: number;
+  left: number;
+  right: number;
+  epoch?: number;
+  stale?: boolean;
+};
+type BubbleHeadroomRequest = { top: number; horiz: number };
+
+let appliedBubbleHeadroomLog = 0;
+let appliedBubbleLeftLog = 0;
+let appliedBubbleRightLog = 0;
+let bubbleHeadroomEpoch = 0;
+let lastBubbleReqTop = 0;
+let lastBubbleReqHoriz = 0;
+let bubbleHeadroomInFlight = false;
+let bubbleHeadroomQueuedReq: BubbleHeadroomRequest | null = null;
+let bubbleHeadroomShrinkTimer: number | null = null;
+let bubbleLayoutRafId: number | null = null;
+
+function clearTransientStageLocks(): void {
+  document.documentElement.style.removeProperty('--pet-stage-h');
+  document.documentElement.style.removeProperty('--bubble-stage-w');
+}
+
+function resetBubbleHeadroomCss(nextEpoch?: number): void {
+  if (typeof nextEpoch === 'number' && Number.isFinite(nextEpoch) && nextEpoch > bubbleHeadroomEpoch) {
+    bubbleHeadroomEpoch = nextEpoch;
+  } else {
+    bubbleHeadroomEpoch += 1;
+  }
+  appliedBubbleHeadroomLog = 0;
+  appliedBubbleLeftLog = 0;
+  appliedBubbleRightLog = 0;
+  lastBubbleReqTop = 0;
+  lastBubbleReqHoriz = 0;
+  bubbleHeadroomQueuedReq = null;
+  if (bubbleHeadroomShrinkTimer !== null) {
+    window.clearTimeout(bubbleHeadroomShrinkTimer);
+    bubbleHeadroomShrinkTimer = null;
+  }
+  document.documentElement.style.setProperty('--bubble-headroom', '0px');
+  document.documentElement.style.removeProperty('--bubble-pad-left');
+  document.documentElement.style.removeProperty('--bubble-pad-right');
+  clearTransientStageLocks();
+}
+
+function getPetStageHeight(): number {
+  const insetDerived = Math.max(1, Math.round(window.innerHeight - appliedBubbleHeadroomLog));
+  const raw = petStageEl?.clientHeight ? Math.min(petStageEl.clientHeight, window.innerHeight) : insetDerived;
+  return Math.max(1, raw);
+}
+
+function getPetStageWidth(): number {
+  const insetDerived = Math.max(
+    1,
+    Math.round(window.innerWidth - appliedBubbleLeftLog - appliedBubbleRightLog),
+  );
+  const raw = petStageEl?.clientWidth ? Math.min(petStageEl.clientWidth, window.innerWidth) : insetDerived;
+  return Math.max(1, raw);
+}
+
+function applyAgentBubbleStackPosition(): {
+  neededHeadroomLog: number;
+  neededHorizLog: number;
+  visible: boolean;
+} {
+  if (!agentBubbleEl) return { neededHeadroomLog: 0, neededHorizLog: 0, visible: false };
+  const peek = engine.getPeekEdge();
+  agentBubbleEl.dataset.peek = peek;
+
+  const stageH = getPetStageHeight();
+  const stageW = getPetStageWidth();
+  const anchor = computeAgentBubbleAnchor({
+    stageHeight: stageH,
+    peekEdge: peek,
+    is3D: Boolean(active3d && engine3d),
+    keyboardLayout: settings.keyboardLayout,
+    headphonesOn: shouldWearHeadphonesNow(),
+    catBreed: settings.catBreed,
+  });
+
+  const visible =
+    !agentBubbleEl.classList.contains('hidden') && agentCompanion.getActiveSessionCount() > 0;
+  const stackH = visible ? agentBubbleEl.offsetHeight : 0;
+  const topMargin = 6;
+  const neededHeadroomLog = visible
+    ? Math.max(0, Math.ceil(stackH - anchor.builtInHeadroomPx))
+    : 0;
+  const handoverActive = Boolean(document.documentElement.style.getPropertyValue('--pet-stage-w'));
+  const neededHorizLog =
+    visible && !handoverActive
+      ? Math.max(0, Math.ceil(MIN_BUBBLE_STAGE_W_LOG - stageW))
+      : 0;
+
+  // Clamp bottom against the actual window height so even when parked at the top bezel of the
+  // monitor (where native headroom expansion clamps to work_area.top), the top pill never clips.
+  const effectiveWinH = Math.max(stageH, window.innerHeight, stageH + appliedBubbleHeadroomLog);
+  const maxSafeBottom = Math.max(0, Math.floor(effectiveWinH - stackH - topMargin));
+  const finalBottom = visible
+    ? Math.min(anchor.desiredBottomPx, maxSafeBottom)
+    : anchor.desiredBottomPx;
+  agentBubbleEl.style.setProperty('--agent-bubble-bottom', `${finalBottom}px`);
+
+  return { neededHeadroomLog, neededHorizLog, visible };
+}
+
+function flushBubbleHeadroomRequest(req: BubbleHeadroomRequest): void {
+  if (!isTauriRuntime) return;
+  const targetTop = Math.max(0, Math.round(req.top));
+  const targetHoriz = Math.max(0, Math.round(req.horiz));
+  const curTop = Math.round(appliedBubbleHeadroomLog);
+  const curHoriz = Math.round(appliedBubbleLeftLog + appliedBubbleRightLog);
+  if (
+    !bubbleHeadroomInFlight &&
+    ((targetTop === curTop && targetHoriz === curHoriz) ||
+      (targetTop === lastBubbleReqTop && targetHoriz === lastBubbleReqHoriz))
+  ) {
+    return;
+  }
+  if (bubbleHeadroomInFlight) {
+    bubbleHeadroomQueuedReq = { top: targetTop, horiz: targetHoriz };
+    return;
+  }
+
+  // Temporarily lock `#pet-stage` dimensions ONLY for the in-flight frame while native expansion
+  // runs, then release immediately once resolved so `.pet-stage` stays driven by reactive
+  // `calc(100vw - left - right)` / `calc(100vh - top)` and can never outgrow a shrunk window.
+  if (targetTop > 0 && appliedBubbleHeadroomLog <= 0) {
+    const baseStageH = Math.max(1, Math.round(window.innerHeight));
+    document.documentElement.style.setProperty('--pet-stage-h', `${baseStageH}px`);
+  }
+  const hasHorizApplied = appliedBubbleLeftLog > 0 || appliedBubbleRightLog > 0;
+  if (targetHoriz > 0 && !hasHorizApplied) {
+    const baseStageW = Math.max(1, Math.round(window.innerWidth));
+    document.documentElement.style.setProperty('--bubble-stage-w', `${baseStageW}px`);
+    document.documentElement.style.setProperty(
+      '--bubble-pad-left',
+      `calc((100vw - ${baseStageW}px) * 0.5)`,
+    );
+  } else if (
+    targetHoriz === 0 &&
+    hasHorizApplied &&
+    Math.abs(appliedBubbleLeftLog - appliedBubbleRightLog) <= 1.5
+  ) {
+    const baseStageW = getPetStageWidth();
+    document.documentElement.style.setProperty('--bubble-stage-w', `${baseStageW}px`);
+    document.documentElement.style.setProperty(
+      '--bubble-pad-left',
+      `calc((100vw - ${baseStageW}px) * 0.5)`,
+    );
+  }
+
+  const reqEpoch = bubbleHeadroomEpoch;
+  lastBubbleReqTop = targetTop;
+  lastBubbleReqHoriz = targetHoriz;
+  bubbleHeadroomInFlight = true;
+  void invoke<BubbleHeadroomInsets | number>('set_agent_bubble_headroom', {
+    requestedLog: targetTop,
+    requestedHorizLog: targetHoriz,
+    expectedEpoch: reqEpoch,
+  })
+    .then((raw) => {
+      if (reqEpoch !== bubbleHeadroomEpoch) {
+        clearTransientStageLocks();
+        return;
+      }
+      if (typeof raw !== 'number' && raw?.stale) {
+        if (typeof raw.epoch === 'number' && raw.epoch > bubbleHeadroomEpoch) {
+          bubbleHeadroomEpoch = raw.epoch;
+        }
+        clearTransientStageLocks();
+        scheduleAgentBubbleLayout();
+        return;
+      }
+      const parsed: BubbleHeadroomInsets =
+        typeof raw === 'number'
+          ? { top: Number.isFinite(raw) && raw > 0 ? raw : 0, left: 0, right: 0 }
+          : {
+              top: Number.isFinite(raw?.top) && raw.top > 0 ? raw.top : 0,
+              left: Number.isFinite(raw?.left) && raw.left > 0 ? raw.left : 0,
+              right: Number.isFinite(raw?.right) && raw.right > 0 ? raw.right : 0,
+              epoch: raw?.epoch,
+            };
+      if (typeof parsed.epoch === 'number' && parsed.epoch > bubbleHeadroomEpoch) {
+        bubbleHeadroomEpoch = parsed.epoch;
+      }
+      const prevHoriz = appliedBubbleLeftLog + appliedBubbleRightLog;
+      appliedBubbleHeadroomLog = parsed.top;
+      appliedBubbleLeftLog = parsed.left;
+      appliedBubbleRightLog = parsed.right;
+
+      document.documentElement.style.setProperty('--bubble-headroom', `${parsed.top}px`);
+      if (parsed.left > 0 || parsed.right > 0) {
+        document.documentElement.style.setProperty('--bubble-pad-left', `${parsed.left}px`);
+        document.documentElement.style.setProperty('--bubble-pad-right', `${parsed.right}px`);
+      } else {
+        document.documentElement.style.removeProperty('--bubble-pad-left');
+        document.documentElement.style.removeProperty('--bubble-pad-right');
+      }
+      // Always release temporary px locks so `.pet-stage` tracks real viewport dimensions
+      // via `calc(100vw - left - right)` / `calc(100vh - top)`.
+      clearTransientStageLocks();
+      engine.resize();
+      engine3d?.resize();
+      applyAgentBubbleStackPosition();
+      if (Math.abs(parsed.left + parsed.right - prevHoriz) > 0.5) {
+        scheduleAgentBubbleLayout();
+      }
+    })
+    .catch(() => {
+      clearTransientStageLocks();
+      if (appliedBubbleLeftLog <= 0 && appliedBubbleRightLog <= 0) {
+        document.documentElement.style.removeProperty('--bubble-pad-left');
+        document.documentElement.style.removeProperty('--bubble-pad-right');
+      }
+    })
+    .finally(() => {
+      bubbleHeadroomInFlight = false;
+      const queued = bubbleHeadroomQueuedReq;
+      bubbleHeadroomQueuedReq = null;
+      if (
+        queued !== null &&
+        reqEpoch === bubbleHeadroomEpoch &&
+        (queued.top !== Math.round(appliedBubbleHeadroomLog) ||
+          queued.horiz !== Math.round(appliedBubbleLeftLog + appliedBubbleRightLog))
+      ) {
+        flushBubbleHeadroomRequest(queued);
+      }
+    });
+}
+
+function syncAgentBubbleLayout(): void {
+  const { neededHeadroomLog, neededHorizLog } = applyAgentBubbleStackPosition();
+  const currentTop = Math.round(appliedBubbleHeadroomLog);
+  const currentHoriz = Math.round(appliedBubbleLeftLog + appliedBubbleRightLog);
+  const needsGrow = neededHeadroomLog > currentTop || neededHorizLog > currentHoriz;
+  const needsShrink = neededHeadroomLog < currentTop || neededHorizLog < currentHoriz;
+
+  if (needsGrow) {
+    if (bubbleHeadroomShrinkTimer !== null) {
+      window.clearTimeout(bubbleHeadroomShrinkTimer);
+      bubbleHeadroomShrinkTimer = null;
+    }
+    flushBubbleHeadroomRequest({
+      top: Math.max(neededHeadroomLog, currentTop),
+      horiz: Math.max(neededHorizLog, currentHoriz),
+    });
+  } else if (needsShrink) {
+    // Delay shrinking past the 180ms `.leaving` fade-out so rapid session churn never bounces.
+    if (bubbleHeadroomShrinkTimer !== null) {
+      window.clearTimeout(bubbleHeadroomShrinkTimer);
+    }
+    bubbleHeadroomShrinkTimer = window.setTimeout(() => {
+      bubbleHeadroomShrinkTimer = null;
+      const latest = applyAgentBubbleStackPosition();
+      const curT = Math.round(appliedBubbleHeadroomLog);
+      const curH = Math.round(appliedBubbleLeftLog + appliedBubbleRightLog);
+      if (latest.neededHeadroomLog !== curT || latest.neededHorizLog !== curH) {
+        flushBubbleHeadroomRequest({
+          top: latest.neededHeadroomLog,
+          horiz: latest.neededHorizLog,
+        });
+      }
+    }, 260);
+  } else if (bubbleHeadroomShrinkTimer !== null) {
+    window.clearTimeout(bubbleHeadroomShrinkTimer);
+    bubbleHeadroomShrinkTimer = null;
+  }
+}
+
+function scheduleAgentBubbleLayout(immediate = false): void {
+  if (immediate) {
+    if (bubbleLayoutRafId !== null) {
+      cancelAnimationFrame(bubbleLayoutRafId);
+      bubbleLayoutRafId = null;
+    }
+    syncAgentBubbleLayout();
+    return;
+  }
+  if (bubbleLayoutRafId !== null) return;
+  bubbleLayoutRafId = requestAnimationFrame(() => {
+    bubbleLayoutRafId = null;
+    syncAgentBubbleLayout();
+  });
+}
+
 const agentCompanion = new AgentCompanionController({
   bubbleEl: agentBubbleEl,
   getTarget: () => (active3d && engine3d ? engine3d : engine),
@@ -442,9 +766,30 @@ const agentCompanion = new AgentCompanionController({
     settings.soundEnabled !== false &&
     !settings.soundMuted &&
     normalizeVolume(settings.soundVolume) > 0.001,
+  onLayoutChange: () => scheduleAgentBubbleLayout(),
 });
 
-window.addEventListener('resize', () => engine3d?.resize());
+window.addEventListener('resize', () => {
+  // Self-heal if native window shrank underneath stale bubble insets or transient px locks.
+  if (
+    !bubbleHeadroomInFlight &&
+    ((appliedBubbleHeadroomLog > 0 && window.innerHeight <= appliedBubbleHeadroomLog + 32) ||
+      (appliedBubbleLeftLog + appliedBubbleRightLog > 0 &&
+        window.innerWidth <= appliedBubbleLeftLog + appliedBubbleRightLog + 32))
+  ) {
+    resetBubbleHeadroomCss();
+  }
+  engine.resize();
+  engine3d?.resize();
+  scheduleAgentBubbleLayout();
+});
+if (petStageEl && typeof ResizeObserver !== 'undefined') {
+  const stageResizeObserver = new ResizeObserver(() => {
+    engine.resize();
+    engine3d?.resize();
+  });
+  stageResizeObserver.observe(petStageEl);
+}
 window.addEventListener('pagehide', () => engine3d?.cancelHandover());
 
 function bindCanvas3dListeners(el: HTMLCanvasElement): void {
@@ -611,6 +956,15 @@ function syncEngine3DState(): void {
     engine3d.setCatSkin(activeCat);
   }
   engine3d.setCollar(activeCat?.id === 'dafeiyu' ? 'none' : collar);
+  engine3d.setNameTag(
+    buildNameTagConfigForCat({
+      catId: activeCat?.id ?? settings.catBreed,
+      customCatName: activeCat?.name,
+      builtin: activeCat?.builtin !== false,
+      collarColor: collar,
+      catNameTags: settings.catNameTags,
+    }),
+  );
   engine3d.setHeadphones(shouldWearHeadphonesNow());
   engine3d.setTabletActive(shouldUseTabletNow());
   engine3d.setGamepadActive(shouldUseGamepadNow());
@@ -642,6 +996,7 @@ function activateRenderEngine(): void {
       engine.resize();
       engine.start();
       active3d = false;
+      scheduleAgentBubbleLayout();
       if (treatModeActive) {
         suppressTreatEndSync = true;
         engine.startTreatMode(treatActiveFlavor);
@@ -676,6 +1031,7 @@ function activateRenderEngine(): void {
       engine3d.resize();
       engine3d.start();
       active3d = true;
+      scheduleAgentBubbleLayout();
       if (treatModeActive) {
         suppressTreatEndSync = true;
         engine3d.startTreatMode(treatActiveFlavor);
@@ -929,6 +1285,15 @@ function syncMenuUI(): void {
     btn.classList.toggle('active', btn.dataset.collar === collarColor);
   });
   const isDafeiyu = settings.catBreed === 'dafeiyu';
+  const curBreedId = (settings.catBreed || 'black').trim();
+  const activeTagEntry: CatNameTagEntry = resolveCatNameTagEntry(
+    curBreedId,
+    settings.catNameTags,
+    activeCat?.name,
+    activeCat?.builtin !== false,
+  );
+  const breedSwitched = lastSyncedTagBreed !== curBreedId;
+  lastSyncedTagBreed = curBreedId;
   if (isDafeiyu && treatModeActive) {
     cleanupTreatModeDesktop(true);
   }
@@ -942,8 +1307,32 @@ function syncMenuUI(): void {
   }
   const collarRowEl = document.getElementById('collar-row');
   if (collarRowEl) {
-    collarRowEl.classList.toggle('hidden', renderMode === '2d' || isDafeiyu);
+    collarRowEl.classList.toggle('hidden', isDafeiyu);
   }
+  if (nameTagRowEl) {
+    nameTagRowEl.classList.toggle('hidden', isDafeiyu);
+  }
+  if (
+    nameTagInputEl &&
+    (breedSwitched || (!nameTagComposing && document.activeElement !== nameTagInputEl))
+  ) {
+    nameTagInputEl.value = activeTagEntry.name;
+  }
+  if (nameTagClearBtnEl) {
+    const displayedVal = nameTagInputEl ? nameTagInputEl.value.trim() : activeTagEntry.name;
+    nameTagClearBtnEl.classList.toggle('hidden', displayedVal.length === 0);
+  }
+  if (nameTagMatRowEl) {
+    nameTagMatRowEl.classList.toggle(
+      'hidden',
+      isDafeiyu || activeTagEntry.name.length === 0 || collarColor === 'none',
+    );
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-tagmat]').forEach((btn) => {
+    const isActive = btn.dataset.tagmat === activeTagEntry.material;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
+  });
 
   const headphoneMode: HeadphoneMode =
     settings.headphoneMode === 'auto' || settings.headphoneMode === 'on'
@@ -1036,6 +1425,15 @@ function syncMenuUI(): void {
   appliedCatSkin = activeCat ? { ...activeCat } : null;
 
   engine.setHeadphones(shouldWearHeadphonesNow());
+  engine.setNameTag(
+    buildNameTagConfigForCat({
+      catId: activeCat?.id ?? settings.catBreed,
+      customCatName: activeCat?.name,
+      builtin: activeCat?.builtin !== false,
+      collarColor,
+      catNameTags: settings.catNameTags,
+    }),
+  );
   engine.setTabletActive(shouldUseTabletNow());
   engine3d?.setTabletActive(shouldUseTabletNow());
   engine.setGamepadActive(shouldUseGamepadNow());
@@ -1059,6 +1457,7 @@ function syncMenuUI(): void {
   catAudio.setTypingSoundEnabled(Boolean(settings.typingSoundEnabled));
   activateRenderEngine();
   if (tailPickerOpen) syncTailPickerSelection();
+  scheduleAgentBubbleLayout();
 }
 
 function syncWindowInteractiveState(): void {
@@ -1072,11 +1471,16 @@ function syncTailPickerBounds(): void {
     return;
   }
 
+  const stageRect = petStageEl?.getBoundingClientRect();
+  const baseLeft = stageRect && stageRect.width >= 4 ? stageRect.left : 0;
+  const baseTop = stageRect && stageRect.height >= 4 ? stageRect.top : 0;
+  const baseW = stageRect && stageRect.width >= 4 ? stageRect.width : window.innerWidth;
+  const baseH = stageRect && stageRect.height >= 4 ? stageRect.height : window.innerHeight;
   const normalized = (rect: DOMRect) => [
-    rect.left / window.innerWidth,
-    rect.top / window.innerHeight,
-    rect.right / window.innerWidth,
-    rect.bottom / window.innerHeight,
+    (rect.left - baseLeft) / baseW,
+    (rect.top - baseTop) / baseH,
+    (rect.right - baseLeft) / baseW,
+    (rect.bottom - baseTop) / baseH,
   ];
   void invoke('set_tail_picker_bounds', {
     bounds: {
@@ -1533,8 +1937,8 @@ async function triggerManualUpdateCheck(): Promise<void> {
 async function bootstrap(): Promise<void> {
   engine.start();
 
-  // Hide Windows-only desktop shortcut button on macOS
-  if (/Mac/i.test(navigator.platform) || /Macintosh/i.test(navigator.userAgent)) {
+  // Hide Windows-only desktop shortcut button on non-Windows platforms (macOS / Linux)
+  if (!isWindowsPlatform()) {
     const shortcutBtn = document.getElementById('btn-desktop-shortcut');
     if (shortcutBtn) shortcutBtn.style.display = 'none';
   }
@@ -1935,6 +2339,18 @@ async function bootstrap(): Promise<void> {
     const now = performance.now();
     if (now - lastCatTapAt < 140) return;
     lastCatTapAt = now;
+    const hitTag =
+      active3d && engine3d
+        ? engine3d.hitTestNameTagAtClientPoint(clientX, clientY)
+        : engine.hitTestNameTagAtClientPoint(clientX, clientY);
+    if (hitTag) {
+      if (active3d && engine3d) engine3d.callCatByName();
+      else engine.callCatByName();
+      if (!privacyActive) {
+        syncPetInteractionToLive({ kind: 'callName' });
+      }
+      return;
+    }
     const zone =
       active3d && engine3d
         ? engine3d.onCatTapAtClientPoint(clientX, clientY)
@@ -2065,7 +2481,16 @@ async function bootstrap(): Promise<void> {
   });
 
   await listen<{ stageId: number }>('kuro-handover-stage-cancelled', (ev) => {
+    document.documentElement.style.removeProperty('--pet-stage-w');
     engine3d?.onDesktopStageCancelled(ev.payload.stageId);
+  });
+
+  await listen<number | null>('kuro-bubble-headroom-reset', (ev) => {
+    const nextEpoch = typeof ev.payload === 'number' && Number.isFinite(ev.payload) ? ev.payload : undefined;
+    resetBubbleHeadroomCss(nextEpoch);
+    engine.resize();
+    engine3d?.resize();
+    scheduleAgentBubbleLayout();
   });
 
   await listen<boolean>('kuro-privacy', (ev) => {
@@ -2082,6 +2507,32 @@ async function bootstrap(): Promise<void> {
     agentCompanion.setPrivacyMode(privacyActive);
   });
 
+  const cleanupTransientPetOverlays = () => {
+    releaseVirtualKey(true);
+    syncKeyboardHoverCursor(false);
+    if (treatModeActive) {
+      cleanupTreatModeDesktop(true);
+    }
+    if (tailPickerOpen) {
+      closeTailPicker();
+    }
+    if (!menuEl.classList.contains('hidden')) {
+      closeContextMenu();
+    }
+  };
+
+  await listen<boolean>('kuro-pet-visibility', (ev) => {
+    if (!Boolean(ev.payload)) {
+      cleanupTransientPetOverlays();
+    }
+  });
+
+  await listen<boolean>('kuro-pause-guard', (ev) => {
+    if (Boolean(ev.payload)) {
+      cleanupTransientPetOverlays();
+    }
+  });
+
   await listen<AgentCompanionEvent>('kuro-agent-event', (ev) => {
     agentCompanion.handleEvent(ev.payload);
   });
@@ -2096,6 +2547,7 @@ async function bootstrap(): Promise<void> {
     const edge: PeekEdge = raw === 'left' || raw === 'right' ? raw : 'none';
     engine.setPeekEdge(edge);
     engine3d?.setPeekEdge(edge);
+    scheduleAgentBubbleLayout();
   });
 
   await listen<string>('kuro-peek-preview', (ev) => {
@@ -2141,6 +2593,7 @@ async function bootstrap(): Promise<void> {
       if (engine.getPeekEdge() !== 'none' || (engine3d?.getPeekEdge() ?? 'none') !== 'none') {
         engine.setPeekEdge('none');
         engine3d?.setPeekEdge('none');
+        scheduleAgentBubbleLayout();
       }
       if (active3d && engine3d) engine3d.setDragging(true);
       else engine.setDragging(true);
@@ -2155,16 +2608,23 @@ async function bootstrap(): Promise<void> {
       engine.onMouseUp('left');
       engine3d?.onMouseUp('left');
       syncPetInteractionToLive({ kind: 'drag', active: false });
+      scheduleAgentBubbleLayout();
     }
   });
 
   try {
-    gameActive = await invoke<boolean>('get_game_active');
+    const [activeGame, activeGpuEco] = await Promise.all([
+      invoke<boolean>('get_game_active'),
+      invoke<boolean>('get_gpu_eco_active').catch(() => false),
+    ]);
+    gameActive = Boolean(activeGame);
+    gpuEcoActive = Boolean(activeGpuEco) || gameActive;
     const wearNow = shouldWearHeadphonesNow();
-    engine.setGameActive(gameActive);
-    engine3d?.setGameActive(gameActive);
+    engine.setGameActive(gameActive || gpuEcoActive);
+    engine3d?.setGameActive(gameActive || gpuEcoActive);
     engine.setHeadphones(wearNow);
     engine3d?.setHeadphones(wearNow);
+    scheduleAgentBubbleLayout();
   } catch {
     // non-Tauri or older backend
   }
@@ -2193,6 +2653,7 @@ async function bootstrap(): Promise<void> {
     const wearNow = shouldWearHeadphonesNow();
     engine.setHeadphones(wearNow);
     engine3d?.setHeadphones(wearNow);
+    scheduleAgentBubbleLayout();
   } catch {
     // non-Tauri or older backend
   }
@@ -2234,6 +2695,7 @@ async function bootstrap(): Promise<void> {
     engine3d?.setGameActive(gameActive || gpuEcoActive);
     engine.setHeadphones(wearNow);
     engine3d?.setHeadphones(wearNow);
+    scheduleAgentBubbleLayout();
 
     if (
       isWindowsPlatform() &&
@@ -2254,31 +2716,77 @@ async function bootstrap(): Promise<void> {
 
   let lastPetHover = false;
   let lastBackendCursorAt = 0;
+  let prevInsideWindow = false;
+  let prevOverCat = false;
+  let prevAltOverride = false;
+  let prevNearLocalGaze = false;
   await listen<WindowCursorInfo>('kuro-cursor', (ev) => {
     lastBackendCursorAt = performance.now();
     const c = ev.payload;
-    altOverride = Boolean(c.altOverride);
-    const target = active3d && engine3d ? canvas3d : canvas;
-    const rect = target.getBoundingClientRect();
-    const hasRect = rect.width >= 4 && rect.height >= 4;
-    if (c.insideWindow && hasRect) {
-      const cx = rect.left + c.relX * rect.width;
-      const cy = rect.top + c.relY * rect.height;
-      lastPointerClientX = cx;
-      lastPointerClientY = cy;
-      if (treatModeActive && performance.now() - lastTreatDomMoveAt > 60) {
-        lastTreatClientX = cx;
-        lastTreatClientY = cy;
-        getActiveTreatEngine().setTreatPointer(cx, cy, treatPointerDown);
+    const nextAltOverride = Boolean(c.altOverride);
+    const altChanged = nextAltOverride !== prevAltOverride;
+    altOverride = nextAltOverride;
+
+    let handledInside = false;
+    if (c.insideWindow) {
+      const target = active3d && engine3d ? canvas3d : canvas;
+      const rect = target.getBoundingClientRect();
+      if (rect.width >= 4 && rect.height >= 4) {
+        handledInside = true;
+        const cx = rect.left + c.relX * rect.width;
+        const cy = rect.top + c.relY * rect.height;
+        lastPointerClientX = cx;
+        lastPointerClientY = cy;
+        if (treatModeActive && performance.now() - lastTreatDomMoveAt > 60) {
+          lastTreatClientX = cx;
+          lastTreatClientY = cy;
+          getActiveTreatEngine().setTreatPointer(cx, cy, treatPointerDown);
+        }
+        syncKeyboardHoverCursor(hitTestClickableKey(cx, cy, altOverride) !== null);
+        if (
+          active3d &&
+          engine3d &&
+          !privacyActive &&
+          !treatModeActive &&
+          !tailPickerOpen &&
+          !nativeDragActive &&
+          !dragInFlight
+        ) {
+          engine3d.onNameTagPointerMove(cx, cy);
+        }
       }
-      syncKeyboardHoverCursor(hitTestClickableKey(cx, cy, altOverride) !== null);
-    } else {
+    }
+    if (!handledInside && (prevInsideWindow || lastPointerClientX !== -1 || lastPointerClientY !== -1)) {
       lastPointerClientX = -1;
       lastPointerClientY = -1;
       syncKeyboardHoverCursor(false);
+      engine3d?.onNameTagPointerMove(-9999, -9999);
     }
-    if (active3d && engine3d) engine3d.onWindowCursor(c.relX, c.relY, c.overCat);
-    else engine.onWindowCursor(c.relX, c.relY, c.overCat);
+
+    // In default 'screen' eye-gaze mode, `kuro-input` mouseMove already drives global eye gaze
+    // once the cursor is outside the pet's local-gaze blend halo (dist > 0.82). Skip redundant
+    // `onWindowCursor` calls & wakeRendering() while drafting/working far away from the pet (#152).
+    const nearLocalGaze = Math.hypot(c.relX - 0.5, c.relY - 0.42) <= 0.9;
+    const needsWindowCursor =
+      settings.eyeGazeMode === 'window' ||
+      c.insideWindow ||
+      prevInsideWindow ||
+      c.overCat ||
+      prevOverCat ||
+      nextAltOverride ||
+      altChanged ||
+      nearLocalGaze ||
+      prevNearLocalGaze;
+    if (needsWindowCursor) {
+      if (active3d && engine3d) engine3d.onWindowCursor(c.relX, c.relY, c.overCat);
+      else engine.onWindowCursor(c.relX, c.relY, c.overCat);
+    }
+
+    prevInsideWindow = handledInside;
+    prevOverCat = Boolean(c.overCat);
+    prevAltOverride = nextAltOverride;
+    prevNearLocalGaze = nearLocalGaze;
+
     const interactive = !settings.clickThroughLocked || altOverride;
     const petHover = c.overCat && interactive;
     if (petHover !== lastPetHover) {
@@ -2335,12 +2843,23 @@ async function bootstrap(): Promise<void> {
       return;
     }
     syncKeyboardHoverCursor(hitTestClickableKey(e.clientX, e.clientY, e.altKey) !== null);
+    if (
+      active3d &&
+      engine3d &&
+      !privacyActive &&
+      !treatModeActive &&
+      !nativeDragActive &&
+      !dragInFlight
+    ) {
+      engine3d.onNameTagPointerMove(e.clientX, e.clientY);
+    }
   };
 
   const handleCanvasMouseLeave = () => {
     lastPointerClientX = -1;
     lastPointerClientY = -1;
     syncKeyboardHoverCursor(false);
+    engine3d?.onNameTagPointerMove(-9999, -9999);
     if (tailPickerOpen) {
       engine.setTailPickerHover(null);
       canvas.classList.remove('tail-key-hover');
@@ -2393,6 +2912,7 @@ async function bootstrap(): Promise<void> {
     if (wasPeeking) {
       engine.setPeekEdge('none');
       engine3d?.setPeekEdge('none');
+      scheduleAgentBubbleLayout();
     }
     if (active3d && engine3d) engine3d.setDragging(true);
     else engine.setDragging(true);
@@ -2446,9 +2966,11 @@ async function bootstrap(): Promise<void> {
           const edge: PeekEdge = raw === 'left' || raw === 'right' ? raw : 'none';
           engine.setPeekEdge(edge);
           engine3d?.setPeekEdge(edge);
+          scheduleAgentBubbleLayout();
           return invoke('save_window_pos');
         })
         .catch(() => {
+          scheduleAgentBubbleLayout();
           void invoke('save_window_pos').catch(() => {});
         });
     }
@@ -2537,11 +3059,15 @@ async function bootstrap(): Promise<void> {
     // On Linux, startDragging() fires immediately on mousedown outside the crisp nose/tail hotspots;
     // on nose/tail we still detect >= 6px movement so dragging from the face works while a quick tap boops/pokes!
     if (!usesNativeDrag) {
+      const hitTag =
+        active3d && engine3d
+          ? engine3d.hitTestNameTagAtClientPoint(downX, downY)
+          : engine.hitTestNameTagAtClientPoint(downX, downY);
       const zone =
         active3d && engine3d
           ? engine3d.hitTestCatZoneAtClientPoint(downX, downY)
           : engine.hitTestCatZoneAtClientPoint(downX, downY);
-      if (zone !== 'nose' && zone !== 'tail') {
+      if (!hitTag && zone !== 'nose' && zone !== 'tail') {
         await runPetWindowDrag();
         return;
       }
@@ -2714,6 +3240,7 @@ async function bootstrap(): Promise<void> {
     if (engine.getPeekEdge() !== 'none' || (engine3d?.getPeekEdge() ?? 'none') !== 'none') {
       engine.setPeekEdge('none');
       engine3d?.setPeekEdge('none');
+      scheduleAgentBubbleLayout();
       void invoke('set_peek_edge', { edge: 'none' }).catch(() => {});
     }
   };
@@ -2726,7 +3253,12 @@ async function bootstrap(): Promise<void> {
     if (tailPickerOpen) {
       // Enter and Space can be selected without activating the focused toolbar button.
       e.preventDefault();
-    } else if (e.key === 'Escape') {
+    } else if (
+      e.key === 'Escape' &&
+      !e.isComposing &&
+      !nameTagComposing &&
+      document.activeElement !== nameTagInputEl
+    ) {
       if (treatModeActive) {
         cleanupTreatModeDesktop(true);
       } else {
@@ -2735,9 +3267,126 @@ async function bootstrap(): Promise<void> {
     }
   });
 
+  const commitFallbackNameTagInput = (immediate: boolean) => {
+    if (!nameTagInputEl) return;
+    if (nameTagClearBtnEl) {
+      nameTagClearBtnEl.classList.toggle('hidden', nameTagInputEl.value.trim().length === 0);
+    }
+    if (nameTagDebounceTimer !== null) {
+      window.clearTimeout(nameTagDebounceTimer);
+      nameTagDebounceTimer = null;
+    }
+    const flush = () => {
+      nameTagDebounceTimer = null;
+      const curId = (settings.catBreed || 'black').trim();
+      if (curId === 'dafeiyu') return;
+      const activeCat = catList.find((c) => c.id === curId) ?? catList[0];
+      const curEntry = resolveCatNameTagEntry(
+        curId,
+        settings.catNameTags,
+        activeCat?.name,
+        activeCat?.builtin !== false,
+      );
+      const clean = sanitizeTagName(nameTagInputEl.value);
+      if (clean === curEntry.name) {
+        return;
+      }
+      const curCollar =
+        settings.collarColor === 'red' ||
+        settings.collarColor === 'blue' ||
+        settings.collarColor === 'pink' ||
+        settings.collarColor === 'green'
+          ? settings.collarColor
+          : 'none';
+      const patch: Partial<AppSettings> = {
+        catNameTags: {
+          ...(settings.catNameTags ?? {}),
+          [curId]: { name: clean, material: curEntry.material },
+        },
+      };
+      if (clean.length > 0 && curCollar === 'none') {
+        patch.collarColor = 'red';
+      }
+      void applySettingsPatch(patch);
+    };
+    if (immediate) {
+      flush();
+    } else {
+      nameTagDebounceTimer = window.setTimeout(flush, 90);
+    }
+  };
+
+  if (nameTagInputEl) {
+    nameTagInputEl.addEventListener('compositionstart', () => {
+      nameTagComposing = true;
+    });
+    nameTagInputEl.addEventListener('compositionend', () => {
+      nameTagComposing = false;
+      commitFallbackNameTagInput(true);
+    });
+    nameTagInputEl.addEventListener('input', () => {
+      if (nameTagComposing) {
+        if (nameTagClearBtnEl) {
+          nameTagClearBtnEl.classList.toggle('hidden', nameTagInputEl.value.trim().length === 0);
+        }
+        return;
+      }
+      commitFallbackNameTagInput(false);
+    });
+    nameTagInputEl.addEventListener('blur', () => {
+      if (nameTagComposing) return;
+      const clean = sanitizeTagName(nameTagInputEl.value);
+      nameTagInputEl.value = clean;
+      commitFallbackNameTagInput(true);
+    });
+    nameTagInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.isComposing && !nameTagComposing) {
+        e.preventDefault();
+        const clean = sanitizeTagName(nameTagInputEl.value);
+        nameTagInputEl.value = clean;
+        commitFallbackNameTagInput(true);
+        nameTagInputEl.blur();
+      } else if (e.key === 'Escape') {
+        e.stopPropagation();
+        if (!e.isComposing && !nameTagComposing) {
+          nameTagInputEl.blur();
+        }
+      }
+    });
+  }
+
+  if (nameTagClearBtnEl) {
+    nameTagClearBtnEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (nameTagDebounceTimer !== null) {
+        window.clearTimeout(nameTagDebounceTimer);
+        nameTagDebounceTimer = null;
+      }
+      nameTagComposing = false;
+      if (nameTagInputEl) {
+        nameTagInputEl.value = '';
+      }
+      const curId = (settings.catBreed || 'black').trim();
+      if (curId === 'dafeiyu') return;
+      const activeCat = catList.find((c) => c.id === curId) ?? catList[0];
+      const curEntry = resolveCatNameTagEntry(
+        curId,
+        settings.catNameTags,
+        activeCat?.name,
+        activeCat?.builtin !== false,
+      );
+      void applySettingsPatch({
+        catNameTags: {
+          ...(settings.catNameTags ?? {}),
+          [curId]: { name: '', material: curEntry.material },
+        },
+      });
+    });
+  }
+
   menuEl.addEventListener('click', (e) => {
     const target = (e.target as HTMLElement).closest<HTMLElement>(
-      '[data-action], [data-scale], [data-breed], [data-rendermode], [data-collar], [data-headphonemode], [data-tabletmode], [data-gamepadmode], [data-eyegazemode], [data-kblayout], [data-kborient], [data-pointer], [data-finish], [data-tailmode], [data-fpscap], [data-lang]',
+      '[data-action], [data-scale], [data-breed], [data-rendermode], [data-collar], [data-tagmat], [data-headphonemode], [data-tabletmode], [data-gamepadmode], [data-eyegazemode], [data-kblayout], [data-kborient], [data-pointer], [data-finish], [data-tailmode], [data-fpscap], [data-lang]',
     );
     if (!target) return;
 
@@ -2795,6 +3444,27 @@ async function bootstrap(): Promise<void> {
       return;
     }
 
+    const tagMatAttr = target.dataset.tagmat;
+    if (isNameTagMaterial(tagMatAttr)) {
+      const curId = (settings.catBreed || 'black').trim();
+      if (curId !== 'dafeiyu') {
+        const activeCat = catList.find((c) => c.id === curId) ?? catList[0];
+        const curEntry = resolveCatNameTagEntry(
+          curId,
+          settings.catNameTags,
+          activeCat?.name,
+          activeCat?.builtin !== false,
+        );
+        void applySettingsPatch({
+          catNameTags: {
+            ...(settings.catNameTags ?? {}),
+            [curId]: { name: curEntry.name, material: tagMatAttr },
+          },
+        });
+      }
+      return;
+    }
+
     const pointer = target.dataset.pointer;
     if (pointer === 'mouse' || pointer === 'trackpad') {
       void applySettingsPatch({ trackpadEnabled: pointer === 'trackpad' });
@@ -2834,6 +3504,11 @@ async function bootstrap(): Promise<void> {
 
     const breedAttr = target.dataset.breed;
     if (breedAttr) {
+      if (nameTagDebounceTimer !== null) {
+        window.clearTimeout(nameTagDebounceTimer);
+        nameTagDebounceTimer = null;
+      }
+      nameTagComposing = false;
       void applySettingsPatch({ catBreed: breedAttr });
       closeContextMenu();
       return;

@@ -91,11 +91,63 @@ function resolveDisplayLabel(session: string | undefined, source: string | undef
   return isOpaqueSessionId(key) ? 'AI' : key;
 }
 
+export interface AgentBubbleAnchorInput {
+  stageHeight: number;
+  peekEdge: 'none' | 'left' | 'right';
+  is3D: boolean;
+  keyboardLayout: string;
+  headphonesOn: boolean;
+  catBreed: string;
+}
+
+export interface AgentBubbleAnchorResult {
+  /** Desired CSS `bottom` distance from the window bottom edge so the lowest bubble hugs right above the cat. */
+  desiredBottomPx: number;
+  /** Space already available inside the un-extended pet stage above the bottom-most bubble anchor. */
+  builtInHeadroomPx: number;
+}
+
+/**
+ * Computes the vertical bottom-anchor for the upward-stacking agent bubble container.
+ * - Normal seated mode: clears ears / gaming headset / Dafeiyu top contour closely without covering the pet.
+ * - Edge-peek mode (`left` / `right`): drops right onto the peeking head's upper contour (`ry ≈ 0.30–0.34`)
+ *   so status pills hug the peeking pet instead of floating far away at the top center.
+ */
+export function computeAgentBubbleAnchor(input: AgentBubbleAnchorInput): AgentBubbleAnchorResult {
+  const stageH = Math.max(1, input.stageHeight);
+  const topMargin = 6;
+  const gapAbovePet = Math.max(4, Math.min(7, Math.round(stageH * 0.014)));
+  const isDafeiyu = input.catBreed === 'dafeiyu';
+  const layout = input.keyboardLayout;
+
+  let headTopFrac: number;
+  if (input.peekEdge === 'left' || input.peekEdge === 'right') {
+    headTopFrac = isDafeiyu ? 0.285 : 0.275;
+  } else if (isDafeiyu) {
+    headTopFrac = layout === '108' ? 0.195 : layout === '98' ? 0.205 : 0.215;
+  } else if (input.is3D) {
+    if (layout === '108') headTopFrac = input.headphonesOn ? 0.185 : 0.208;
+    else if (layout === '98') headTopFrac = input.headphonesOn ? 0.159 : 0.184;
+    else headTopFrac = input.headphonesOn ? 0.134 : 0.162;
+  } else {
+    if (layout === '108') headTopFrac = input.headphonesOn ? 0.112 : 0.145;
+    else if (layout === '98') headTopFrac = input.headphonesOn ? 0.128 : 0.164;
+    else headTopFrac = input.headphonesOn ? 0.146 : 0.186;
+  }
+
+  const anchorTopPx = Math.max(topMargin, Math.round(stageH * headTopFrac) - gapAbovePet);
+  return {
+    desiredBottomPx: Math.max(0, Math.round(stageH - anchorTopPx)),
+    builtInHeadroomPx: Math.max(0, anchorTopPx - topMargin),
+  };
+}
+
 export interface AgentCompanionOptions {
   bubbleEl: HTMLDivElement | null;
   getTarget: () => AgentCompanionTarget | null;
   is3DTarget: () => boolean;
   allowSound: () => boolean;
+  onLayoutChange?: () => void;
 }
 
 export class AgentCompanionController {
@@ -103,10 +155,11 @@ export class AgentCompanionController {
   private readonly getTarget: () => AgentCompanionTarget | null;
   private readonly is3DTarget: () => boolean;
   private readonly allowSound: () => boolean;
+  private readonly onLayoutChange?: () => void;
 
   private activeStatus: AgentStatusKind = 'idle';
   private privacyPaused = false;
-  /** Per-session stacked bubbles; Map preserves insertion order = top-to-bottom stack order. */
+  /** Per-session stacked bubbles; Map preserves insertion order = bottom-to-top stack order (CSS column-reverse). */
   private readonly bubbles = new Map<string, SessionBubble>();
   /** Per-session ordering & post-done race guard (#128). */
   private readonly sessionGuards = new Map<string, SessionGuard>();
@@ -125,6 +178,7 @@ export class AgentCompanionController {
     this.getTarget = opts.getTarget;
     this.is3DTarget = opts.is3DTarget;
     this.allowSound = opts.allowSound;
+    this.onLayoutChange = opts.onLayoutChange;
   }
 
   public setPrivacyMode(active: boolean): void {
@@ -141,6 +195,7 @@ export class AgentCompanionController {
       }
       this.syncTyping();
     }
+    this.onLayoutChange?.();
   }
 
   /** Pause synthetic coding keystrokes briefly so the user's real keyboard/mouse always wins. */
@@ -551,6 +606,7 @@ export class AgentCompanionController {
       host.classList.remove('hidden');
     }
     this.armTtl(entry, ttlMs);
+    this.onLayoutChange?.();
   }
 
   private removeBubble(key: string, animate: boolean): void {
@@ -564,7 +620,10 @@ export class AgentCompanionController {
     const el = entry.el;
     if (animate) {
       el.classList.add('leaving');
-      window.setTimeout(() => el.remove(), 180);
+      window.setTimeout(() => {
+        el.remove();
+        this.onLayoutChange?.();
+      }, 180);
     } else {
       el.remove();
     }
@@ -573,6 +632,7 @@ export class AgentCompanionController {
       this.activeStatus = 'idle';
     }
     this.syncTyping();
+    this.onLayoutChange?.();
   }
 
   private hideBubble(key?: string): void {
@@ -584,6 +644,7 @@ export class AgentCompanionController {
       this.removeBubble(k, false);
     }
     this.bubbleEl?.classList.add('hidden');
+    this.onLayoutChange?.();
   }
 
   /** OR logic across live sessions: keep typing animation active as long as any session wants it. */
