@@ -81,19 +81,20 @@
 
 <a id="download"></a>
 
-## 📥 クイックダウンロード（`v5.1.6`）
+## 📥 クイックダウンロード（`v5.1.7`）
 
-> ✨ **v5.1.6 の改善**：**macOS 動作の大幅軽量化**（3D 猫交代アニメ再生中のカクつき根絶・ウォームキャッシュ導入・AppKit メインスレッド同期削減・AX パスワード検出のタイムアウト＆バックオフ）、**トラックパッド追従強化**（マルチタッチ重心・外付け Magic Trackpad 対応・スリープ復帰・ポインタ/スクロールフォールバック）、**三毛猫の怒り交代時のオレンジ側面修正**、および `kurocat.org` 定期アップデート確認を追加しました。詳細は [Releases](https://github.com/qianyiai/KuroCat/releases) をご覧ください。
+> ✨ **v5.1.7 の改善**：**Windows / macOS タスクバー・メニューバーからの統一カスタムコントロールパネル表示**（非表示/一時停止時のワンクリック復帰バーとマルチディスプレイ選択に対応）、**多言語対応お魚ネームタグ**（3D/2D/OBS/Android/MCP 同期）、**KylinOS V10 ネイティブ版（amd64/arm64）**、**縮小時の見切れ・AI バブル 3 方向自動拡張修正（#150）**、さらに Wayland 入力＆画面ロック保護（#147）、Linux AT-SPI2 パスワード保護強化（#149）、Android おやつ給餌修正（#151）、CAD 軽量化（#152）、AI Hook 自動修復（#153）、Valve Steam Controller 対応（#154）を反映しました。詳細は [Releases](https://github.com/qianyiai/KuroCat/releases) をご覧ください。
 
 | プラットフォーム | 推奨パッケージ | サイズ | ダウンロード |
 | --- | --- | :---: | --- |
-| **🪟 Windows 10 / 11** | x64 インストーラー（65% / 98 / 108 / Mac 切替内蔵） | 2.95 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.6/KuroCat-5.1.6-x64-setup.exe) · [**高速 CDN**](https://kurocat.org/ja/#download) |
-| **🍎 macOS 10.15+** | Apple Silicon (M1–M4) &amp; Intel ユニバーサル DMG | 7.91 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.6/KuroCat-v5.1.6-macos-universal.dmg) · [**高速 CDN**](https://kurocat.org/releases/v5.1.6/KuroCat-v5.1.6-macos-universal.dmg) |
-| **🐧 Linux (x86_64)** | Ubuntu 22.04+ / Debian 12+ | 3.46 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**`.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.6/KuroCat-v5.1.6-linux-amd64.deb) · [**`.AppImage`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.6/KuroCat-v5.1.6-linux-amd64.AppImage) · [**高速 CDN**](https://kurocat.org/ja/#linux-download) |
-| **🐧 Linux (ARM64)** | ARM64 / Raspberry Pi | 3.48 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**`.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.6/KuroCat-v5.1.6-linux-arm64.deb) · [**`.AppImage`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.6/KuroCat-v5.1.6-linux-arm64.AppImage) · [**高速 CDN**](https://kurocat.org/ja/#linux-download) |
+| **🪟 Windows 10 / 11** | x64 インストーラー（65% / 98 / 108 / Mac 切替内蔵） | 3.02 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.7/KuroCat-5.1.7-x64-setup.exe) · [**高速 CDN**](https://kurocat.org/ja/#download) |
+| **🍎 macOS 10.15+** | Apple Silicon (M1–M4) &amp; Intel ユニバーサル DMG | 8.09 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.7/KuroCat-v5.1.7-macos-universal.dmg) · [**高速 CDN**](https://kurocat.org/releases/v5.1.7/KuroCat-v5.1.7-macos-universal.dmg) |
+| **🐧 Linux (x86_64)** | Ubuntu 22.04+ / Debian 12+ | 3.57 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**`.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.7/KuroCat-v5.1.7-linux-amd64.deb) · [**`.AppImage`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.7/KuroCat-v5.1.7-linux-amd64.AppImage) · [**高速 CDN**](https://kurocat.org/ja/#linux-download) |
+| **🐧 Linux (ARM64)** | ARM64 / Raspberry Pi | 3.59 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**`.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.7/KuroCat-v5.1.7-linux-arm64.deb) · [**`.AppImage`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.7/KuroCat-v5.1.7-linux-arm64.AppImage) · [**高速 CDN**](https://kurocat.org/ja/#linux-download) |
+| **🐉 KylinOS V10 SP1** | ネイティブ GTK3 + WebKitGTK-4.0 (GLIBC 2.31) | 2.11 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**x86_64 `.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.7/KuroCat-v5.1.7-kylin-v10-amd64.deb) · [**ARM64 `.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.7/KuroCat-v5.1.7-kylin-v10-arm64.deb) |
 | **🖥️ Windows 7 SP1 (64bit)** | x64 ポータブル（オフライン WebView2 109 同梱） | 179.9 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) · [**高速 CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) |
 | **🖥️ Windows 7 SP1 (32bit)** | x86 ポータブル（オフライン WebView2 109 同梱） | 160.0 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) · [**高速 CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) |
-| **🤖 Android** | Android APK | 6.18 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-android.apk) · [**高速 CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-android.apk) |
+| **🤖 Android** | Android APK | 6.23 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.7/KuroCat-v5.1.7-android.apk) · [**高速 CDN**](https://kurocat.org/releases/v5.1.7/KuroCat-v5.1.7-android.apk) |
 
 **🍺 macOS Homebrew ワンライン導入**（推奨・隔離属性を自動解除するため手動 `xattr` 不要）：
 
