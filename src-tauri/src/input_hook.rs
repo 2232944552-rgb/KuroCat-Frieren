@@ -4746,7 +4746,7 @@ pub mod linux_hook {
         const BTN_STYLUS: u16 = 331;
 
         ensure_linux_lock_watcher_started();
-        let (init_w, init_h) = screen_size();
+        let (init_w, init_h) = primary_screen_size();
         if !HAS_CURSOR.load(Ordering::Relaxed) {
             LAST_CURSOR_X.store(init_w / 2, Ordering::Relaxed);
             LAST_CURSOR_Y.store(init_h / 2, Ordering::Relaxed);
@@ -4882,7 +4882,7 @@ pub mod linux_hook {
             }
 
             if !session_locked && (rel_dx != 0 || rel_dy != 0) {
-                let (sw, sh) = screen_size();
+                let (sw, sh) = primary_screen_size();
                 let next_x = (LAST_CURSOR_X.load(Ordering::Relaxed) + rel_dx).clamp(0, sw.max(1));
                 let next_y = (LAST_CURSOR_Y.load(Ordering::Relaxed) + rel_dy).clamp(0, sh.max(1));
                 LAST_CURSOR_X.store(next_x, Ordering::Relaxed);
