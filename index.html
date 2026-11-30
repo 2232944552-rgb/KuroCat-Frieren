@@ -86,7 +86,7 @@
         </div>
       </div>
       <div class="menu-scale-row" id="nametag-row">
-        <span class="menu-scale-label" data-i18n="menu.nametag_short">小鱼猫牌</span>
+        <label class="menu-scale-label" for="nametag-enabled" data-i18n="menu.nametag_short">小鱼猫牌</label>
         <div class="nametag-input-wrap nametag-input-wrap-full">
           <input
             id="nametag-input"
@@ -108,6 +108,10 @@
             aria-label="Clear"
           >×</button>
         </div>
+        <span class="nametag-switch">
+          <input id="nametag-enabled" type="checkbox" role="switch" checked />
+          <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+        </span>
       </div>
       <div class="menu-scale-row hidden" id="nametag-mat-row">
         <span class="menu-scale-label" data-i18n="menu.nametag_material_short">鱼牌质感</span>

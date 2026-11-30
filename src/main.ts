@@ -257,6 +257,7 @@ const btnTailDoneEl = document.getElementById('btn-tail-done') as HTMLButtonElem
 const btnTailCancelEl = document.getElementById('btn-tail-cancel') as HTMLButtonElement;
 const tailModeBadgeEl = document.getElementById('tail-mode-badge') as HTMLSpanElement;
 const tailKeysCountEl = document.getElementById('tail-keys-count') as HTMLSpanElement;
+const nameTagSwitch = document.querySelector<HTMLInputElement>('#nametag-enabled');
 const nameTagRowEl = document.getElementById('nametag-row') as HTMLDivElement | null;
 const nameTagInputEl = document.getElementById('nametag-input') as HTMLInputElement | null;
 const nameTagClearBtnEl = document.getElementById('nametag-clear-btn') as HTMLButtonElement | null;
@@ -1309,6 +1310,8 @@ function syncMenuUI(): void {
   if (collarRowEl) {
     collarRowEl.classList.toggle('hidden', isDafeiyu);
   }
+  if (nameTagSwitch) nameTagSwitch.checked = !activeTagEntry.hidden;
+  if (nameTagInputEl?.parentElement) nameTagInputEl.parentElement.hidden = !!activeTagEntry.hidden;
   if (nameTagRowEl) {
     nameTagRowEl.classList.toggle('hidden', isDafeiyu);
   }
@@ -1325,7 +1328,7 @@ function syncMenuUI(): void {
   if (nameTagMatRowEl) {
     nameTagMatRowEl.classList.toggle(
       'hidden',
-      isDafeiyu || activeTagEntry.name.length === 0 || collarColor === 'none',
+      isDafeiyu || !!activeTagEntry.hidden || activeTagEntry.name.length === 0 || collarColor === 'none',
     );
   }
   document.querySelectorAll<HTMLButtonElement>('[data-tagmat]').forEach((btn) => {
@@ -3301,7 +3304,7 @@ async function bootstrap(): Promise<void> {
       const patch: Partial<AppSettings> = {
         catNameTags: {
           ...(settings.catNameTags ?? {}),
-          [curId]: { name: clean, material: curEntry.material },
+          [curId]: { ...curEntry, name: clean },
         },
       };
       if (clean.length > 0 && curCollar === 'none') {
@@ -3315,6 +3318,13 @@ async function bootstrap(): Promise<void> {
       nameTagDebounceTimer = window.setTimeout(flush, 90);
     }
   };
+
+  nameTagSwitch?.addEventListener('change', () => {
+    const id = settings.catBreed || 'black';
+    const cat = catList.find(c => c.id === id);
+    const entry = resolveCatNameTagEntry(id, settings.catNameTags, cat?.name, cat?.builtin !== false);
+    void applySettingsPatch({ catNameTags: { ...settings.catNameTags, [id]: { ...entry, hidden: !nameTagSwitch.checked } } });
+  });
 
   if (nameTagInputEl) {
     nameTagInputEl.addEventListener('compositionstart', () => {
@@ -3378,7 +3388,7 @@ async function bootstrap(): Promise<void> {
       void applySettingsPatch({
         catNameTags: {
           ...(settings.catNameTags ?? {}),
-          [curId]: { name: '', material: curEntry.material },
+          [curId]: { ...curEntry, name: '' },
         },
       });
     });
@@ -3458,7 +3468,7 @@ async function bootstrap(): Promise<void> {
         void applySettingsPatch({
           catNameTags: {
             ...(settings.catNameTags ?? {}),
-            [curId]: { name: curEntry.name, material: tagMatAttr },
+            [curId]: { ...curEntry, material: tagMatAttr },
           },
         });
       }

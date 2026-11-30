@@ -381,6 +381,8 @@ pub fn normalize_name_tag_material(raw: &str) -> String {
 #[serde(rename_all = "camelCase")]
 pub struct CatNameTagEntry {
     #[serde(default)]
+    pub hidden: bool,
+    #[serde(default)]
     pub name: String,
     #[serde(default = "default_name_tag_material")]
     pub material: String,
@@ -401,6 +403,7 @@ pub fn normalize_cat_name_tags(
         out.insert(
             id,
             CatNameTagEntry {
+                hidden: v.hidden,
                 name: normalize_name_tag_text(&v.name),
                 material: normalize_name_tag_material(&v.material),
             },
@@ -1406,6 +1409,7 @@ mod tests {
         s.cat_name_tags.insert(
             "black".to_string(),
             CatNameTagEntry {
+                hidden: true,
                 name: normalize_name_tag_text(" Kuro "),
                 material: normalize_name_tag_material("silver"),
             },
@@ -1413,6 +1417,7 @@ mod tests {
         s.cat_name_tags.insert(
             "ragdoll".to_string(),
             CatNameTagEntry {
+                hidden: false,
                 name: normalize_name_tag_text(" 朵朵 "),
                 material: normalize_name_tag_material("rose"),
             },
@@ -1420,6 +1425,7 @@ mod tests {
         s.cat_name_tags.insert(
             "dafeiyu".to_string(),
             CatNameTagEntry {
+                hidden: false,
                 name: "ignored".to_string(),
                 material: "gold".to_string(),
             },
@@ -1430,6 +1436,9 @@ mod tests {
         assert_eq!(saved["catNameTags"]["black"]["name"].as_str(), Some("Kuro"));
         assert_eq!(saved["catNameTags"]["ragdoll"]["material"].as_str(), Some("rose"));
         let back: AppSettings = serde_json::from_value(saved).unwrap();
+        assert!(back.cat_name_tags["black"].hidden);
+        let legacy: CatNameTagEntry = serde_json::from_str(r#"{"name":"Kuro"}"#).unwrap();
+        assert!(!legacy.hidden);
         assert_eq!(back.cat_name_tags.get("black").unwrap().name, "Kuro");
         assert_eq!(back.cat_name_tags.get("ragdoll").unwrap().material, "rose");
     }

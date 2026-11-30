@@ -2098,6 +2098,7 @@ fn execute_tool(
                 let eff_locale = crate::i18n::effective_locale(&s.language);
                 let entry = s.cat_name_tags.entry(breed_id.clone()).or_insert_with(|| {
                     crate::config::CatNameTagEntry {
+                        hidden: false,
                         name: crate::config::default_cat_tag_name_for_locale(&breed_id, eff_locale)
                             .to_string(),
                         material: crate::config::default_name_tag_material(),

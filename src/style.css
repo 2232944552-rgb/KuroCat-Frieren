@@ -2066,6 +2066,37 @@ html.win7-ulw-mode .floating-side-menu.scheme-a-menu {
 }
 
 /* Fish Name Tag Inline Input & Finish Swatches */
+#nametag-row {
+  flex-direction: row;
+  align-items: center;
+}
+#nametag-row label {
+  margin-right: auto;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+#nametag-row .nametag-input-wrap { min-width: 0; }
+.nametag-switch {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.nametag-switch input {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.nametag-switch input:focus-visible + .toggle-track {
+  outline: 2px solid #c8f538;
+  outline-offset: 2px;
+}
+.nametag-input-wrap[hidden] { display: none; }
+
 .nametag-input-wrap {
   position: relative;
   display: inline-flex;
@@ -2330,12 +2361,14 @@ html.win7-ulw-mode .floating-side-menu.scheme-a-menu {
   outline-offset: 1px;
 }
 
+.nametag-switch input:checked + .toggle-track,
 .handover-switch[aria-checked="true"] .toggle-track,
 .toggle-row.is-on .toggle-track {
   background: #c8f538;
   border-color: #c8f538;
 }
 
+.nametag-switch input:checked + .toggle-track .toggle-thumb,
 .handover-switch[aria-checked="true"] .toggle-thumb,
 .toggle-row.is-on .toggle-thumb {
   transform: translateX(13px);
