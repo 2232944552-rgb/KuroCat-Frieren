@@ -52,7 +52,7 @@
       </div>
     </div>
 
-    <div id="context-menu" class="context-menu hidden">
+    <template id="context-menu-tpl"><div id="context-menu" class="context-menu hidden">
       <div class="menu-header" id="menu-header">🐈‍⬛ KuroCat 小黑猫</div>
       <div class="menu-scale-row">
         <div class="card-head">
@@ -92,6 +92,7 @@
             id="nametag-input"
             class="nametag-input"
             type="text"
+            size="1"
             maxlength="8"
             autocomplete="off"
             spellcheck="false"
@@ -379,7 +380,7 @@
       <button class="menu-item danger" data-action="quit">
         <span data-i18n="menu.quit">退出 KuroCat</span>
       </button>
-    </div>
+    </div></template>
 
     <script type="module" src="/src/main.ts"></script>
   </body>
