@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="website/public/assets/kurocat-icon.png" alt="KuroCat" width="84" height="84" />
+  <img src="../../website/public/assets/kurocat-icon.png" alt="KuroCat" width="84" height="84" />
   <h1>KuroCat — オープンソース 3D デスクトップタイピング黒猫 &amp; AI コンパニオン</h1>
   <p>
     <strong>無料オープンソースの 3D / 2D 透過・最前面デスクトップタイピング黒猫 &amp; AI コーディング相棒</strong><br />
@@ -7,10 +7,15 @@
   </p>
 
   <p>
-    <a href="./README.md">🇨🇳 简体中文</a> &nbsp;·&nbsp;
-    <a href="./README.en.md">🇺🇸 English</a> &nbsp;·&nbsp;
-    <strong>🇯🇵 日本語</strong> &nbsp;·&nbsp;
-    <a href="./README.ko.md">🇰🇷 한국어</a>
+    <a href="../../README.md">简体中文</a> &nbsp;·&nbsp;
+    <a href="./README.zh-TW.md">繁體中文</a> &nbsp;·&nbsp;
+    <a href="../../README.en.md">English</a> &nbsp;·&nbsp;
+    <strong>日本語</strong> &nbsp;·&nbsp;
+    <a href="./README.ko.md">한국어</a> &nbsp;·&nbsp;
+    <a href="./README.es.md">Español</a> &nbsp;·&nbsp;
+    <a href="./README.pt-BR.md">Português</a> &nbsp;·&nbsp;
+    <a href="./README.ru.md">Русский</a> &nbsp;·&nbsp;
+    <a href="./README.de.md">Deutsch</a>
   </p>
 
   <p>
@@ -44,7 +49,7 @@
 > 公式フォルダ [**「KuroCat 谦一_官方」を Quark クラウドで開く →**](https://pan.quark.cn/s/673684ea4103)（アプリ共有コード：`/~f3813cZv6O~:/`）。開くだけで無料オープンソース開発の応援になります！
 
 > [!CAUTION]
-> **偽サイト `kurocat.net`（マルウェア危険）**：実行厳禁！公式は [**kurocat.org**](https://kurocat.org/ja/) のみ · [**詳細・対処**](https://kurocat.org/ja/security/) · [`SECURITY.md`](./SECURITY.md)
+> **偽サイト `kurocat.net`（マルウェア危険）**：実行厳禁！公式は [**kurocat.org**](https://kurocat.org/ja/) のみ · [**詳細・対処**](https://kurocat.org/ja/security/) · [`SECURITY.md`](../../SECURITY.md)
 
 ## 🎬 実機デモ
 
@@ -52,7 +57,7 @@
   <tr>
     <td align="center" width="52%" valign="top">
       <a href="https://kurocat.org/ja/#playground" target="_blank" rel="noopener">
-        <img src="docs/wake-pet-demo-ja.webp" alt="KuroCat 3D 黒猫デモ（居眠り → 起床時の不機嫌 → なでなでゴロゴロ）" width="380" />
+        <img src="../wake-pet-demo-ja.webp" alt="KuroCat 3D 黒猫デモ（居眠り → 起床時の不機嫌 → なでなでゴロゴロ）" width="380" />
       </a>
       <br />
       <strong>🐈‍⬛ <a href="https://kurocat.org/ja/#playground">公式サイトで 3D リアルタイム体験（タイピング＆なでなで）→</a></strong>
@@ -64,7 +69,7 @@
     </td>
     <td align="center" width="48%" valign="top">
       <a href="https://kurocat.org/ja/#whale-demo" target="_blank" rel="noopener">
-        <img src="docs/whale-demo-ja.webp" alt="KuroCat クジラ娘（大肥魚）14 秒デモ動画" width="272" />
+        <img src="../whale-demo-ja.webp" alt="KuroCat クジラ娘（大肥魚）14 秒デモ動画" width="272" />
       </a>
       <br />
       <strong>🐳 <a href="https://kurocat.org/ja/#whale-demo">クジラ娘 1080P 60fps デモ動画を見る →</a></strong>
@@ -157,11 +162,11 @@ brew install --cask qianyiai/tap/kurocat
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="website/public/assets/showcase-108key.webp" alt="65% / 108 キー＆双方向視点" />
+      <img src="../../website/public/assets/showcase-108key.webp" alt="65% / 108 キー＆双方向視点" />
       <br /><sub>65% コンパクト / 108 フルサイズ × 猫視点 / 視聴者視点</sub>
     </td>
     <td align="center" width="50%">
-      <img src="website/public/assets/showcase-mouse.webp" alt="マウス左右クリック独立ハイライト＆自動更新" />
+      <img src="../../website/public/assets/showcase-mouse.webp" alt="マウス左右クリック独立ハイライト＆自動更新" />
       <br /><sub>マウス左／右クリック独立発光 ＋ アプリ内自動更新</sub>
     </td>
   </tr>
@@ -225,9 +230,9 @@ brew install --cask qianyiai/tap/kurocat
 
 <a href="https://kurocat.org/ja/#growth">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://kurocat.org/api/growth-chart?theme=dark&amp;lang=ja" />
-    <source media="(prefers-color-scheme: light)" srcset="https://kurocat.org/api/growth-chart?theme=light&amp;lang=ja" />
-    <img alt="KuroCat 累計ダウンロード数・GitHub Stars リアルタイム成長グラフ" src="https://kurocat.org/api/growth-chart?theme=dark&amp;lang=ja" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://kurocat.org/api/growth-chart?theme=dark&amp;lang=en" />
+    <source media="(prefers-color-scheme: light)" srcset="https://kurocat.org/api/growth-chart?theme=light&amp;lang=en" />
+    <img alt="KuroCat 累計ダウンロード数・GitHub Stars リアルタイム成長グラフ" src="https://kurocat.org/api/growth-chart?theme=dark&amp;lang=en" width="100%" />
   </picture>
 </a>
 
@@ -254,7 +259,7 @@ npm run tauri:build
 
 ## 📄 ライセンスと謝辞
 
-[MIT License](LICENSE) のもとで完全無料・オープンソースとして公開しています。気に入っていただけたらぜひ ⭐ Star で応援してください！
+[MIT License](../../LICENSE) のもとで完全無料・オープンソースとして公開しています。気に入っていただけたらぜひ ⭐ Star で応援してください！
 
 - **🐳 大肥魚（クジラ娘）** 素材は MIT ライセンスの [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet)（派生元 [QCYTSN/dsh-dafeiyu](https://github.com/QCYTSN/dsh-dafeiyu)）に基づいています（`src/assets/dafeiyu/LICENSE-MIT.txt`）。
 - **コントリビューター**：[@XYZliang](https://github.com/XYZliang), [@CandySunPlus](https://github.com/CandySunPlus) (#51), [@Jack-GPT](https://github.com/Jack-GPT) (#47, #64), [@Mangome](https://github.com/Mangome) (#67, #68), [@Zyred9](https://github.com/Zyred9) (#42, #48), [@bj-wangxiaoxiao](https://github.com/bj-wangxiaoxiao) (#65, #93), [@hacksmo](https://github.com/hacksmo) (#45), [@LiMuhua](https://github.com/LiMuhua) (#75), [@wte-81](https://github.com/wte-81) (#56, #83, #111), [@Perfect9s](https://github.com/Perfect9s) (#86), [@oitsukiii](https://github.com/oitsukiii) (#123), [@hsm-lv](https://github.com/hsm-lv) (#141) の皆様に感謝いたします。

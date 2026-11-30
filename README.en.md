@@ -7,10 +7,15 @@
   </p>
 
   <p>
-    <a href="./README.md">🇨🇳 简体中文</a> &nbsp;·&nbsp;
-    <strong>🇺🇸 English</strong> &nbsp;·&nbsp;
-    <a href="./README.ja.md">🇯🇵 日本語</a> &nbsp;·&nbsp;
-    <a href="./README.ko.md">🇰🇷 한국어</a>
+    <a href="./README.md">简体中文</a> &nbsp;·&nbsp;
+    <a href="./docs/i18n/README.zh-TW.md">繁體中文</a> &nbsp;·&nbsp;
+    <strong>English</strong> &nbsp;·&nbsp;
+    <a href="./docs/i18n/README.ja.md">日本語</a> &nbsp;·&nbsp;
+    <a href="./docs/i18n/README.ko.md">한국어</a> &nbsp;·&nbsp;
+    <a href="./docs/i18n/README.es.md">Español</a> &nbsp;·&nbsp;
+    <a href="./docs/i18n/README.pt-BR.md">Português</a> &nbsp;·&nbsp;
+    <a href="./docs/i18n/README.ru.md">Русский</a> &nbsp;·&nbsp;
+    <a href="./docs/i18n/README.de.md">Deutsch</a>
   </p>
 
   <p>
