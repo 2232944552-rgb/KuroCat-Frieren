@@ -66,19 +66,25 @@ jobs:
         shell: pwsh
         env:
           SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
+          SIGNPATH_RELEASE_ENABLED: ${{ vars.SIGNPATH_RELEASE_ENABLED }}
           INPUT_POLICY: ${{ inputs.signpath_policy }}
           GITHUB_REF: ${{ github.ref }}
         run: |
           $hasToken = -not [string]::IsNullOrWhiteSpace($env:SIGNPATH_API_TOKEN)
+          $releaseEnabled = ($env:SIGNPATH_RELEASE_ENABLED -eq 'true')
           $policy = if ([string]::IsNullOrWhiteSpace($env:INPUT_POLICY) -or $env:INPUT_POLICY -eq 'auto') {
-            if ($env:GITHUB_REF -like 'refs/tags/v*') { 'release-signing' } else { 'test-signing' }
+            if ($env:GITHUB_REF -like 'refs/tags/v*') {
+              if ($releaseEnabled) { 'release-signing' } else { 'none' }
+            } else {
+              'test-signing'
+            }
           } else {
             $env:INPUT_POLICY
           }
           $enabled = ($hasToken -and $policy -ne 'none')
           "enabled=$($enabled.ToString().ToLower())" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           "policy=$policy" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-          Write-Host "SignPath config: enabled=$enabled policy=$policy hasToken=$hasToken"
+          Write-Host "SignPath config: enabled=$enabled policy=$policy hasToken=$hasToken releaseEnabled=$releaseEnabled"
 
       - name: Build Tauri app binary (Windows x64)
         run: npm run tauri -- build --no-bundle
