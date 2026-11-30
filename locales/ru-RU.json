@@ -188,6 +188,10 @@
     "display_primary": "Основной",
     "display_nth": "Монитор {n}"
   },
+  "privacy": {
+    "keys_hidden": "🔒 Ввод пароля · клавиши скрыты",
+    "keys_hidden_dafeiyu": "🔒 Ничего не вижу · клавиши скрыты"
+  },
   "breeds": {
     "black": "Чёрный кот",
     "ragdoll": "Рэгдолл",

@@ -188,6 +188,10 @@
     "display_primary": "メイン",
     "display_nth": "ディスプレイ {n}"
   },
+  "privacy": {
+    "keys_hidden": "🔒 パスワード入力中 · キー非表示",
+    "keys_hidden_dafeiyu": "🔒 見ていません · キー非表示"
+  },
   "breeds": {
     "black": "黒猫",
     "ragdoll": "ラグドール",

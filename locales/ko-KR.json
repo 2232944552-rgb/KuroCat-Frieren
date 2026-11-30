@@ -188,6 +188,10 @@
     "display_primary": "주 모니터",
     "display_nth": "모니터 {n}"
   },
+  "privacy": {
+    "keys_hidden": "🔒 비밀번호 입력 중 · 키 숨김",
+    "keys_hidden_dafeiyu": "🔒 보지 않아요 · 키 숨김"
+  },
   "breeds": {
     "black": "검은 고양이",
     "ragdoll": "랙돌",

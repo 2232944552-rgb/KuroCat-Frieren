@@ -188,6 +188,10 @@
     "display_primary": "主显示器",
     "display_nth": "显示器 {n}"
   },
+  "privacy": {
+    "keys_hidden": "🔒 密码输入中 · 已隐藏按键",
+    "keys_hidden_dafeiyu": "🔒 非礼勿视 · 已隐藏按键"
+  },
   "breeds": {
     "black": "经典小黑猫",
     "ragdoll": "暖奶茶布偶猫",

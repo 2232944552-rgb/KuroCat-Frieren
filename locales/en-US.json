@@ -188,6 +188,10 @@
     "display_primary": "Primary",
     "display_nth": "Display {n}"
   },
+  "privacy": {
+    "keys_hidden": "🔒 Password entry · keys hidden",
+    "keys_hidden_dafeiyu": "🔒 See no evil · keys hidden"
+  },
   "breeds": {
     "black": "Black Cat",
     "ragdoll": "Ragdoll",
