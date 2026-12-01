@@ -315,8 +315,7 @@ gh secret set MACOS_SIGNING_CERT_PASSWORD < /path/outside/repo/kurocat-signing/k
     <td>
       <strong>神图 · 让短视频玩法更简单</strong> &nbsp;<code>友情推广</code><br /><br />
       如果你在做 <strong>抖音 / 小红书 / 快手 / B站 / 知乎</strong> 自媒体或短视频变现，欢迎扫码体验「神图」小程序——品类丰富、上新快、转化高，支持零门槛免费教学。<br /><br />
-      <code>🎬 多平台玩法覆盖</code> &nbsp; <code>⚡ 品类丰富 · 上新快</code> &nbsp; <code>📈 高转化变现</code> &nbsp; <code>🎓 免费上手教学</code><br /><br />
-      <sub>ℹ️ 友情推广 · 仅展示于中文文档页脚。</sub>
+      <code>🎬 多平台玩法覆盖</code> &nbsp; <code>⚡ 品类丰富 · 上新快</code> &nbsp; <code>📈 高转化变现</code> &nbsp; <code>🎓 免费上手教学</code>
     </td>
   </tr>
 </table>
