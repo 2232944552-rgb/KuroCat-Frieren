@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../website/public/assets/kurocat-icon.png" alt="KuroCat" width="64" height="64" />
+  <img src="../kurocat-icon.png" alt="KuroCat" width="64" height="64" />
   <h1>KuroCat — Open-Source 3D Чёрный Кот на Рабочий Стол &amp; AI-Компаньон</h1>
   <p>
     <strong>Бесплатный прозрачный 3D / 2D питомец поверх всех окон для печати и работы с ИИ</strong><br />
@@ -9,7 +9,7 @@
   <p>
     <a href="../../README.md">简体中文</a> &nbsp;·&nbsp;
     <a href="./README.zh-TW.md">繁體中文</a> &nbsp;·&nbsp;
-    <a href="../../README.en.md">English</a> &nbsp;·&nbsp;
+    <a href="./README.en.md">English</a> &nbsp;·&nbsp;
     <a href="./README.ja.md">日本語</a> &nbsp;·&nbsp;
     <a href="./README.ko.md">한국어</a> &nbsp;·&nbsp;
     <a href="./README.es.md">Español</a> &nbsp;·&nbsp;
@@ -37,11 +37,8 @@
   </p>
 </div>
 
-> [!TIP]
-> **☁️ Официальное зеркало Quark Drive**: [**Открыть「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103) (код `/~f3813cZv6O~:/`)
-
-> [!CAUTION]
-> **Фейк с вирусом `kurocat.net`!** Официально: [**kurocat.org**](https://kurocat.org/ru/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**Безопасность**](https://kurocat.org/ru/security/) · [`SECURITY.md`](../../SECURITY.md)
+> **💡 Официальное зеркало Quark Drive**: [**Открыть「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103) (код `/~f3813cZv6O~:/`)  
+> 🚨 **Фейк с вирусом `kurocat.net`!** Официально: [**kurocat.org**](https://kurocat.org/ru/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**Безопасность**](https://kurocat.org/ru/security/) · [`SECURITY.md`](../../.github/SECURITY.md)
 
 ## 🎬 Живые Демо &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 

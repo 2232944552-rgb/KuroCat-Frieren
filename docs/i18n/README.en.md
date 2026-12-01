@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="website/public/assets/kurocat-icon.png" alt="KuroCat" width="64" height="64" />
+  <img src="../kurocat-icon.png" alt="KuroCat" width="64" height="64" />
   <h1>KuroCat — Open-Source 3D Desktop Typing Cat &amp; AI Companion</h1>
   <p>
     <strong>Free Open-Source 3D / 2D Transparent Desktop Typing Cat &amp; AI Coding Companion · Official Site: <a href="https://kurocat.org/en/">kurocat.org</a></strong><br />
@@ -7,15 +7,15 @@
   </p>
 
   <p>
-    <a href="./README.md">简体中文</a> &nbsp;·&nbsp;
-    <a href="./docs/i18n/README.zh-TW.md">繁體中文</a> &nbsp;·&nbsp;
+    <a href="../../README.md">简体中文</a> &nbsp;·&nbsp;
+    <a href="./README.zh-TW.md">繁體中文</a> &nbsp;·&nbsp;
     <strong>English</strong> &nbsp;·&nbsp;
-    <a href="./docs/i18n/README.ja.md">日本語</a> &nbsp;·&nbsp;
-    <a href="./docs/i18n/README.ko.md">한국어</a> &nbsp;·&nbsp;
-    <a href="./docs/i18n/README.es.md">Español</a> &nbsp;·&nbsp;
-    <a href="./docs/i18n/README.pt-BR.md">Português</a> &nbsp;·&nbsp;
-    <a href="./docs/i18n/README.ru.md">Русский</a> &nbsp;·&nbsp;
-    <a href="./docs/i18n/README.de.md">Deutsch</a>
+    <a href="./README.ja.md">日本語</a> &nbsp;·&nbsp;
+    <a href="./README.ko.md">한국어</a> &nbsp;·&nbsp;
+    <a href="./README.es.md">Español</a> &nbsp;·&nbsp;
+    <a href="./README.pt-BR.md">Português</a> &nbsp;·&nbsp;
+    <a href="./README.ru.md">Русский</a> &nbsp;·&nbsp;
+    <a href="./README.de.md">Deutsch</a>
   </p>
 
   <p>
@@ -37,11 +37,8 @@
   </p>
 </div>
 
-> [!TIP]
-> **☁️ Quark Drive All-Platform Mirror**: [**Open「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103) (code `/~f3813cZv6O~:/`) — fast direct access in China!
-
-> [!CAUTION]
-> **Beware fake malware site `kurocat.net`!** Official only: [**kurocat.org**](https://kurocat.org/en/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**Security**](https://kurocat.org/en/security/) · [`SECURITY.md`](./SECURITY.md)
+> **💡 Quark Drive All-Platform Mirror**: [**Open「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103) (code `/~f3813cZv6O~:/`) — fast direct access in China!  
+> 🚨 **Beware fake malware site `kurocat.net`!** Official only: [**kurocat.org**](https://kurocat.org/en/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**Security**](https://kurocat.org/en/security/) · [`SECURITY.md`](../../.github/SECURITY.md)
 
 ## 🎬 Live Demos &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 
@@ -49,7 +46,7 @@
   <tr>
     <td align="center" width="52%" valign="top">
       <a href="https://kurocat.org/en/#playground" target="_blank" rel="noopener">
-        <img src="docs/wake-pet-demo-en.webp" alt="KuroCat 3D Black Cat Demo: Sleep, Wake-Up Anger, and Head-Pat Purring" width="380" />
+        <img src="../wake-pet-demo-en.webp" alt="KuroCat 3D Black Cat Demo: Sleep, Wake-Up Anger, and Head-Pat Purring" width="380" />
       </a>
       <br />
       <strong>🐈‍⬛ <a href="https://kurocat.org/en/#playground">Try the Live 3D Web Playground (type &amp; pet) →</a></strong>
@@ -61,7 +58,7 @@
     </td>
     <td align="center" width="48%" valign="top">
       <a href="https://kurocat.org/en/#whale-demo" target="_blank" rel="noopener">
-        <img src="docs/whale-demo-en.webp" alt="KuroCat BigFish Whale-Girl 14s Demo" width="272" />
+        <img src="../whale-demo-en.webp" alt="KuroCat BigFish Whale-Girl 14s Demo" width="272" />
       </a>
       <br />
       <strong>🐳 <a href="https://kurocat.org/en/#whale-demo">Watch 1080P 60fps BigFish Video →</a></strong>
@@ -78,11 +75,11 @@
 
 <a id="mcp"></a>
 
-## <img src="docs/icon-ai-companion.svg" width="24" height="24" align="absmiddle" alt="" /> AI Coding Companion &amp; One-Prompt Custom Pet &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
+## <img src="../icon-ai-companion.svg" width="24" height="24" align="absmiddle" alt="" /> AI Coding Companion &amp; One-Prompt Custom Pet &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
 ### 📡 Live Agent Task Progress on Your Desktop (Zero-Token Native Hooks)
 
-<img src="docs/ai-companion-showcase-en.webp" alt="KuroCat AI Coding Companion: live multi-session Agent task progress bubbles" width="100%" />
+<img src="../ai-companion-showcase-en.webp" alt="KuroCat AI Coding Companion: live multi-session Agent task progress bubbles" width="100%" />
 
 - **Multi-session live stack**: Displays up to 4 concurrent agent progress pills right above the cat (`💻 Coding` · `🧠 Thinking` · `⏳ Waiting` · `✅ Done` · `❌ Error`) without covering the pet.
 - **Never miss an approval**: KuroCat auto-types while your AI writes code, taps Enter with its tail on shell commands, and flashes an amber pill + gentle chime the moment an agent waits for confirmation or finishes.
@@ -155,7 +152,7 @@ Custom skins are stored in `%APPDATA%\kuro-cat-pet\cats.json` (Windows) or `~/Li
 
 ## ✨ Highlights
 
-<img src="docs/features-3d-showcase-en.webp" alt="KuroCat 3D Highlights: 108-key & gaming headset, 6 fluffy 3D breeds with fish tag & MacBook trackpad, OS-level password privacy guard" width="100%" />
+<img src="../features-3d-showcase-en.webp" alt="KuroCat 3D Highlights: 108-key & gaming headset, 6 fluffy 3D breeds with fish tag & MacBook trackpad, OS-level password privacy guard" width="100%" />
 
 | | |
 | :--- | :--- |
@@ -291,10 +288,10 @@ gh secret set MACOS_SIGNING_CERT_PASSWORD < /path/outside/repo/kurocat-signing/k
 
 ## 📄 License &amp; Credits
 
-Released under the [MIT License](LICENSE). Completely free and open source — if KuroCat brightens your coding or streaming setup, a ⭐ Star means a lot!
+Released under the [MIT License](../../LICENSE). Completely free and open source — if KuroCat brightens your coding or streaming setup, a ⭐ Star means a lot!
 
 - **🐳 BigFish (Whale-Girl)** runtime assets are adapted from the MIT-licensed project [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet) (derived from [QCYTSN/dsh-dafeiyu](https://github.com/QCYTSN/dsh-dafeiyu)); see `src/assets/dafeiyu/LICENSE-MIT.txt`.
-- **🔐 Windows Code Signing**: Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). See [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
+- **🔐 Windows Code Signing**: Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). See [CODE_SIGNING_POLICY.md](../../CODE_SIGNING_POLICY.md).
 - **Contributors**: Special thanks to [@XYZliang](https://github.com/XYZliang), [@CandySunPlus](https://github.com/CandySunPlus) (#51), [@Jack-GPT](https://github.com/Jack-GPT) (#47, #64), [@Mangome](https://github.com/Mangome) (#67, #68), [@Zyred9](https://github.com/Zyred9) (#42, #48), [@bj-wangxiaoxiao](https://github.com/bj-wangxiaoxiao) (#65, #93), [@hacksmo](https://github.com/hacksmo) (#45), [@LiMuhua](https://github.com/LiMuhua) (#75), [@wte-81](https://github.com/wte-81) (#56, #83, #111), [@Perfect9s](https://github.com/Perfect9s) (#86, #180), [@oitsukiii](https://github.com/oitsukiii) (#123), and [@hsm-lv](https://github.com/hsm-lv) (#141).
 
 ---

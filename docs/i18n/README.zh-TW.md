@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../website/public/assets/kurocat-icon.png" alt="KuroCat" width="64" height="64" />
+  <img src="../kurocat-icon.png" alt="KuroCat" width="64" height="64" />
   <h1>KuroCat — 開源 3D 桌面打字小黑貓 &amp; AI 伴侶</h1>
   <p>
     <strong>免費開源的 3D / 2D 透明置頂桌面打字小黑貓 &amp; AI 程式開發伴侶</strong><br />
@@ -9,7 +9,7 @@
   <p>
     <a href="../../README.md">简体中文</a> &nbsp;·&nbsp;
     <strong>繁體中文</strong> &nbsp;·&nbsp;
-    <a href="../../README.en.md">English</a> &nbsp;·&nbsp;
+    <a href="./README.en.md">English</a> &nbsp;·&nbsp;
     <a href="./README.ja.md">日本語</a> &nbsp;·&nbsp;
     <a href="./README.ko.md">한국어</a> &nbsp;·&nbsp;
     <a href="./README.es.md">Español</a> &nbsp;·&nbsp;
@@ -37,11 +37,8 @@
   </p>
 </div>
 
-> [!TIP]
-> **☁️ 夸克網盤全平台分流**：[**開啟「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103)（口令 `/~f3813cZv6O~:/`），點開即免費支持開源！
-
-> [!CAUTION]
-> **謹防假冒木馬站 `kurocat.net`！** 唯一官方：[**kurocat.org**](https://kurocat.org/zh-tw/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**安全公告**](https://kurocat.org/zh-tw/security/) · [`SECURITY.md`](../../SECURITY.md)
+> **💡 夸克網盤全平台分流**：[**開啟「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103)（口令 `/~f3813cZv6O~:/`），點開即免費支持開源！  
+> 🚨 **謹防假冒木馬站 `kurocat.net`！** 唯一官方：[**kurocat.org**](https://kurocat.org/zh-tw/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**安全公告**](https://kurocat.org/zh-tw/security/) · [`SECURITY.md`](../../.github/SECURITY.md)
 
 ## 🎬 實機展示 &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 

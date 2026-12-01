@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../website/public/assets/kurocat-icon.png" alt="KuroCat" width="64" height="64" />
+  <img src="../kurocat-icon.png" alt="KuroCat" width="64" height="64" />
   <h1>KuroCat — オープンソース 3D デスクトップタイピング黒猫 &amp; AI コンパニオン</h1>
   <p>
     <strong>無料オープンソースの 3D / 2D 透過・最前面デスクトップタイピング黒猫 &amp; AI コーディング相棒</strong><br />
@@ -9,7 +9,7 @@
   <p>
     <a href="../../README.md">简体中文</a> &nbsp;·&nbsp;
     <a href="./README.zh-TW.md">繁體中文</a> &nbsp;·&nbsp;
-    <a href="../../README.en.md">English</a> &nbsp;·&nbsp;
+    <a href="./README.en.md">English</a> &nbsp;·&nbsp;
     <strong>日本語</strong> &nbsp;·&nbsp;
     <a href="./README.ko.md">한국어</a> &nbsp;·&nbsp;
     <a href="./README.es.md">Español</a> &nbsp;·&nbsp;
@@ -37,11 +37,8 @@
   </p>
 </div>
 
-> [!TIP]
-> **☁️ 公式 Quark 高速ミラー**：[**「KuroCat 谦一_官方」を開く →**](https://pan.quark.cn/s/673684ea4103)（共有コード `/~f3813cZv6O~:/`）
-
-> [!CAUTION]
-> **偽サイト `kurocat.net` 厳禁！** 公式：[**kurocat.org**](https://kurocat.org/ja/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**偽サイト警告**](https://kurocat.org/ja/security/) · [`SECURITY.md`](../../SECURITY.md)
+> **💡 公式 Quark 高速ミラー**：[**「KuroCat 谦一_官方」を開く →**](https://pan.quark.cn/s/673684ea4103)（共有コード `/~f3813cZv6O~:/`）  
+> 🚨 **偽サイト `kurocat.net` 厳禁！** 公式：[**kurocat.org**](https://kurocat.org/ja/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**偽サイト警告**](https://kurocat.org/ja/security/) · [`SECURITY.md`](../../.github/SECURITY.md)
 
 ## 🎬 実機デモ &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 
