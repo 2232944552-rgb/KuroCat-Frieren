@@ -309,7 +309,7 @@ Installed-Size: ${installed_kb}
 Maintainer: Kevin Hao <kurocat@kurocat.org>
 Homepage: https://kurocat.org
 Depends: libwebkit2gtk-4.0-37, libgtk-3-0
-Recommends: libappindicator3-1 | libayatana-appindicator3-1
+Recommends: libappindicator3-1 | libayatana-appindicator3-1, libxtst6
 Description: KuroCat desktop cat typing & mouse companion (UOS 20 / KylinOS V10 LoongArch64)
  Native GTK3 + WebKitGTK-4.0 (old-world ABI 1.0, glibc 2.28) build tailored for
  Loongson 3A5000 / 3A6000 desktops running UnionTech OS (UOS) 20, KylinOS V10 SP1,
