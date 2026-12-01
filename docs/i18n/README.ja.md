@@ -3,7 +3,7 @@
   <h1>KuroCat — オープンソース 3D デスクトップタイピング黒猫 &amp; AI コンパニオン</h1>
   <p>
     <strong>無料オープンソースの 3D / 2D 透過・最前面デスクトップタイピング黒猫 &amp; AI コーディング相棒</strong><br />
-    <sub>Rust + Tauri v2 製 · 猫 6 種＋クジラ娘（大肥魚） · パスワード自動目閉じ · OBS 透過ソース · MCP サーバー内蔵</sub>
+    <sub>Rust + Tauri v2 製 · 写真 1 枚で愛猫をデスクトップに · AI Agent 進捗をリアルタイム表示 · パスワード自動目隠し · OBS 透過ソース</sub>
   </p>
 
   <p>
@@ -20,24 +20,22 @@
 
   <p>
     <a href="https://kurocat.org/ja/"><img src="https://img.shields.io/badge/Website-kurocat.org-d4f044?style=flat-square&logo=googlechrome&logoColor=111" alt="Official Website" /></a>
-    <a href="https://pan.quark.cn/s/673684ea4103"><img src="https://img.shields.io/badge/Quark_Drive-Fast_Mirror-2563eb?style=flat-square&logo=icloud&logoColor=fff" alt="Official Quark Drive Mirror" /></a>
+    <a href="https://github.com/qianyiai/KuroCat/stargazers"><img src="https://img.shields.io/github/stars/qianyiai/KuroCat?style=flat-square&color=eab308" alt="GitHub Stars" /></a>
     <a href="https://github.com/qianyiai/KuroCat/releases/latest"><img src="https://img.shields.io/github/v/release/qianyiai/KuroCat?style=flat-square&color=38bdf8" alt="Latest Release" /></a>
     <a href="https://github.com/qianyiai/KuroCat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/qianyiai/KuroCat?style=flat-square&color=22c55e" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/Platform-Win%20%C2%B7%20Mac%20%C2%B7%20Linux%20%C2%B7%20Android-818cf8?style=flat-square" alt="Cross Platform" />
   </p>
 
   <p>
-    <a href="https://pan.quark.cn/s/673684ea4103"><strong>☁️ Quark</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/ja/"><strong>🌐 3D体験</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/ja/download/"><strong>📥 ダウンロード</strong></a> &nbsp;·&nbsp;
+    <a href="#download"><strong>📥 ダウンロード</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/ja/vs/bongo-cat/"><strong>⚡ vs Bongo Cat</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/ja/obs/"><strong>🎥 OBS</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/ja/mcp/"><strong>✦ AI / MCP</strong></a> &nbsp;·&nbsp;
+    <a href="#mcp"><strong>✦ AI 相棒</strong></a> &nbsp;·&nbsp;
     <a href="https://github.com/qianyiai/homebrew-tap"><strong>🍺 Homebrew</strong></a>
   </p>
 </div>
 
-> **💡 公式 Quark 高速ミラー**：[**「KuroCat 谦一_官方」を開く →**](https://pan.quark.cn/s/673684ea4103)（共有コード `/~f3813cZv6O~:/`）  
 > 🚨 **偽サイト `kurocat.net` 厳禁！** 公式：[**kurocat.org**](https://kurocat.org/ja/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**偽サイト警告**](https://kurocat.org/ja/security/) · [`SECURITY.md`](../../.github/SECURITY.md)
 
 ## 🎬 実機デモ &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
@@ -120,11 +118,20 @@ JSON 設定不要、Windows / macOS / Linux 共通。KuroCat はローカル **S
 
 <img src="../features-3d-showcase-en.webp" alt="KuroCat 3D Highlights" width="100%" />
 
-| | |
-| :--- | :--- |
-| **🎨 3D フィギュア / 2D クラシック切替**<br />もふもふ猫 6 種＋🐳 クジラ娘。3D 首輪・お魚ネームタグ・ゲーミングヘッドセット＆ 24.5Hz ゴロゴロ音対応。 | **⌨️ 65% / 98 / 108 / Mac 配列対応**<br />テンキー・MacBook トラックパッド・ゲームパッド＆前後視点をワンクリック切替。 |
-| **🙈 OS レベルのパスワード目隠し**<br />Win / Mac / Linux / Android のパスワード欄を検知し、キー転送を遮断して手で目隠し。 | **🎥 OBS 透過オーバーレイ＆配信ウィンドウ**<br />クロマキー不要の `27421/obs` Alpha 透過ソースと OBS 専用モードを内蔵。 |
-| **🎮 3A ゲーム・重負荷 CAD でゼロカクつき**<br />高ポーリングマウス向けパッシブ Raw Input、自動 30 FPS 省電力＆アンチチート一時停止対応。 | **🪶 超軽量オープンソース＆自動更新**<br />Rust + Tauri v2（約 3 MB・常駐 ~76 MB）、マルチディスプレイ固定＆ SHA-256 検証更新。 |
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>🎨 3D フィギュア / 2D クラシック切替</strong><br />もふもふ猫 6 種＋🐳 クジラ娘。3D 首輪・お魚ネームタグ・ゲーミングヘッドセット＆ 24.5Hz ゴロゴロ音対応。</td>
+    <td width="50%" valign="top"><strong>⌨️ 65% / 98 / 108 / Mac 配列対応</strong><br />テンキー・MacBook トラックパッド・ゲームパッド＆前後視点をワンクリック切替。</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>🙈 OS レベルのパスワード目隠し</strong><br />Win / Mac / Linux / Android のパスワード欄を検知し、キー転送を遮断して手で目隠し。</td>
+    <td width="50%" valign="top"><strong>🎥 OBS 透過オーバーレイ＆配信ウィンドウ</strong><br />クロマキー不要の <code>27421/obs</code> Alpha 透過ソースと OBS 専用モードを内蔵。</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>🎮 3A ゲーム・重負荷 CAD でゼロカクつき</strong><br />高ポーリングマウス向けパッシブ Raw Input、自動 30 FPS 省電力＆アンチチート一時停止対応。</td>
+    <td width="50%" valign="top"><strong>🪶 超軽量オープンソース＆自動更新</strong><br />Rust + Tauri v2（約 3 MB・常駐 ~76 MB）、マルチディスプレイ固定＆ SHA-256 検証更新。</td>
+  </tr>
+</table>
 
 ---
 
@@ -132,7 +139,7 @@ JSON 設定不要、Windows / macOS / Linux 共通。KuroCat はローカル **S
 
 ## 📥 クイックダウンロード（`v5.1.8`）
 
-> ✨ **v5.1.8 の主な更新**：**全プラットフォームのメモリ最適化**（Windows 常駐メモリを 99 MB → 約 76 MB に削減、macOS / Linux / KylinOS V10 / Android でも遅延読み込みとアイドル解放を実装）、**お魚ネームタグの独立オン／オフ切替**（首輪のみ着用可、[@Perfect9s](https://github.com/Perfect9s) #180 に感謝）、**AutoCAD／重負荷 CAD・3A ゲームでのゼロカクつき最適化**（高ポーリングマウス向けパッシブ Raw Input＋フルスクリーン自動退避）、**パスワード自動目隠し強化**、**macOS 12–26・Wayland グローバル入力・ローカル通信のセキュリティ強化**。
+> ✨ **v5.1.8 ハイライト**：常駐メモリ ~76 MB へ軽量化 · お魚ネームタグ独立切替（[@Perfect9s](https://github.com/Perfect9s) #180）· 3A ゲーム／AutoCAD カクつきゼロ · パスワード目隠し強化。
 
 | プラットフォーム | パッケージ | サイズ | ダウンロード |
 | --- | --- | :---: | --- |
@@ -224,7 +231,7 @@ brew install --cask qianyiai/tap/kurocat
 
 ```bash
 git clone https://github.com/qianyiai/KuroCat.git
-cd kurocat
+cd KuroCat
 npm install
 npm run tauri:dev
 npm run tauri:build

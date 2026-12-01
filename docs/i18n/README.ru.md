@@ -3,7 +3,7 @@
   <h1>KuroCat — Open-Source 3D Чёрный Кот на Рабочий Стол &amp; AI-Компаньон</h1>
   <p>
     <strong>Бесплатный прозрачный 3D / 2D питомец поверх всех окон для печати и работы с ИИ</strong><br />
-    <sub>На Rust + Tauri v2 · 6 котов + BigFish · Защита паролей · Прозрачный OBS-оверлей · Встроенный MCP-сервер</sub>
+    <sub>Rust + Tauri v2 · Свой питомец на экране по одному фото · Живой прогресс ИИ-агентов · Защита паролей · Прозрачный OBS-оверлей</sub>
   </p>
 
   <p>
@@ -20,24 +20,22 @@
 
   <p>
     <a href="https://kurocat.org/ru/"><img src="https://img.shields.io/badge/Website-kurocat.org-d4f044?style=flat-square&logo=googlechrome&logoColor=111" alt="Official Website" /></a>
-    <a href="https://pan.quark.cn/s/673684ea4103"><img src="https://img.shields.io/badge/Quark_Drive-Fast_Mirror-2563eb?style=flat-square&logo=icloud&logoColor=fff" alt="Official Quark Drive Mirror" /></a>
+    <a href="https://github.com/qianyiai/KuroCat/stargazers"><img src="https://img.shields.io/github/stars/qianyiai/KuroCat?style=flat-square&color=eab308" alt="GitHub Stars" /></a>
     <a href="https://github.com/qianyiai/KuroCat/releases/latest"><img src="https://img.shields.io/github/v/release/qianyiai/KuroCat?style=flat-square&color=38bdf8" alt="Latest Release" /></a>
     <a href="https://github.com/qianyiai/KuroCat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/qianyiai/KuroCat?style=flat-square&color=22c55e" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/Platform-Win%20%C2%B7%20Mac%20%C2%B7%20Linux%20%C2%B7%20Android-818cf8?style=flat-square" alt="Cross Platform" />
   </p>
 
   <p>
-    <a href="https://pan.quark.cn/s/673684ea4103"><strong>☁️ Quark</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/ru/"><strong>🌐 3D-демо</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/ru/download/"><strong>📥 Скачать</strong></a> &nbsp;·&nbsp;
+    <a href="#download"><strong>📥 Скачать</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/ru/vs/bongo-cat/"><strong>⚡ vs Bongo Cat</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/ru/obs/"><strong>🎥 OBS</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/ru/mcp/"><strong>✦ ИИ / MCP</strong></a> &nbsp;·&nbsp;
+    <a href="#mcp"><strong>✦ AI-компаньон</strong></a> &nbsp;·&nbsp;
     <a href="https://github.com/qianyiai/homebrew-tap"><strong>🍺 Homebrew</strong></a>
   </p>
 </div>
 
-> **💡 Официальное зеркало Quark Drive**: [**Открыть「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103) (код `/~f3813cZv6O~:/`)  
 > 🚨 **Фейк с вирусом `kurocat.net`!** Официально: [**kurocat.org**](https://kurocat.org/ru/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**Безопасность**](https://kurocat.org/ru/security/) · [`SECURITY.md`](../../.github/SECURITY.md)
 
 ## 🎬 Живые Демо &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
@@ -120,11 +118,20 @@
 
 <img src="../features-3d-showcase-en.webp" alt="KuroCat 3D Highlights" width="100%" />
 
-| | |
-| :--- | :--- |
-| **🎨 Двойной движок 3D / 2D**<br />6 пушистых 3D-котов + 🐳 BigFish, 3D-ошейник с рыбкой-биркой, игровые наушники и мурлыканье 24.5Hz. | **⌨️ Раскладки 65% / 98 / 108 / MacBook**<br />Мгновенное переключение раскладок, трекпада Mac, геймпада и ракурсов с раздельной подсветкой мыши. |
-| **🙈 Системная защита паролей**<br />Определяет поля паролей в Win / Mac / Linux / Android и закрывает глаза лапками без передачи нажатий. | **🎥 Прозрачный OBS и окно Live**<br />Встроенный альфа-источник `27421/obs` без хромакея и режим «только для OBS». |
-| **🎮 Без лагов в 3A-играх и CAD**<br />Пассивный Raw Input для высокочастотных мышей, авто 30 FPS в играх и пауза для античитов. | **🪶 Сверхлёгкий Open Source · Автообновления**<br />Rust + Tauri v2 (~3 МБ, ~76 МБ ОЗУ), привязка к монитору и обновления с проверкой SHA-256. |
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>🎨 Двойной движок 3D / 2D</strong><br />6 пушистых 3D-котов + 🐳 BigFish, 3D-ошейник с рыбкой-биркой, игровые наушники и мурлыканье 24.5Hz.</td>
+    <td width="50%" valign="top"><strong>⌨️ Раскладки 65% / 98 / 108 / MacBook</strong><br />Мгновенное переключение раскладок, трекпада Mac, геймпада и ракурсов с раздельной подсветкой мыши.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>🙈 Системная защита паролей</strong><br />Определяет поля паролей в Win / Mac / Linux / Android и закрывает глаза лапками без передачи нажатий.</td>
+    <td width="50%" valign="top"><strong>🎥 Прозрачный OBS и окно Live</strong><br />Встроенный альфа-источник <code>27421/obs</code> без хромакея и режим «только для OBS».</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>🎮 Без лагов в 3A-играх и CAD</strong><br />Пассивный Raw Input для высокочастотных мышей, авто 30 FPS в играх и пауза для античитов.</td>
+    <td width="50%" valign="top"><strong>🪶 Сверхлёгкий Open Source · Автообновления</strong><br />Rust + Tauri v2 (~3 МБ, ~76 МБ ОЗУ), привязка к монитору и обновления с проверкой SHA-256.</td>
+  </tr>
+</table>
 
 ---
 
@@ -132,7 +139,7 @@
 
 ## 📥 Быстрая Загрузка (`v5.1.8`)
 
-> ✨ **Новое в v5.1.8**: **Глубокая оптимизация памяти на всех платформах** (RAM в Windows снижена с 99 МБ до ~76 МБ; ленивая загрузка и очистка в простое на macOS, Linux, KylinOS V10 и Android), **независимый переключатель бирки-рыбки** (ошейник с биркой или без — спасибо [@Perfect9s](https://github.com/Perfect9s) #180), **AutoCAD/CAD и 3A-игры без статтеров** (пассивный Raw Input для мышей с высокой частотой опроса + автоуступка в полноэкранных играх), **улучшенная защита паролей** и **усиление безопасности локального моста, Wayland и macOS 12–26**.
+> ✨ **Главное в v5.1.8**: ОЗУ снижено до ~76 МБ · Переключатель бирки-рыбки ([@Perfect9s](https://github.com/Perfect9s) #180) · Без лагов в 3A-играх и CAD · Усиленная защита паролей.
 
 | Платформа | Сборка | Размер | Скачать |
 | --- | --- | :---: | --- |
@@ -230,7 +237,7 @@ irm https://kurocat.org/install.ps1 | iex
 
 ```bash
 git clone https://github.com/qianyiai/KuroCat.git
-cd kurocat
+cd KuroCat
 npm install
 npm run tauri:dev
 npm run tauri:build

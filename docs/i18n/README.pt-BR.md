@@ -3,7 +3,7 @@
   <h1>KuroCat — Gato Preto 3D Open-Source para Desktop &amp; Companheiro de IA</h1>
   <p>
     <strong>Pet transparente 3D / 2D sempre no topo, grátis e de código aberto que digita com você</strong><br />
-    <sub>Feito com Rust + Tauri v2 · 6 gatos + BigFish · Proteção automática de senhas · Overlay transparente no OBS · Estúdio MCP integrado</sub>
+    <sub>Rust + Tauri v2 · Uma foto para colocar seu pet na área de trabalho · Progresso de agentes IA ao vivo · Proteção de senhas · Overlay OBS</sub>
   </p>
 
   <p>
@@ -20,24 +20,22 @@
 
   <p>
     <a href="https://kurocat.org/pt/"><img src="https://img.shields.io/badge/Website-kurocat.org-d4f044?style=flat-square&logo=googlechrome&logoColor=111" alt="Official Website" /></a>
-    <a href="https://pan.quark.cn/s/673684ea4103"><img src="https://img.shields.io/badge/Quark_Drive-Fast_Mirror-2563eb?style=flat-square&logo=icloud&logoColor=fff" alt="Official Quark Drive Mirror" /></a>
+    <a href="https://github.com/qianyiai/KuroCat/stargazers"><img src="https://img.shields.io/github/stars/qianyiai/KuroCat?style=flat-square&color=eab308" alt="GitHub Stars" /></a>
     <a href="https://github.com/qianyiai/KuroCat/releases/latest"><img src="https://img.shields.io/github/v/release/qianyiai/KuroCat?style=flat-square&color=38bdf8" alt="Latest Release" /></a>
     <a href="https://github.com/qianyiai/KuroCat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/qianyiai/KuroCat?style=flat-square&color=22c55e" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/Platform-Win%20%C2%B7%20Mac%20%C2%B7%20Linux%20%C2%B7%20Android-818cf8?style=flat-square" alt="Cross Platform" />
   </p>
 
   <p>
-    <a href="https://pan.quark.cn/s/673684ea4103"><strong>☁️ Quark</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/pt/"><strong>🌐 Demo 3D</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/pt/download/"><strong>📥 Downloads</strong></a> &nbsp;·&nbsp;
+    <a href="#download"><strong>📥 Baixar</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/pt/vs/bongo-cat/"><strong>⚡ vs Bongo Cat</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/pt/obs/"><strong>🎥 OBS</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/pt/mcp/"><strong>✦ IA / MCP</strong></a> &nbsp;·&nbsp;
+    <a href="#mcp"><strong>✦ Companheiro IA</strong></a> &nbsp;·&nbsp;
     <a href="https://github.com/qianyiai/homebrew-tap"><strong>🍺 Homebrew</strong></a>
   </p>
 </div>
 
-> **💡 Espelho Oficial Quark Drive**: [**Abrir「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103) (código `/~f3813cZv6O~:/`)  
 > 🚨 **Site falso com malware `kurocat.net`!** Oficial: [**kurocat.org**](https://kurocat.org/pt/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**Segurança**](https://kurocat.org/pt/security/) · [`SECURITY.md`](../../.github/SECURITY.md)
 
 ## 🎬 Demonstrações ao Vivo &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
@@ -120,11 +118,20 @@ Olhe esta foto do meu pet e crie um pet de área de trabalho KuroCat personaliza
 
 <img src="../features-3d-showcase-en.webp" alt="KuroCat 3D Highlights" width="100%" />
 
-| | |
-| :--- | :--- |
-| **🎨 Motor Duplo 3D / 2D Clássico**<br />6 gatos 3D + 🐳 BigFish com coleira 3D, plaquinha de peixe, headset gamer e ronronar de 24.5Hz. | **⌨️ Layouts 65% / 98 / 108 / MacBook**<br />Troca instantânea de teclado, trackpad Mac, controle e perspectiva com destaque independente do mouse. |
-| **🙈 Proteção de Senhas no Nível do SO**<br />Detecta campos de senha no Win / Mac / Linux / Android e cobre os olhos sem repassar teclas. | **🎥 Overlay OBS Alpha e Janela Live**<br />Fonte transparente `27421/obs` nativa sem tela verde e modo somente OBS. |
-| **🎮 Zero Travamentos em Jogos 3A e CAD**<br />Raw Input passivo para mouses de alto polling, economia 30 FPS automática e pausa segura anti-cheat. | **🪶 Ultraleve, Open Source e Atualizável**<br />Rust + Tauri v2 (~3 MB, ~76 MB RAM), fixação multimonitor e atualizações verificadas por SHA-256. |
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>🎨 Motor Duplo 3D / 2D Clássico</strong><br />6 gatos 3D + 🐳 BigFish com coleira 3D, plaquinha de peixe, headset gamer e ronronar de 24.5Hz.</td>
+    <td width="50%" valign="top"><strong>⌨️ Layouts 65% / 98 / 108 / MacBook</strong><br />Troca instantânea de teclado, trackpad Mac, controle e perspectiva com destaque independente do mouse.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>🙈 Proteção de Senhas no Nível do SO</strong><br />Detecta campos de senha no Win / Mac / Linux / Android e cobre os olhos sem repassar teclas.</td>
+    <td width="50%" valign="top"><strong>🎥 Overlay OBS Alpha e Janela Live</strong><br />Fonte transparente <code>27421/obs</code> nativa sem tela verde e modo somente OBS.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>🎮 Zero Travamentos em Jogos 3A e CAD</strong><br />Raw Input passivo para mouses de alto polling, economia 30 FPS automática e pausa segura anti-cheat.</td>
+    <td width="50%" valign="top"><strong>🪶 Ultraleve, Open Source e Atualizável</strong><br />Rust + Tauri v2 (~3 MB, ~76 MB RAM), fixação multimonitor e atualizações verificadas por SHA-256.</td>
+  </tr>
+</table>
 
 ---
 
@@ -132,7 +139,7 @@ Olhe esta foto do meu pet e crie um pet de área de trabalho KuroCat personaliza
 
 ## 📥 Download Rápido (`v5.1.8`)
 
-> ✨ **Novidades na v5.1.8**: **Otimização profunda de memória multiplataforma** (RAM no Windows reduzida de 99 MB para ~76 MB; carregamento sob demanda e limpeza ociosa no macOS, Linux, KylinOS V10 e Android), **alternância independente da placa de peixe** (coleira com ou sem placa — obrigado [@Perfect9s](https://github.com/Perfect9s) #180), **AutoCAD/CAD e jogos 3A sem travamentos** (Raw Input passivo para mouses de alto polling + recuo automático em tela cheia), **guardião de senhas aprimorado** e **reforço de segurança local, Wayland e macOS 12–26**.
+> ✨ **Novidades na v5.1.8**: RAM reduzida para ~76 MB · Plaquinha de peixe independente ([@Perfect9s](https://github.com/Perfect9s) #180) · Jogos 3A e CAD sem travar · Proteção de senhas aprimorada.
 
 | Plataforma | Pacote | Tamanho | Download |
 | --- | --- | :---: | --- |
@@ -230,7 +237,7 @@ irm https://kurocat.org/install.ps1 | iex
 
 ```bash
 git clone https://github.com/qianyiai/KuroCat.git
-cd kurocat
+cd KuroCat
 npm install
 npm run tauri:dev
 npm run tauri:build

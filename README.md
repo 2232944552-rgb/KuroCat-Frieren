@@ -3,7 +3,7 @@
   <h1>KuroCat — 开源 3D 桌面打字小黑猫 &amp; AI 伴侣</h1>
   <p>
     <strong>免费开源的 3D / 2D 透明置顶桌面打字小黑猫 &amp; AI 编程伴侣 · 唯一官网 <a href="https://kurocat.org/">kurocat.org</a></strong><br />
-    <sub>轻量 Rust + Tauri v2 打造 · 谨防假冒木马站 kurocat.net · 6 款猫咪 + 大肥鱼鲸鱼娘 · 输密码自动闭眼 · OBS 免抠像 · 内置 MCP AI 捏猫</sub>
+    <sub>轻量 Rust + Tauri v2 打造 · 谨防假冒木马站 kurocat.net · 一张照片把自家毛孩子放上桌 · 实时显示 AI Agent 任务进度 · 输密码自动捂眼 · OBS 免抠像</sub>
   </p>
 
   <p>
@@ -20,7 +20,7 @@
 
   <p>
     <a href="https://kurocat.org/"><img src="https://img.shields.io/badge/Website-kurocat.org-d4f044?style=flat-square&logo=googlechrome&logoColor=111" alt="Official Website" /></a>
-    <a href="https://pan.quark.cn/s/673684ea4103"><img src="https://img.shields.io/badge/%E5%A4%B8%E5%85%8B%E7%BD%91%E7%9B%98-%E9%AB%98%E9%80%9F%E5%88%86%E6%B5%81-2563eb?style=flat-square&logo=icloud&logoColor=fff" alt="夸克网盘官方下载" /></a>
+    <a href="https://github.com/qianyiai/KuroCat/stargazers"><img src="https://img.shields.io/github/stars/qianyiai/KuroCat?style=flat-square&color=eab308" alt="GitHub Stars" /></a>
     <a href="https://github.com/qianyiai/KuroCat/releases/latest"><img src="https://img.shields.io/github/v/release/qianyiai/KuroCat?style=flat-square&color=38bdf8" alt="Latest Release" /></a>
     <a href="https://github.com/qianyiai/KuroCat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/qianyiai/KuroCat?style=flat-square&color=22c55e" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/Platform-Win%20%C2%B7%20Mac%20%C2%B7%20Linux%20%C2%B7%20Android-818cf8?style=flat-square" alt="Cross Platform" />
@@ -29,10 +29,10 @@
   <p>
     <a href="https://pan.quark.cn/s/673684ea4103"><strong>☁️ 夸克网盘</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/"><strong>🌐 官网试玩</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/download/"><strong>📥 下载校验</strong></a> &nbsp;·&nbsp;
+    <a href="#download"><strong>📥 快速下载</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/vs/bongo-cat/"><strong>⚡ vs Bongo Cat</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/obs/"><strong>🎥 OBS 源</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/mcp/"><strong>✦ AI / MCP</strong></a> &nbsp;·&nbsp;
+    <a href="#mcp"><strong>✦ AI 伴侣</strong></a> &nbsp;·&nbsp;
     <a href="https://github.com/qianyiai/homebrew-tap"><strong>🍺 Homebrew</strong></a>
   </p>
 </div>
@@ -135,11 +135,20 @@
 
 <img src="docs/features-3d-showcase.webp" alt="KuroCat 3D 核心特性：108 键与电竞耳机、多品种毛绒 3D 与小鱼猫牌、输密码系统级自动防偷窥" width="100%" />
 
-| | |
-| :--- | :--- |
-| **🎨 3D 手办 / 2D 经典双引擎**<br />6 款毛绒猫咪 + 🐳 大肥鱼，支持 3D 项圈、小鱼猫牌、电竞耳机与摸头 24.5Hz 呼噜声。 | **⌨️ 65% / 98 / 108 / Mac 全配列**<br />一键切换小键盘、MacBook 触控板、手柄与正反视角，键鼠左中右独立分色高亮。 |
-| **🙈 系统级输密码自动防偷窥**<br />底层自动感知 Win / Mac / Linux / Android 密码框，直接拦截按键不外传并双手捂眼。 | **🎥 OBS 原生透明源 &amp; 绿幕窗**<br />内置 `27421/obs` Alpha 透明源（免抠像），支持仅 OBS 显示与直播伴侣绿幕窗口。 |
-| **🎮 3A 游戏 &amp; 重型 CAD 零掉帧**<br />高回报率鼠标自动切被动 Raw Input，全屏游戏自动 30 FPS 省电并支持反作弊一键暂停。 | **🪶 极轻量免费开源 · 无感升级**<br />Rust + Tauri v2 打造（安装包 ~3 MB，常驻 ~76 MB），支持多屏固定与 SHA-256 静默更新。 |
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>🎨 3D 手办 / 2D 经典双引擎</strong><br />6 款毛绒猫咪 + 🐳 大肥鱼，支持 3D 项圈、小鱼猫牌、电竞耳机与摸头 24.5Hz 呼噜声。</td>
+    <td width="50%" valign="top"><strong>⌨️ 65% / 98 / 108 / Mac 全配列</strong><br />一键切换小键盘、MacBook 触控板、手柄与正反视角，键鼠左中右独立分色高亮。</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>🙈 系统级输密码自动防偷窥</strong><br />底层自动感知 Win / Mac / Linux / Android 密码框，直接拦截按键不外传并双手捂眼。</td>
+    <td width="50%" valign="top"><strong>🎥 OBS 原生透明源 &amp; 绿幕窗</strong><br />内置 <code>27421/obs</code> Alpha 透明源（免抠像），支持仅 OBS 显示与直播伴侣绿幕窗口。</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>🎮 3A 游戏 &amp; 重型 CAD 零掉帧</strong><br />高回报率鼠标自动切被动 Raw Input，全屏游戏自动 30 FPS 省电并支持反作弊一键暂停。</td>
+    <td width="50%" valign="top"><strong>🪶 极轻量免费开源 · 无感升级</strong><br />Rust + Tauri v2 打造（安装包 ~3 MB，常驻 ~76 MB），支持多屏固定与 SHA-256 静默更新。</td>
+  </tr>
+</table>
 
 ---
 
@@ -147,7 +156,7 @@
 
 ## 📥 快速下载（`v5.1.8`）
 
-> ✨ **v5.1.8 重点更新**：**全平台内存深度优化**（Windows 实测常驻内存从 99 MB 降至 ~76 MB，macOS / Linux / 麒麟 V10 / Android 全面接入懒加载与空闲内存回收）、**小鱼猫牌独立开关**（可单戴项圈、默认开启，感谢 [@Perfect9s](https://github.com/Perfect9s) #180）、**AutoCAD / 重型 CAD 与 3A 游戏零掉帧护航**（高回报率鼠标自动切换零阻塞被动 Raw Input + 全屏游戏自动退让）、**密码隐私自动闭眼全面升级**（兼容浏览器 / 金融客户端 / Linux AT-SPI2 / Android）及 **macOS 12–26 稳定性、Wayland 全局键鼠触控板与本地接口安全加固**。
+> ✨ **v5.1.8 亮点**：常驻内存降至 ~76 MB · 小鱼猫牌独立开关（[@Perfect9s](https://github.com/Perfect9s) #180）· 3A 游戏 / AutoCAD 零掉帧 · 密码防偷窥全端升级 · Linux / 麒麟 V10 3D 全面修复。
 
 | 平台 | 版本说明 | 体积 | 下载链接 |
 | --- | --- | :---: | --- |
@@ -166,7 +175,7 @@
 brew install --cask qianyiai/tap/kurocat
 ```
 
-**⚡ Windows / AI 助手一键安装最新版**（豆包工作 / WorkBuddy / Claude Code 通用，实时拉取官方最新正式版 + 自动 SHA-256 校验，不依赖 GitHub 直连）：
+**⚡ Windows / AI 助手一键安装最新版**（豆包工作版 / WorkBuddy / Claude Code 通用，实时拉取官方最新正式版 + 自动 SHA-256 校验，不依赖 GitHub 直连）：
 
 ```powershell
 irm https://kurocat.org/install.ps1 | iex
@@ -251,7 +260,7 @@ irm https://kurocat.org/install.ps1 | iex
 
 ```bash
 git clone https://github.com/qianyiai/KuroCat.git
-cd kurocat
+cd KuroCat
 npm install
 npm run tauri:dev      # 本地热更新调试
 npm run tauri:build    # 编译 Release 安装包
