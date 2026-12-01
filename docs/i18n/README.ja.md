@@ -84,22 +84,113 @@
 
 ---
 
+<a id="mcp"></a>
+
+## 🤖 AI コーディング相棒 &amp; ワンプロンプト愛猫カスタム
+
+[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
+
+### 📡 エージェント連携・タスク進捗をデスクトップにリアルタイム表示（トークン消費ゼロ）
+
+<img src="../ai-companion-showcase-en.webp" alt="KuroCat AI Coding Companion: live Agent task progress" width="100%" />
+
+- **マルチセッション同時表示**：猫の頭上に最大 4 件の Agent 進捗バブル（`💻 実装中` · `🧠 思考中` · `⏳ 承認待ち` · `✅ 完了` · `❌ エラー`）を上方向に自動スタック表示。
+- **別ウィンドウ作業中でも承認を見逃さない**：コーディング中は猫が自動でタイピング、承認待ちや完了時はカラー点灯＆通知音でお知らせします。
+- **ワンクリック導入**：右クリック → **「AI へ自動設定を送信」** を `Claude Code` / `Cursor` / `Codex` / `Antigravity` / `Windsurf` / `DeepSeek` / `OpenCode` に送るだけでネイティブ Hooks 連携完了。
+
+### 📸 写真 1 枚 ＋ プロンプト 1 つで、うちの愛猫をデスクトップに
+
+JSON 設定不要、Windows / macOS / Linux 共通。KuroCat はローカル **Streamable HTTP（`127.0.0.1:27420`）** と **Stdio** の MCP サーバーを単体バイナリに内蔵し、起動するだけで自動的に有効になります（Node.js / Python 不要）。
+
+| ① KuroCat を起動 | ② 愛猫の写真をアップロード | ③ 下の共通プロンプトを貼り付け |
+| :---: | :---: | :---: |
+| ローカル MCP が自動起動<br /><sub>環境構築・パス変更不要</sub> | 正面または全身写真<br /><sub>MCP・端末対応の AI に送信</sub> | 模様・毛色を自動で再現<br /><sub>再起動なしで即デスクトップ反映</sub> |
+
+**✨ 共通カスタム猫ワンクリックプロンプト**（Win · macOS · Linux 共通・右上からコピー）：
+
+```text
+添付したうちの子（ペット）の写真を見て、専用の KuroCat デスクトップペットを作成し、すぐに切り替えてください：
+1. この PC で KuroCat が起動中で、クロスプラットフォームのローカル MCP サーバー（http://127.0.0.1:27420/mcp、Win / Mac / Linux 共通）がデフォルトで有効です。このクライアントに未接続の場合は、POST http://127.0.0.1:27420/mcp へ標準 JSON-RPC 2.0 リクエストを直接送信してツールを呼び出してください（または先に設定してから呼び出してください）。
+2. まず get_cat_schema で最新のスキン仕様を取得し、写真の毛色のベース・耳先と鼻先・瞳の色（オッドアイ含む）・しま模様／三毛／斑点の位置・似合うキーボード発光色を観察してください。
+3. upsert_cat（activate: true を指定）を呼び出して保存＆即座に切り替え（再起動不要）、後から微調整できるよう名前・ID・再現ポイントを教えてください！
+```
+
+> [!TIP]
+> **対応クライアント**：`Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` など MCP またはローカル端末／HTTP リクエストに対応したデスクトップ AI（ブラウザ専用の Web チャットからは `127.0.0.1` にアクセスできません）。
+>
+> **🐾 作成後の微調整も自然言語で**：*「耳の中をもう少しピンクに」* / *「左目をアンバーのオッドアイに」* / *「108 キー視聴者視点に切り替えて」* と言えば再起動なしで即反映されます。右クリック → **AI へ自動設定を送信** でコーディング状態連動も設定可能です。
+
+<details>
+<summary>📋 <b>開発者向け手動 MCP JSON（HTTP / Stdio）と内蔵 10 MCP ツール一覧を開く</b></summary>
+
+<br />
+
+```json
+{
+  "mcpServers": {
+    "kurocat": {
+      "url": "http://127.0.0.1:27420/mcp"
+    }
+  }
+}
+```
+
+| ツール | 機能 |
+| --- | --- |
+| `list_cats` | 内蔵・カスタムスキン一覧と現在アクティブな猫を取得 |
+| `get_cat_schema` | 模様・16 スポット座標・2D/3D 輪郭スキーマを取得 |
+| `upsert_cat` | カスタム猫を作成・更新し 2D/3D に即座反映 |
+| `patch_cat` | 既存または内蔵スキンを部分微調整 |
+| `switch_cat` | ID 指定で即座にスキン切替 |
+| `delete_cat` | カスタム猫を削除（または内蔵スキンをリセット） |
+| `get_settings` / `update_settings` | ズーム・不透明度・配列・バブル・ゴロゴロ音・透過ロック等を変更 |
+| `set_agent_status` | AI エージェント状態（思考／実装／実行／待機／エラー／完了）を同期 |
+| `trigger_action` | なでなで・喜び・怒り・居眠りアクションを再生 |
+
+</details>
+
+---
+
+## ✨ 主な特徴
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="../../website/public/assets/showcase-108key.webp" alt="65% / 108 キー＆双方向視点" />
+      <br /><sub>65% コンパクト / 108 フルサイズ × 猫視点 / 視聴者視点</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="../../website/public/assets/showcase-mouse.webp" alt="マウス左右クリック独立ハイライト＆自動更新" />
+      <br /><sub>マウス左／右クリック独立発光 ＋ アプリ内自動更新</sub>
+    </td>
+  </tr>
+</table>
+
+- **✨ 3D フィギュア / 2D クラシック切替**：GPU バッチ描画とゲーム中の 30 FPS 自動省電力、20%–150% 無段階ズーム、3D 首輪＆ゲーミングヘッドセット対応。
+- **🤖 AI コーディング相棒連動**：**Claude Code / Codex / DeepSeek / Cursor / Antigravity** 等の状態をリアルタイム反映し、自動タイピングや完了通知を表示。
+- **🎨 内蔵 7 スキン ＋ MCP で無限カスタム**：猫 6 種＋**🐳 クジラ娘（大肥魚）**。頭なでなで＆ 24.5Hz ゴロゴロ音対応。
+- **⌨️ 65% / 108 キー双視点 ＋ 独立マウス**：フルサイズ切替・しっぽキー選択・左右中クリック独立発光・3D キーバブル表示。
+- **🙈 OS レベルのパスワード保護**：Win / Mac のパスワード欄を自動検知し、キー内容を転送せず猫が目を閉じ（クジラ娘は両手で目隠し）キーを遮蔽。
+- **🎥 OBS 透過オーバーレイ＆自動更新**：クロマキー不要の透過配信、マルチディスプレイ固定、SHA-256 検証付きワンクリック更新。
+
+---
+
 <a id="download"></a>
 
 ## 📥 クイックダウンロード（`v5.1.8`）
 
 > ✨ **v5.1.8 の主な更新**：**全プラットフォームのメモリ最適化**（Windows 常駐メモリを 99 MB → 約 76 MB に削減、macOS / Linux / KylinOS V10 / Android でも遅延読み込みとアイドル解放を実装）、**お魚ネームタグの独立オン／オフ切替**（首輪のみ着用可、[@Perfect9s](https://github.com/Perfect9s) #180 に感謝）、**AutoCAD／重負荷 CAD・3A ゲームでのゼロカクつき最適化**（高ポーリングマウス向けパッシブ Raw Input＋フルスクリーン自動退避）、**パスワード自動目隠し強化**、**macOS 12–26・Wayland グローバル入力・ローカル通信のセキュリティ強化**。
 
-| プラットフォーム | 推奨パッケージ | サイズ | ダウンロード |
+| プラットフォーム | パッケージ | サイズ | ダウンロード |
 | --- | --- | :---: | --- |
-| **🪟 Windows 10 / 11** | x64 インストーラー（65% / 98 / 108 / Mac 切替内蔵） | 3.02 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-5.1.8-x64-setup.exe) · [**高速 CDN**](https://kurocat.org/ja/#download) |
-| **🍎 macOS 10.15+** | Apple Silicon (M1–M4) &amp; Intel ユニバーサル DMG | 8.09 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-macos-universal.dmg) · [**高速 CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-macos-universal.dmg) |
-| **🐧 Linux (x86_64)** | Ubuntu 22.04+ / Debian 12+ | 3.57 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**`.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-amd64.deb) · [**`.AppImage`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-amd64.AppImage) · [**高速 CDN**](https://kurocat.org/ja/#linux-download) |
-| **🐧 Linux (ARM64)** | ARM64 / Raspberry Pi | 3.59 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**`.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-arm64.deb) · [**`.AppImage`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-arm64.AppImage) · [**高速 CDN**](https://kurocat.org/ja/#linux-download) |
-| **🐉 KylinOS V10 SP1** | ネイティブ GTK3 + WebKitGTK-4.0 (GLIBC 2.31) | 2.11 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**x86_64 `.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-amd64.deb) · [**ARM64 `.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-arm64.deb) |
-| **🖥️ Windows 7 SP1 (64bit)** | x64 ポータブル（オフライン WebView2 109 同梱） | 179.9 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) · [**高速 CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) |
-| **🖥️ Windows 7 SP1 (32bit)** | x86 ポータブル（オフライン WebView2 109 同梱） | 160.0 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) · [**高速 CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) |
-| **🤖 Android** | Android APK | 6.23 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-android.apk) · [**高速 CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-android.apk) |
+| **🪟 Win 10/11** | x64 インストーラー (65%/98/108/Mac) | 3.02&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-5.1.8-x64-setup.exe) · [**CDN**](https://kurocat.org/ja/#download) |
+| **🍎 macOS 10.15+** | M1–M4 &amp; Intel ユニバーサル DMG | 8.09&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-macos-universal.dmg) · [**CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-macos-universal.dmg) |
+| **🐧 Linux x64** | Ubuntu 22.04+ / Debian 12+ | 3.57&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**.deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-amd64.deb) · [**.AppImage**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-amd64.AppImage) · [**CDN**](https://kurocat.org/ja/#linux-download) |
+| **🐧 Linux ARM64** | ARM64 / Raspberry Pi | 3.59&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**.deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-arm64.deb) · [**.AppImage**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-arm64.AppImage) · [**CDN**](https://kurocat.org/ja/#linux-download) |
+| **🐉 KylinOS V10** | GTK3 + WebKitGTK (GLIBC 2.31) | 2.11&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**x64 .deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-amd64.deb) · [**ARM64 .deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-arm64.deb) |
+| **🖥️ Win7 x64** | x64 ポータブル (WebView2 同梱) | 179.9&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) · [**CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) |
+| **🖥️ Win7 x86** | x86 ポータブル (WebView2 同梱) | 160.0&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) · [**CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) |
+| **🤖 Android** | Android APK | 6.23&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-android.apk) · [**CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-android.apk) |
 
 **🍺 macOS Homebrew ワンライン導入**（推奨・隔離属性を自動解除するため手動 `xattr` 不要）：
 
@@ -152,87 +243,6 @@ brew install --cask qianyiai/tap/kurocat
 - Ubuntu 22.04 ベースでビルドされており **`glibc >= 2.34`** が必要です。
 - `.deb` は `libwebkit2gtk-4.1-0` と `libayatana-appindicator3-1` に依存；`.AppImage` は管理者権限なしで起動可能。
 - X11 `XRecord` を動的ロード（root 不要）し、Wayland では `evdev` へ自動フォールバックします。
-
-</details>
-
----
-
-## ✨ 主な特徴
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-108key.webp" alt="65% / 108 キー＆双方向視点" />
-      <br /><sub>65% コンパクト / 108 フルサイズ × 猫視点 / 視聴者視点</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-mouse.webp" alt="マウス左右クリック独立ハイライト＆自動更新" />
-      <br /><sub>マウス左／右クリック独立発光 ＋ アプリ内自動更新</sub>
-    </td>
-  </tr>
-</table>
-
-- **✨ 3D フィギュア / 2D クラシック切替**：GPU バッチ描画とゲーム中の 30 FPS 自動省電力、20%–150% 無段階ズーム、3D 首輪＆ゲーミングヘッドセット対応。
-- **🤖 AI コーディング相棒連動**：**Claude Code / Codex / DeepSeek / Cursor / Antigravity** 等の状態をリアルタイム反映し、自動タイピングや完了通知を表示。
-- **🎨 内蔵 7 スキン ＋ MCP で無限カスタム**：猫 6 種＋**🐳 クジラ娘（大肥魚）**。頭なでなで＆ 24.5Hz ゴロゴロ音対応。
-- **⌨️ 65% / 108 キー双視点 ＋ 独立マウス**：フルサイズ切替・しっぽキー選択・左右中クリック独立発光・3D キーバブル表示。
-- **🙈 OS レベルのパスワード保護**：Win / Mac のパスワード欄を自動検知し、キー内容を転送せず猫が目を閉じ（クジラ娘は両手で目隠し）キーを遮蔽。
-- **🎥 OBS 透過オーバーレイ＆自動更新**：クロマキー不要の透過配信、マルチディスプレイ固定、SHA-256 検証付きワンクリック更新。
-
----
-
-<a id="mcp"></a>
-
-## 🤖 AI 相棒 &amp; ワンプロンプト MCP カスタマイズ
-
-[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
-
-**写真 1 枚 ＋ プロンプト 1 つで、うちの愛猫をデスクトップに** — JSON 設定不要、Windows / macOS / Linux 共通。KuroCat はローカル **Streamable HTTP（`127.0.0.1:27420`）** と **Stdio** の MCP サーバーを単体バイナリに内蔵し、起動するだけで自動的に有効になります（Node.js / Python 不要）。
-
-| ① KuroCat を起動 | ② 愛猫の写真をアップロード | ③ 下の共通プロンプトを貼り付け |
-| :---: | :---: | :---: |
-| ローカル MCP が自動起動<br /><sub>環境構築・パス変更不要</sub> | 正面または全身写真<br /><sub>MCP・端末対応の AI に送信</sub> | 模様・毛色を自動で再現<br /><sub>再起動なしで即デスクトップ反映</sub> |
-
-**✨ 共通カスタム猫ワンクリックプロンプト**（Win · macOS · Linux 共通・右上からコピー）：
-
-```text
-添付したうちの子（ペット）の写真を見て、専用の KuroCat デスクトップペットを作成し、すぐに切り替えてください：
-1. この PC で KuroCat が起動中で、クロスプラットフォームのローカル MCP サーバー（http://127.0.0.1:27420/mcp、Win / Mac / Linux 共通）がデフォルトで有効です。このクライアントに未接続の場合は、POST http://127.0.0.1:27420/mcp へ標準 JSON-RPC 2.0 リクエストを直接送信してツールを呼び出してください（または先に設定してから呼び出してください）。
-2. まず get_cat_schema で最新のスキン仕様を取得し、写真の毛色のベース・耳先と鼻先・瞳の色（オッドアイ含む）・しま模様／三毛／斑点の位置・似合うキーボード発光色を観察してください。
-3. upsert_cat（activate: true を指定）を呼び出して保存＆即座に切り替え（再起動不要）、後から微調整できるよう名前・ID・再現ポイントを教えてください！
-```
-
-> [!TIP]
-> **対応クライアント**：`Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` など MCP またはローカル端末／HTTP リクエストに対応したデスクトップ AI（ブラウザ専用の Web チャットからは `127.0.0.1` にアクセスできません）。
->
-> **🐾 作成後の微調整も自然言語で**：*「耳の中をもう少しピンクに」* / *「左目をアンバーのオッドアイに」* / *「108 キー視聴者視点に切り替えて」* と言えば再起動なしで即反映されます。右クリック → **AI へ自動設定を送信** でコーディング状態連動も設定可能です。
-
-<details>
-<summary>📋 <b>開発者向け手動 MCP JSON（HTTP / Stdio）と内蔵 10 MCP ツール一覧を開く</b></summary>
-
-<br />
-
-```json
-{
-  "mcpServers": {
-    "kurocat": {
-      "url": "http://127.0.0.1:27420/mcp"
-    }
-  }
-}
-```
-
-| ツール | 機能 |
-| --- | --- |
-| `list_cats` | 内蔵・カスタムスキン一覧と現在アクティブな猫を取得 |
-| `get_cat_schema` | 模様・16 スポット座標・2D/3D 輪郭スキーマを取得 |
-| `upsert_cat` | カスタム猫を作成・更新し 2D/3D に即座反映 |
-| `patch_cat` | 既存または内蔵スキンを部分微調整 |
-| `switch_cat` | ID 指定で即座にスキン切替 |
-| `delete_cat` | カスタム猫を削除（または内蔵スキンをリセット） |
-| `get_settings` / `update_settings` | ズーム・不透明度・配列・バブル・ゴロゴロ音・透過ロック等を変更 |
-| `set_agent_status` | AI エージェント状態（思考／実装／実行／待機／エラー／完了）を同期 |
-| `trigger_action` | なでなで・喜び・怒り・居眠りアクションを再生 |
 
 </details>
 

@@ -84,118 +84,23 @@
 
 ---
 
-<a id="download"></a>
-
-## 📥 快速下載（`v5.1.8`）
-
-> ✨ **v5.1.8 重點更新**：**全平台記憶體深度最佳化**（Windows 實測常駐記憶體從 99 MB 降至 ~76 MB，macOS / Linux / 銀河麒麟 V10 / Android 全面接入按需載入與閒置回收）、**小魚乾貓牌獨立開關**（可單戴項圈、預設開啟，感謝 [@Perfect9s](https://github.com/Perfect9s) #180）、**AutoCAD / 重型 CAD 與 3A 遊戲零掉幀護航**（高回報率滑鼠被動 Raw Input + 全螢幕遊戲自動退讓）、**密碼隱私自動閉眼全面升級**，以及 **macOS 12–26 穩定性、Wayland 全局鍵鼠與本地介面安全加固**。
-
-| 平台 | 推薦版本 | 體積 | 下載連結 |
-| --- | --- | :---: | --- |
-| **🪟 Windows 10 / 11** | x64 經典安裝版（內建 65% / 98 / 108 / Mac 鍵盤切換） | 3.02 MB | [**☁️ 夸克網盤**](https://pan.quark.cn/s/673684ea4103) · [**高速 CDN**](https://kurocat.org/zh-tw/#download) · [**GitHub 官方源**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-5.1.8-x64-setup.exe) |
-| **🍎 macOS 10.15+** | Apple Silicon (M1–M4) &amp; Intel 通用 DMG | 8.09 MB | [**☁️ 夸克網盤**](https://pan.quark.cn/s/673684ea4103) · [**高速 CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-macos-universal.dmg) · [**GitHub 官方源**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-macos-universal.dmg) |
-| **🐧 Linux (x86_64)** | Ubuntu 22.04+ / Debian 12+ / 麒麟 V11+ | 3.57 MB | [**☁️ 夸克網盤**](https://pan.quark.cn/s/673684ea4103) · [**`.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-amd64.deb) · [**`.AppImage`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-amd64.AppImage) · [**高速 CDN**](https://kurocat.org/zh-tw/#linux-download) |
-| **🐧 Linux (ARM64)** | ARM64 / 樹莓派 / 麒麟 V11+ | 3.59 MB | [**☁️ 夸克網盤**](https://pan.quark.cn/s/673684ea4103) · [**`.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-arm64.deb) · [**`.AppImage`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-arm64.AppImage) · [**高速 CDN**](https://kurocat.org/zh-tw/#linux-download) |
-| **🐉 銀河麒麟 V10 SP1** | 原生 GTK3 + WebKitGTK-4.0 專版（GLIBC 2.31） | 2.11 MB | [**☁️ 夸克網盤**](https://pan.quark.cn/s/673684ea4103) · [**x86_64 `.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-amd64.deb) · [**ARM64 `.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-arm64.deb) |
-| **🖥️ Windows 7 SP1 (64 位元)** | 64 位元離線相容免安裝包（內建 WebView2 109） | 179.9 MB | [**☁️ 夸克網盤**](https://pan.quark.cn/s/673684ea4103) · [**高速 CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) · [**GitHub 官方源**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) |
-| **🖥️ Windows 7 SP1 (32 位元)** | 32 位元離線相容免安裝包（內建 WebView2 109） | 160.0 MB | [**☁️ 夸克網盤**](https://pan.quark.cn/s/673684ea4103) · [**高速 CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) · [**GitHub 官方源**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) |
-| **🤖 Android** | Android 客戶端 APK | 6.23 MB | [**☁️ 夸克網盤**](https://pan.quark.cn/s/673684ea4103) · [**高速 CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-android.apk) · [**GitHub 官方源**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-android.apk) |
-
-**🍺 macOS Homebrew 一鍵安裝**（推薦，自動清除隔離屬性、免手動 `xattr`）：
-
-```bash
-brew install --cask qianyiai/tap/kurocat
-```
-
-**🤖 Windows / AI 助手一鍵安裝最新版**（即時拉取官方最新正式版 + 自動 SHA-256 校驗）：
-
-```powershell
-irm https://kurocat.org/install.ps1 | iex
-```
-
-<details>
-<summary>🪟 <b>Windows 常見問題</b>：Edge / Chrome 提示「通常不會下載」· 藍框攔截 · 缺少 WebView2</summary>
-
-<br />
-
-- **瀏覽器攔截 `.exe`**（開源專案未購買商業 EV 簽章憑證，原始碼全公開）：
-  - **Edge**：滑鼠懸停下載列 → 點右側 `···` → **保留** → 點「刪除」旁下箭頭 `▾` → **仍然保留**。
-  - **Chrome**：按 `Ctrl + J` → **保留危險檔案** → **仍然保留**。
-  - **SmartScreen 藍框「Windows 已保護您的電腦」**：點 **其他資訊** → **仍要執行**。
-- **舊版 Win10 / LTSC 提示缺少 WebView2**：下載微軟官方安裝引導程式 [`MicrosoftEdgeWebview2Setup.exe`](https://go.microsoft.com/fwlink/p/?LinkId=2124703)（1.8 MB），右鍵「以系統管理員身分執行」即可。
-- **Win7 SP1 免安裝版**：全部解壓縮後保持 `KuroCat.exe` 與 `WebView2Runtime` 同資料夾直接雙擊執行（支援原生 256 級逐像素透明，開不開 Aero 皆無白框）。
-
-</details>
-
-<details>
-<summary>🍎 <b>macOS 首次開啟與權限設定</b>：解除隔離 · 輔助使用與輸入監控</summary>
-
-<br />
-
-- **手動安裝 `.dmg` 提示「無法驗證開發者 / 已損毀」**：打開終端機執行一次即可徹底解除隔離（使用上方 Homebrew 安裝則會自動完成）：
-  ```bash
-  xattr -cr /Applications/KuroCat.app && open /Applications/KuroCat.app
-  ```
-- **開啟全域鍵鼠響應**：在「系統設定 → 隱私權與安全性」中同時勾選 **輔助使用** 與 **輸入監控** 裡的 `KuroCat`（相容 Karabiner-Elements；若覆蓋升級後失效，選取 `KuroCat` 點 `-` 移除再重新 `+` 加入）。
-- **macOS Stdio MCP 路徑**：`/Applications/KuroCat.app/Contents/MacOS/KuroCat`（參數 `--mcp`）。
-
-</details>
-
-<details>
-<summary>🎮 <b>遊戲全螢幕 · OBS 免去背直播 · 強反作弊網遊護航</b></summary>
-
-<br />
-
-- **遊戲全螢幕置頂**：Win10/11 全螢幕最佳化（FSO）或無邊框視窗化下自動置頂且不搶焦點，建議開啟 **鎖定滑鼠穿透**（按住 `Alt` 暫時拖曳）。若遊戲以系統管理員執行，右鍵系統匣點 **以系統管理員身分重新啟動** 即可捕捉鍵鼠。
-- **OBS 透明直播源**：右鍵小貓或系統匣點 **複製 OBS 透明源網址**（開啟本機 `http://127.0.0.1:27421/obs`），在 OBS 新增瀏覽器來源即享原生 Alpha 透明通道（免綠幕去背，支援 **僅 OBS 顯示** 與密碼防偷窺同步）。
-- **強核心反作弊網遊**（特戰英豪、三角洲行動等）：遊玩前建議右鍵系統匣點擊 **暫停監聽並隱藏（遊戲反作弊護航）**，徹底卸載底層鉤子。
-
-</details>
-
-<details>
-<summary>🐧 <b>Linux 發行版相依套件說明</b></summary>
-
-<br />
-
-- 基於 Ubuntu 22.04 基線建置，需要 **`glibc >= 2.34`**（適用 Ubuntu 22.04+ / Debian 12+ / 銀河麒麟 V11+；銀河麒麟 V10 SP1 請使用上方專版 `.deb`）。
-- `.deb` 套件相依於 `libwebkit2gtk-4.1-0` 與 `libayatana-appindicator3-1`；無管理員權限可直接執行 `.AppImage`。
-- 原生動態載入 X11 `XRecord`（免 root 捕捉全域鍵鼠），Wayland 環境自動回退 `evdev`。
-
-</details>
-
----
-
-## ✨ 核心特色
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-108key.webp" alt="65% 精簡 / 108 鍵全尺寸雙視角" />
-      <br /><sub>65% 精簡 / 108 鍵全尺寸 × 面向貓咪 / 面向觀眾雙視角</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-mouse.webp" alt="滑鼠左右鍵獨立高亮 + 自動更新提醒" />
-      <br /><sub>滑鼠左 / 右鍵獨立雙色高亮 + App 內靜默更新</sub>
-    </td>
-  </tr>
-</table>
-
-- **✨ 3D 立體公仔 / 2D 經典雙引擎**：GPU 批次繪製與遊戲自動 30 FPS 省電模式，支援 20%–150% 無段縮放、3D 項圈鈴鐺與遊戲自動戴電競耳機。
-- **🤖 AI 程式開發伴侶連動**：支援 **Claude Code / Codex / DeepSeek / 豆包工作版 / WorkBuddy / Cursor / Antigravity**，寫程式自動代打、跑指令尾巴敲 Enter、待確認/報錯/完工即時互動。
-- **🎨 7 款內建外觀 + MCP 無限捏貓**：經典小黑貓、布偶貓、大橘貓、三花貓、乳牛貓、暹羅貓 + **🐳 大肥魚（鯨魚娘）**，支援摸頭瞇眼與 24.5Hz 呼嚕聲。
-- **⌨️ 65% / 108 鍵雙視角 + 獨立鍵鼠**：一鍵切換全尺寸數字區與正反視角，支援自訂尾巴拍鍵，滑鼠左/右/中鍵獨立分色按壓與錯落 3D 按鍵氣泡。
-- **🙈 系統級輸入密碼防偷窺**：自動偵測 Win / Mac 密碼欄，底層鉤子直接攔截不外傳按鍵——貓咪閉眼、大肥魚雙手遮眼並遮蔽鍵帽。
-- **🎥 OBS 透明源 &amp; 多螢幕無感升級**：原生 Alpha 透明直播源、多顯示器工作區固定、macOS 全螢幕空間懸浮、SHA-256 校驗一鍵自動更新。
-
----
-
 <a id="mcp"></a>
 
-## 🤖 AI 伴侶與 MCP 一鍵捏貓
+## 🤖 AI 程式伴侶 &amp; 一鍵客製你家毛孩
 
 [![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
-**一張照片 + 一個指令，讓你家毛孩上桌打字** — 不用折騰 JSON 設定檔，也不分 Windows / macOS / Linux。KuroCat 單檔原生內建 **本機 Streamable HTTP（`127.0.0.1:27420`）** 與 **Stdio** 雙模式 MCP Server，開啟即預設啟動，無需安裝 Node.js 或 Python。
+### 📡 連接 Agent，桌面即時顯示任務進度（零 Token 原生 Hooks）
+
+<img src="../ai-companion-showcase.webp" alt="KuroCat AI 程式伴侶：連接 Agent 即時顯示多會話任務進度" width="100%" />
+
+- **多會話並行堆疊**：貓頭正上方最多同時疊顯 4 路 Agent 即時進度氣泡（`💻 寫程式` · `🧠 思考` · `⏳ 等你確認` · `✅ 完工` · `❌ 報錯`），絕不遮擋貓咪。
+- **切出 IDE 也不漏審批**：AI 寫程式時小貓自動狂敲鍵盤、跑指令尾巴敲 Enter；需要你確認操作或任務完工時立刻亮燈 + 輕快提示音提醒。
+- **零手動設定接入**：右鍵小貓 → **「發給 AI 自動設定」**，傳給 `Claude Code` / `Cursor` / `Codex` / `Antigravity` / `Windsurf` / `DeepSeek` / `OpenCode` / `WorkBuddy` / `豆包工作版` 即可一鍵接通。
+
+### 📸 一張照片 + 一個指令，讓你家毛孩上桌打字
+
+不用折騰 JSON 設定檔，也不分 Windows / macOS / Linux。KuroCat 單檔原生內建 **本機 Streamable HTTP（`127.0.0.1:27420`）** 與 **Stdio** 雙模式 MCP Server，開啟即預設啟動，無需安裝 Node.js 或 Python。
 
 | ① 開啟 KuroCat | ② 上傳你家毛孩照片 | ③ 貼上下方通用指令 |
 | :---: | :---: | :---: |
@@ -256,6 +161,111 @@ irm https://kurocat.org/install.ps1 | iex
 | `trigger_action` | 觸發摸頭、開心、生氣、打瞌睡等桌面互動動作 |
 
 自訂貓咪設定儲存在 `%APPDATA%\kuro-cat-pet\cats.json`（Windows）或 `~/Library/Application Support/kuro-cat-pet/cats.json`（macOS），支援手動編輯熱重載。
+
+</details>
+
+---
+
+## ✨ 核心特色
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="../../website/public/assets/showcase-108key.webp" alt="65% 精簡 / 108 鍵全尺寸雙視角" />
+      <br /><sub>65% 精簡 / 108 鍵全尺寸 × 面向貓咪 / 面向觀眾雙視角</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="../../website/public/assets/showcase-mouse.webp" alt="滑鼠左右鍵獨立高亮 + 自動更新提醒" />
+      <br /><sub>滑鼠左 / 右鍵獨立雙色高亮 + App 內靜默更新</sub>
+    </td>
+  </tr>
+</table>
+
+- **✨ 3D 立體公仔 / 2D 經典雙引擎**：GPU 批次繪製與遊戲自動 30 FPS 省電模式，支援 20%–150% 無段縮放、3D 項圈鈴鐺與遊戲自動戴電競耳機。
+- **🤖 AI 程式開發伴侶連動**：支援 **Claude Code / Codex / DeepSeek / 豆包工作版 / WorkBuddy / Cursor / Antigravity**，寫程式自動代打、跑指令尾巴敲 Enter、待確認/報錯/完工即時互動。
+- **🎨 7 款內建外觀 + MCP 無限捏貓**：經典小黑貓、布偶貓、大橘貓、三花貓、乳牛貓、暹羅貓 + **🐳 大肥魚（鯨魚娘）**，支援摸頭瞇眼與 24.5Hz 呼嚕聲。
+- **⌨️ 65% / 108 鍵雙視角 + 獨立鍵鼠**：一鍵切換全尺寸數字區與正反視角，支援自訂尾巴拍鍵，滑鼠左/右/中鍵獨立分色按壓與錯落 3D 按鍵氣泡。
+- **🙈 系統級輸入密碼防偷窺**：自動偵測 Win / Mac 密碼欄，底層鉤子直接攔截不外傳按鍵——貓咪閉眼、大肥魚雙手遮眼並遮蔽鍵帽。
+- **🎥 OBS 透明源 &amp; 多螢幕無感升級**：原生 Alpha 透明直播源、多顯示器工作區固定、macOS 全螢幕空間懸浮、SHA-256 校驗一鍵自動更新。
+
+---
+
+<a id="download"></a>
+
+## 📥 快速下載（`v5.1.8`）
+
+> ✨ **v5.1.8 重點更新**：**全平台記憶體深度最佳化**（Windows 實測常駐記憶體從 99 MB 降至 ~76 MB，macOS / Linux / 銀河麒麟 V10 / Android 全面接入按需載入與閒置回收）、**小魚乾貓牌獨立開關**（可單戴項圈、預設開啟，感謝 [@Perfect9s](https://github.com/Perfect9s) #180）、**AutoCAD / 重型 CAD 與 3A 遊戲零掉幀護航**（高回報率滑鼠被動 Raw Input + 全螢幕遊戲自動退讓）、**密碼隱私自動閉眼全面升級**，以及 **macOS 12–26 穩定性、Wayland 全局鍵鼠與本地介面安全加固**。
+
+| 平台 | 版本說明 | 體積 | 下載連結 |
+| --- | --- | :---: | --- |
+| **🪟 Win 10/11** | x64 安裝版（65%/98/108/Mac） | 3.02&nbsp;MB | [**☁️ 夸克**](https://pan.quark.cn/s/673684ea4103) · [**高速 CDN**](https://kurocat.org/zh-tw/#download) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-5.1.8-x64-setup.exe) |
+| **🍎 macOS 10.15+** | M1–M4 &amp; Intel 通用 DMG | 8.09&nbsp;MB | [**☁️ 夸克**](https://pan.quark.cn/s/673684ea4103) · [**高速 CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-macos-universal.dmg) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-macos-universal.dmg) |
+| **🐧 Linux x64** | Ubuntu 22.04+ / Debian 12+ | 3.57&nbsp;MB | [**☁️ 夸克**](https://pan.quark.cn/s/673684ea4103) · [**.deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-amd64.deb) · [**.AppImage**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-amd64.AppImage) · [**CDN**](https://kurocat.org/zh-tw/#linux-download) |
+| **🐧 Linux ARM64** | ARM64 / 樹莓派 | 3.59&nbsp;MB | [**☁️ 夸克**](https://pan.quark.cn/s/673684ea4103) · [**.deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-arm64.deb) · [**.AppImage**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-arm64.AppImage) · [**CDN**](https://kurocat.org/zh-tw/#linux-download) |
+| **🐉 麒麟 V10 SP1** | GTK3 + WebKitGTK (GLIBC 2.31) | 2.11&nbsp;MB | [**☁️ 夸克**](https://pan.quark.cn/s/673684ea4103) · [**x64 .deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-amd64.deb) · [**ARM64 .deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-arm64.deb) |
+| **🖥️ Win7 x64** | 64 位元離線免安裝（含 WebView2） | 179.9&nbsp;MB | [**☁️ 夸克**](https://pan.quark.cn/s/673684ea4103) · [**高速 CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) |
+| **🖥️ Win7 x86** | 32 位元離線免安裝（含 WebView2） | 160.0&nbsp;MB | [**☁️ 夸克**](https://pan.quark.cn/s/673684ea4103) · [**高速 CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) |
+| **🤖 Android** | Android 客戶端 APK | 6.23&nbsp;MB | [**☁️ 夸克**](https://pan.quark.cn/s/673684ea4103) · [**高速 CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-android.apk) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-android.apk) |
+
+**🍺 macOS Homebrew 一鍵安裝**（推薦，自動清除隔離屬性、免手動 `xattr`）：
+
+```bash
+brew install --cask qianyiai/tap/kurocat
+```
+
+**🤖 Windows / AI 助手一鍵安裝最新版**（即時拉取官方最新正式版 + 自動 SHA-256 校驗）：
+
+```powershell
+irm https://kurocat.org/install.ps1 | iex
+```
+
+<details>
+<summary>🪟 <b>Windows 常見問題</b>：Edge / Chrome 提示「通常不會下載」· 藍框攔截 · 缺少 WebView2</summary>
+
+<br />
+
+- **瀏覽器攔截 `.exe`**（開源專案未購買商業 EV 簽章憑證，原始碼全公開）：
+  - **Edge**：滑鼠懸停下載列 → 點右側 `···` → **保留** → 點「刪除」旁下箭頭 `▾` → **仍然保留**。
+  - **Chrome**：按 `Ctrl + J` → **保留危險檔案** → **仍然保留**。
+  - **SmartScreen 藍框「Windows 已保護您的電腦」**：點 **其他資訊** → **仍要執行**。
+- **舊版 Win10 / LTSC 提示缺少 WebView2**：下載微軟官方安裝引導程式 [`MicrosoftEdgeWebview2Setup.exe`](https://go.microsoft.com/fwlink/p/?LinkId=2124703)（1.8 MB），右鍵「以系統管理員身分執行」即可。
+- **Win7 SP1 免安裝版**：全部解壓縮後保持 `KuroCat.exe` 與 `WebView2Runtime` 同資料夾直接雙擊執行（支援原生 256 級逐像素透明，開不開 Aero 皆無白框）。
+
+</details>
+
+<details>
+<summary>🍎 <b>macOS 首次開啟與權限設定</b>：解除隔離 · 輔助使用與輸入監控</summary>
+
+<br />
+
+- **手動安裝 `.dmg` 提示「無法驗證開發者 / 已損毀」**：打開終端機執行一次即可徹底解除隔離（使用上方 Homebrew 安裝則會自動完成）：
+  ```bash
+  xattr -cr /Applications/KuroCat.app && open /Applications/KuroCat.app
+  ```
+- **開啟全域鍵鼠響應**：在「系統設定 → 隱私權與安全性」中同時勾選 **輔助使用** 與 **輸入監控** 裡的 `KuroCat`（相容 Karabiner-Elements；若覆蓋升級後失效，選取 `KuroCat` 點 `-` 移除再重新 `+` 加入）。
+- **macOS Stdio MCP 路徑**：`/Applications/KuroCat.app/Contents/MacOS/KuroCat`（參數 `--mcp`）。
+
+</details>
+
+<details>
+<summary>🎮 <b>遊戲全螢幕 · OBS 免去背直播 · 強反作弊網遊護航</b></summary>
+
+<br />
+
+- **遊戲全螢幕置頂**：Win10/11 全螢幕最佳化（FSO）或無邊框視窗化下自動置頂且不搶焦點，建議開啟 **鎖定滑鼠穿透**（按住 `Alt` 暫時拖曳）。若遊戲以系統管理員執行，右鍵系統匣點 **以系統管理員身分重新啟動** 即可捕捉鍵鼠。
+- **OBS 透明直播源**：右鍵小貓或系統匣點 **複製 OBS 透明源網址**（開啟本機 `http://127.0.0.1:27421/obs`），在 OBS 新增瀏覽器來源即享原生 Alpha 透明通道（免綠幕去背，支援 **僅 OBS 顯示** 與密碼防偷窺同步）。
+- **強核心反作弊網遊**（特戰英豪、三角洲行動等）：遊玩前建議右鍵系統匣點擊 **暫停監聽並隱藏（遊戲反作弊護航）**，徹底卸載底層鉤子。
+
+</details>
+
+<details>
+<summary>🐧 <b>Linux 發行版相依套件說明</b></summary>
+
+<br />
+
+- 基於 Ubuntu 22.04 基線建置，需要 **`glibc >= 2.34`**（適用 Ubuntu 22.04+ / Debian 12+ / 銀河麒麟 V11+；銀河麒麟 V10 SP1 請使用上方專版 `.deb`）。
+- `.deb` 套件相依於 `libwebkit2gtk-4.1-0` 與 `libayatana-appindicator3-1`；無管理員權限可直接執行 `.AppImage`。
+- 原生動態載入 X11 `XRecord`（免 root 捕捉全域鍵鼠），Wayland 環境自動回退 `evdev`。
 
 </details>
 

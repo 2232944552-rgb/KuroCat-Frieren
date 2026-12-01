@@ -84,22 +84,113 @@
 
 ---
 
+<a id="mcp"></a>
+
+## 🤖 Compañero de Código IA y Mascota Propia en Un Prompt
+
+[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
+
+### 📡 Progreso de Tareas del Agente en Vivo en tu Escritorio (Hooks Nativos sin Tokens)
+
+<img src="../ai-companion-showcase-en.webp" alt="KuroCat AI Coding Companion: live Agent task progress" width="100%" />
+
+- **Pila multisesión en vivo**: Muestra hasta 4 burbujas de estado simultáneas sobre el gato (`💻 Programando` · `🧠 Pensando` · `⏳ Esperando` · `✅ Listo` · `❌ Error`) sin tapar a la mascota.
+- **No pierdas ninguna aprobación**: KuroCat teclea automáticamente mientras la IA programa y enciende una alerta ámbar con sonido suave cuando un agente espera tu confirmación o termina.
+- **Configuración en un clic**: Clic derecho → **Enviar configuración automática a la IA** y pégalo en `Claude Code`, `Cursor`, `Codex`, `Antigravity`, `Windsurf`, `DeepSeek` u `OpenCode`.
+
+### 📸 Una Foto + Un Prompt para Poner a tu Mascota en el Escritorio
+
+Sin editar archivos JSON, igual en Windows, macOS y Linux. KuroCat incluye un servidor MCP **Streamable HTTP local (`127.0.0.1:27420`)** y **Stdio** activado automáticamente al abrirlo (sin Node.js ni Python).
+
+| ① Abre KuroCat | ② Sube la foto de tu mascota | ③ Pega el prompt universal |
+| :---: | :---: | :---: |
+| MCP local activado por defecto<br /><sub>Sin entorno · Sin cambiar rutas</sub> | Foto frontal o de cuerpo entero<br /><sub>Envíala a tu cliente de IA local</sub> | Detecta pelaje y manchas<br /><sub>Se aplica en vivo sin reiniciar</sub> |
+
+**✨ Prompt universal de personalización** (Win · macOS · Linux — haz clic arriba a la derecha para copiar):
+
+```text
+Mira esta foto de mi mascota y crea una mascota de escritorio KuroCat personalizada basada en ella, luego cámbiala de inmediato:
+1. KuroCat ya se está ejecutando en este equipo con su servidor MCP local multiplataforma activado por defecto (http://127.0.0.1:27420/mcp, válido para Win / Mac / Linux). Si MCP aún no está conectado en este cliente, envía solicitudes POST JSON-RPC 2.0 estándar directamente a http://127.0.0.1:27420/mcp (o configúralo primero).
+2. Llama primero a get_cat_schema para consultar los parámetros más recientes; luego analiza el color base del pelaje, puntas de orejas y nariz, color de ojos (incluyendo heterocromía), patrones atigrados/calicó/manchas y un color de resaltado de teclado a juego.
+3. Llama a upsert_cat con activate: true para guardar y cambiar en vivo sin reiniciar; después dime el nombre, ID y detalles para seguir ajustándola.
+```
+
+> [!TIP]
+> **Clientes compatibles**: `Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` y cualquier cliente de IA de escritorio con MCP o acceso HTTP/terminal local (los chats puramente web no pueden llegar a `127.0.0.1`).
+>
+> **🐾 ¿Quieres afinar detalles?** Solo sigue escribiendo: *"pon las orejas más rosadas"*, *"haz el ojo izquierdo ámbar con heterocromía"* o *"cambia al teclado de 108 teclas vista espectador"* — se actualiza al instante sin reiniciar.
+
+<details>
+<summary>📋 <b>Ver configuración JSON manual (HTTP / Stdio) y las 10 herramientas MCP integradas</b></summary>
+
+<br />
+
+```json
+{
+  "mcpServers": {
+    "kurocat": {
+      "url": "http://127.0.0.1:27420/mcp"
+    }
+  }
+}
+```
+
+| Herramienta | Descripción |
+| --- | --- |
+| `list_cats` | Lista todos los skins integrados y personalizados junto al personaje activo |
+| `get_cat_schema` | Obtiene patrones de pelaje, coordenadas de 16 manchas y parámetros 2D/3D |
+| `upsert_cat` | Crea o actualiza un gato personalizado con recarga en vivo en 2D y 3D |
+| `patch_cat` | Ajusta parcialmente un gato existente o integrado |
+| `switch_cat` | Cambia de inmediato la mascota activa por ID |
+| `delete_cat` | Elimina un gato personalizado (o restablece un skin integrado) |
+| `get_settings` / `update_settings` | Lee o modifica escala, opacidad, teclado, burbujas, ronroneo, bloqueo de clics e inicio automático |
+| `set_agent_status` | Sincroniza el estado del agente IA (pensando, programando, comando, espera, error, listo) |
+| `trigger_action` | Dispara animaciones interactivas (`pet`, `happy`, `angry`, `curious`, `sleep`, `wake`, `tail_pat`) |
+
+</details>
+
+---
+
+## ✨ Características Principales
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="../../website/public/assets/showcase-108key.webp" alt="Teclado compacto 65% y completo 108 teclas con doble perspectiva" />
+      <br /><sub>Compacto 65% / Completo 108 teclas × Vista gato y vista espectador</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="../../website/public/assets/showcase-mouse.webp" alt="Resaltado independiente de botones del ratón y actualización automática" />
+      <br /><sub>Resaltado independiente de clic izq./der. + Auto-actualizador</sub>
+    </td>
+  </tr>
+</table>
+
+- **✨ Motor dual 3D / 2D clásico**: Renderizado por lotes en GPU, modo ahorro a 30 FPS automático en juegos, zoom fluido 20%–150%, collar 3D y auriculares gaming automáticos.
+- **🤖 Compañero de programación con IA**: Reacciones en vivo para **Claude Code, Codex, DeepSeek, Doubao, WorkBuddy, Cursor y Antigravity** (tecleo automático, Enter con la cola y alertas de estado).
+- **🎨 7 skins integrados + Estudio IA MCP**: 6 gatos hechos a mano + **🐳 BigFish (chica ballena)**, caricias en la cabeza y ronroneo real.
+- **⌨️ Teclados 65% / 108 teclas y ratón independiente**: Cambio instantáneo de distribución y perspectiva, teclas de cola personalizables, colores propios para clic izq./der./central y burbujas 3D.
+- **🙈 Protección de contraseñas a nivel de SO**: Detecta campos de contraseña en Win / Mac / Linux y bloquea el reenvío en el hook: el gato cierra los ojos y BigFish se tapa los ojos con ambas manos.
+- **🎥 Overlay OBS Alpha y actualizaciones silenciosas**: Transparencia real sin croma, fijación multimonitor y actualizaciones automáticas verificadas con SHA-256.
+
+---
+
 <a id="download"></a>
 
 ## 📥 Descarga Rápida (`v5.1.8`)
 
 > ✨ **Novedades en v5.1.8**: **Optimización profunda de memoria multiplataforma** (RAM en Windows reducida de 99 MB a ~76 MB; carga diferida y liberación en reposo en macOS, Linux, KylinOS V10 y Android), **interruptor independiente para la placa de pez** (collar con o sin placa — gracias a [@Perfect9s](https://github.com/Perfect9s) #180), **AutoCAD/CAD y juegos 3A sin tirones** (Raw Input pasivo para ratones de alto polling + cesión automática en pantalla completa), **guardia de contraseñas mejorada** y **endurecimiento de seguridad local, Wayland y macOS 12–26**.
 
-| Plataforma | Versión recomendada | Tamaño | Descarga |
+| Plataforma | Paquete | Tamaño | Descarga |
 | --- | --- | :---: | --- |
-| **🪟 Windows 10 / 11** | Instalador x64 (distribuciones 65% / 98 / 108 / Mac) | 3.02 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-5.1.8-x64-setup.exe) · [**CDN rápido**](https://kurocat.org/es/#download) |
-| **🍎 macOS 10.15+** | DMG Universal Apple Silicon (M1–M4) e Intel | 8.09 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-macos-universal.dmg) · [**CDN rápido**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-macos-universal.dmg) |
-| **🐧 Linux (x86_64)** | Ubuntu 22.04+ / Debian 12+ | 3.57 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**`.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-amd64.deb) · [**`.AppImage`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-amd64.AppImage) · [**CDN rápido**](https://kurocat.org/es/#linux-download) |
-| **🐧 Linux (ARM64)** | ARM64 / Raspberry Pi | 3.59 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**`.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-arm64.deb) · [**`.AppImage`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-arm64.AppImage) · [**CDN rápido**](https://kurocat.org/es/#linux-download) |
-| **🐉 KylinOS V10 SP1** | Nativo GTK3 + WebKitGTK-4.0 (GLIBC 2.31) | 2.11 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**x86_64 `.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-amd64.deb) · [**ARM64 `.deb`**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-arm64.deb) |
-| **🖥️ Windows 7 SP1 (64 bits)** | Portátil x64 (incluye WebView2 109 sin conexión) | 179.9 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) · [**CDN rápido**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) |
-| **🖥️ Windows 7 SP1 (32 bits)** | Portátil x86 (incluye WebView2 109 sin conexión) | 160.0 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) · [**CDN rápido**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) |
-| **🤖 Android** | APK de Android | 6.23 MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-android.apk) · [**CDN rápido**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-android.apk) |
+| **🪟 Win 10/11** | Instalador x64 (65%/98/108/Mac) | 3.02&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-5.1.8-x64-setup.exe) · [**CDN**](https://kurocat.org/es/#download) |
+| **🍎 macOS 10.15+** | DMG Universal M1–M4 e Intel | 8.09&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-macos-universal.dmg) · [**CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-macos-universal.dmg) |
+| **🐧 Linux x64** | Ubuntu 22.04+ / Debian 12+ | 3.57&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**.deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-amd64.deb) · [**.AppImage**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-amd64.AppImage) · [**CDN**](https://kurocat.org/es/#linux-download) |
+| **🐧 Linux ARM64** | ARM64 / Raspberry Pi | 3.59&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**.deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-arm64.deb) · [**.AppImage**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-linux-arm64.AppImage) · [**CDN**](https://kurocat.org/es/#linux-download) |
+| **🐉 KylinOS V10** | GTK3 + WebKitGTK (GLIBC 2.31) | 2.11&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**x64 .deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-amd64.deb) · [**ARM64 .deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-arm64.deb) |
+| **🖥️ Win7 x64** | Portable x64 (WebView2 incluido) | 179.9&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) · [**CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) |
+| **🖥️ Win7 x86** | Portable x86 (WebView2 incluido) | 160.0&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) · [**CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) |
+| **🤖 Android** | APK de Android | 6.23&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-android.apk) · [**CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-android.apk) |
 
 **🍺 Instalación en 1 línea en macOS con Homebrew** (recomendado — elimina la cuarentena automáticamente sin `xattr`):
 
@@ -158,87 +249,6 @@ irm https://kurocat.org/install.ps1 | iex
 - Compilado sobre Ubuntu 22.04; requiere **`glibc >= 2.34`** (Ubuntu 22.04+, Debian 12+, KylinOS V11+).
 - `.deb` requiere `libwebkit2gtk-4.1-0` y `libayatana-appindicator3-1`; `.AppImage` funciona sin permisos de root.
 - Carga dinámicamente X11 `XRecord` (sin root) con respaldo automático en Wayland mediante `evdev`.
-
-</details>
-
----
-
-## ✨ Características Principales
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-108key.webp" alt="Teclado compacto 65% y completo 108 teclas con doble perspectiva" />
-      <br /><sub>Compacto 65% / Completo 108 teclas × Vista gato y vista espectador</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-mouse.webp" alt="Resaltado independiente de botones del ratón y actualización automática" />
-      <br /><sub>Resaltado independiente de clic izq./der. + Auto-actualizador</sub>
-    </td>
-  </tr>
-</table>
-
-- **✨ Motor dual 3D / 2D clásico**: Renderizado por lotes en GPU, modo ahorro a 30 FPS automático en juegos, zoom fluido 20%–150%, collar 3D y auriculares gaming automáticos.
-- **🤖 Compañero de programación con IA**: Reacciones en vivo para **Claude Code, Codex, DeepSeek, Doubao, WorkBuddy, Cursor y Antigravity** (tecleo automático, Enter con la cola y alertas de estado).
-- **🎨 7 skins integrados + Estudio IA MCP**: 6 gatos hechos a mano + **🐳 BigFish (chica ballena)**, caricias en la cabeza y ronroneo real.
-- **⌨️ Teclados 65% / 108 teclas y ratón independiente**: Cambio instantáneo de distribución y perspectiva, teclas de cola personalizables, colores propios para clic izq./der./central y burbujas 3D.
-- **🙈 Protección de contraseñas a nivel de SO**: Detecta campos de contraseña en Win / Mac / Linux y bloquea el reenvío en el hook: el gato cierra los ojos y BigFish se tapa los ojos con ambas manos.
-- **🎥 Overlay OBS Alpha y actualizaciones silenciosas**: Transparencia real sin croma, fijación multimonitor y actualizaciones automáticas verificadas con SHA-256.
-
----
-
-<a id="mcp"></a>
-
-## 🤖 Compañero IA y Estudio de Gatos MCP en Un Solo Prompt
-
-[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
-
-**Una foto + un prompt para poner a tu mascota en tu escritorio** — sin editar archivos JSON, igual en Windows, macOS y Linux. KuroCat incluye un servidor MCP **Streamable HTTP local (`127.0.0.1:27420`)** y **Stdio** activado automáticamente al abrirlo (sin Node.js ni Python).
-
-| ① Abre KuroCat | ② Sube la foto de tu mascota | ③ Pega el prompt universal |
-| :---: | :---: | :---: |
-| MCP local activado por defecto<br /><sub>Sin entorno · Sin cambiar rutas</sub> | Foto frontal o de cuerpo entero<br /><sub>Envíala a tu cliente de IA local</sub> | Detecta pelaje y manchas<br /><sub>Se aplica en vivo sin reiniciar</sub> |
-
-**✨ Prompt universal de personalización** (Win · macOS · Linux — haz clic arriba a la derecha para copiar):
-
-```text
-Mira esta foto de mi mascota y crea una mascota de escritorio KuroCat personalizada basada en ella, luego cámbiala de inmediato:
-1. KuroCat ya se está ejecutando en este equipo con su servidor MCP local multiplataforma activado por defecto (http://127.0.0.1:27420/mcp, válido para Win / Mac / Linux). Si MCP aún no está conectado en este cliente, envía solicitudes POST JSON-RPC 2.0 estándar directamente a http://127.0.0.1:27420/mcp (o configúralo primero).
-2. Llama primero a get_cat_schema para consultar los parámetros más recientes; luego analiza el color base del pelaje, puntas de orejas y nariz, color de ojos (incluyendo heterocromía), patrones atigrados/calicó/manchas y un color de resaltado de teclado a juego.
-3. Llama a upsert_cat con activate: true para guardar y cambiar en vivo sin reiniciar; después dime el nombre, ID y detalles para seguir ajustándola.
-```
-
-> [!TIP]
-> **Clientes compatibles**: `Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` y cualquier cliente de IA de escritorio con MCP o acceso HTTP/terminal local (los chats puramente web no pueden llegar a `127.0.0.1`).
->
-> **🐾 ¿Quieres afinar detalles?** Solo sigue escribiendo: *"pon las orejas más rosadas"*, *"haz el ojo izquierdo ámbar con heterocromía"* o *"cambia al teclado de 108 teclas vista espectador"* — se actualiza al instante sin reiniciar.
-
-<details>
-<summary>📋 <b>Ver configuración JSON manual (HTTP / Stdio) y las 10 herramientas MCP integradas</b></summary>
-
-<br />
-
-```json
-{
-  "mcpServers": {
-    "kurocat": {
-      "url": "http://127.0.0.1:27420/mcp"
-    }
-  }
-}
-```
-
-| Herramienta | Descripción |
-| --- | --- |
-| `list_cats` | Lista todos los skins integrados y personalizados junto al personaje activo |
-| `get_cat_schema` | Obtiene patrones de pelaje, coordenadas de 16 manchas y parámetros 2D/3D |
-| `upsert_cat` | Crea o actualiza un gato personalizado con recarga en vivo en 2D y 3D |
-| `patch_cat` | Ajusta parcialmente un gato existente o integrado |
-| `switch_cat` | Cambia de inmediato la mascota activa por ID |
-| `delete_cat` | Elimina un gato personalizado (o restablece un skin integrado) |
-| `get_settings` / `update_settings` | Lee o modifica escala, opacidad, teclado, burbujas, ronroneo, bloqueo de clics e inicio automático |
-| `set_agent_status` | Sincroniza el estado del agente IA (pensando, programando, comando, espera, error, listo) |
-| `trigger_action` | Dispara animaciones interactivas (`pet`, `happy`, `angry`, `curious`, `sleep`, `wake`, `tail_pat`) |
 
 </details>
 
