@@ -3,7 +3,7 @@ import { syncDeskOptions } from './deskOptions';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { DEFAULT_TAIL_KEY_IDS, type KeyboardOrientation, type TailKeyMode } from './tailKeyTypes';
-import { DEFAULT_BUILTIN_CATS, type CatSkinConfig } from './catSkins';
+import { DEFAULT_BUILTIN_CATS, isSpriteCharacter, type CatSkinConfig } from './catSkins';
 import {
   isNameTagMaterial,
   resolveCatNameTagEntry,
@@ -887,7 +887,11 @@ function syncUI(): void {
     btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
   });
 
-  const isDafeiyu = settings.catBreed === 'dafeiyu';
+  const spriteCharacter = isSpriteCharacter(settings.catBreed);
+  const frierenActive = settings.catBreed === 'frieren';
+  document.querySelector('.tail-section')?.classList.toggle('hidden', frierenActive);
+  document.getElementById('peripherals-summary-pill')?.classList.toggle('hidden', frierenActive);
+  document.getElementById('sw-switch-animation')?.classList.toggle('hidden', frierenActive);
   const curBreedId = (settings.catBreed || 'black').trim();
   const activeTagEntry: CatNameTagEntry = resolveCatNameTagEntry(
     curBreedId,
@@ -898,15 +902,15 @@ function syncUI(): void {
   const breedSwitched = lastSyncedTagBreed !== curBreedId;
   lastSyncedTagBreed = curBreedId;
 
-  document.getElementById('style-card')?.classList.toggle('hidden', isDafeiyu);
-  document.getElementById('render-mode-row')?.classList.toggle('hidden', isDafeiyu);
-  document.getElementById('treat-card')?.classList.toggle('hidden', isDafeiyu);
+  document.getElementById('style-card')?.classList.toggle('hidden', spriteCharacter);
+  document.getElementById('render-mode-row')?.classList.toggle('hidden', spriteCharacter);
+  document.getElementById('treat-card')?.classList.toggle('hidden', spriteCharacter);
   const collarRowEl = document.getElementById('collar-row');
   if (collarRowEl) {
-    collarRowEl.classList.toggle('hidden', isDafeiyu);
+    collarRowEl.classList.toggle('hidden', spriteCharacter);
   }
   if (nameTagRowEl) {
-    nameTagRowEl.classList.toggle('hidden', isDafeiyu);
+    nameTagRowEl.classList.toggle('hidden', spriteCharacter);
   }
   if (
     nameTagInputEl &&
@@ -921,7 +925,7 @@ function syncUI(): void {
   if (nameTagMatRowEl) {
     nameTagMatRowEl.classList.toggle(
       'hidden',
-      isDafeiyu || activeTagEntry.name.length === 0 || collarColor === 'none',
+      spriteCharacter || activeTagEntry.name.length === 0 || collarColor === 'none',
     );
   }
   document.querySelectorAll<HTMLButtonElement>('[data-tagmat]').forEach((btn) => {
@@ -939,7 +943,7 @@ function syncUI(): void {
   });
   const headphoneRowEl = document.getElementById('headphone-row');
   if (headphoneRowEl) {
-    headphoneRowEl.classList.toggle('hidden', isDafeiyu);
+    headphoneRowEl.classList.toggle('hidden', spriteCharacter);
   }
 
   const tabletMode =
@@ -951,7 +955,7 @@ function syncUI(): void {
   });
   const tabletRowEl = document.getElementById('tablet-row');
   if (tabletRowEl) {
-    tabletRowEl.classList.toggle('hidden', isDafeiyu);
+    tabletRowEl.classList.toggle('hidden', spriteCharacter);
   }
 
   const gamepadMode =
@@ -966,11 +970,11 @@ function syncUI(): void {
   document.querySelectorAll<HTMLButtonElement>('[data-eyegazemode]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.eyegazemode === eyeGazeMode);
   });
-  document.getElementById('eye-gaze-row')?.classList.toggle('hidden', isDafeiyu);
-  document.getElementById('eye-gaze-divider')?.classList.toggle('hidden', isDafeiyu);
+  document.getElementById('eye-gaze-row')?.classList.toggle('hidden', spriteCharacter);
+  document.getElementById('eye-gaze-divider')?.classList.toggle('hidden', spriteCharacter);
   const gamepadRowEl = document.getElementById('gamepad-row');
   if (gamepadRowEl) {
-    gamepadRowEl.classList.toggle('hidden', isDafeiyu);
+    gamepadRowEl.classList.toggle('hidden', spriteCharacter);
   }
 
   const headerEl = document.getElementById('menu-header');
@@ -1282,7 +1286,7 @@ async function bootstrap(): Promise<void> {
       const tagMatAttr = target.dataset.tagmat;
       if (isNameTagMaterial(tagMatAttr)) {
         const curId = (settings.catBreed || 'black').trim();
-        if (curId !== 'dafeiyu') {
+        if (!isSpriteCharacter(curId)) {
           const activeCat = catList.find((c) => c.id === curId) ?? catList[0];
           const curEntry = resolveCatNameTagEntry(
             curId,
@@ -1543,7 +1547,7 @@ async function bootstrap(): Promise<void> {
     const flush = () => {
       nameTagDebounceTimer = null;
       const curId = (settings.catBreed || 'black').trim();
-      if (curId === 'dafeiyu') return;
+      if (isSpriteCharacter(curId)) return;
       const activeCat = catList.find((c) => c.id === curId) ?? catList[0];
       const curEntry = resolveCatNameTagEntry(
         curId,
@@ -1630,7 +1634,7 @@ async function bootstrap(): Promise<void> {
         nameTagInputEl.value = '';
       }
       const curId = (settings.catBreed || 'black').trim();
-      if (curId === 'dafeiyu') return;
+      if (isSpriteCharacter(curId)) return;
       const activeCat = catList.find((c) => c.id === curId) ?? catList[0];
       const curEntry = resolveCatNameTagEntry(
         curId,

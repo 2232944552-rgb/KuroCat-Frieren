@@ -1,4 +1,4 @@
-use crate::cats::{all_cats, CatSkinConfig};
+use crate::cats::{all_cats, is_sprite_character, CatSkinConfig};
 use crate::config::AppSettings;
 use crate::i18n::{platform_click_through_key, t, tf};
 use crate::{
@@ -56,6 +56,7 @@ struct TrayCheckHandles {
     device_pad: CheckMenuItem<Wry>,
     kb_cat: CheckMenuItem<Wry>,
     kb_viewer: CheckMenuItem<Wry>,
+    tail_menu: Submenu<Wry>,
     tail_smart: CheckMenuItem<Wry>,
     tail_custom: CheckMenuItem<Wry>,
     tail_edge: CheckMenuItem<Wry>,
@@ -227,7 +228,7 @@ pub fn sync_checkmarks(s: &AppSettings) {
         .ok()
         .and_then(|guard| guard.clone());
     if let Some(h) = handles {
-        let _ = h.feed_treat.set_enabled(s.cat_breed != "dafeiyu");
+        let _ = h.feed_treat.set_enabled(!is_sprite_character(&s.cat_breed));
         let _ = h.click_through.set_checked(s.click_through_locked);
         let _ = h.key_bubbles.set_checked(s.show_key_bubbles);
         let _ = h.privacy_guard.set_checked(s.privacy_password_guard);
@@ -282,6 +283,7 @@ pub fn sync_checkmarks(s: &AppSettings) {
         }
         let _ = h.kb_cat.set_checked(s.keyboard_orientation != "viewer");
         let _ = h.kb_viewer.set_checked(s.keyboard_orientation == "viewer");
+        let _ = h.tail_menu.set_enabled(s.cat_breed != "frieren");
         let _ = h.tail_smart.set_checked(s.tail_key_mode == "smart");
         let _ = h.tail_custom.set_checked(s.tail_key_mode == "custom");
         let _ = h.tail_edge.set_checked(s.tail_key_mode == "edge");
@@ -318,7 +320,7 @@ fn build_tray_menu(
         app,
         "feed_treat",
         t(lang, "tray.feed_treat"),
-        initial.cat_breed != "dafeiyu",
+        !is_sprite_character(&initial.cat_breed),
         None::<&str>,
     )?;
     let toggle_show = MenuItem::with_id(app, "toggle_show", t(lang, "tray.toggle_show"), true, None::<&str>)?;
@@ -604,7 +606,7 @@ fn build_tray_menu(
     let tail_menu = Submenu::with_items(
         app,
         t(lang, "tray.tail_menu"),
-        true,
+        initial.cat_breed != "frieren",
         &[
             &tail_smart,
             &tail_custom,
@@ -877,6 +879,7 @@ fn build_tray_menu(
         device_pad,
         kb_cat,
         kb_viewer,
+        tail_menu,
         tail_smart,
         tail_custom,
         tail_edge,

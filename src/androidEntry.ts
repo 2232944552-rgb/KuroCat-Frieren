@@ -1,6 +1,7 @@
 import { KuroCatEngine } from './catEngine';
 import type { CollarColorId, KuroCatEngine3D } from './catEngine3d';
 import { buildNameTagConfigForCat, type CatNameTagMap } from './catNameTag';
+import { DEFAULT_BUILTIN_CATS, isSpriteCharacter } from './catSkins';
 import { getActiveLocale, setActiveLocale } from './i18n';
 import { DEFAULT_TAIL_KEY_IDS, type KeyboardOrientation, type TailKeyMode } from './tailKeyTypes';
 import type { GamepadInputState } from './gamepadTypes';
@@ -93,7 +94,7 @@ let previewTouchStartedInTreat = false;
 let currentSkin = BUILTIN_WEB_CATS[0];
 
 function shouldUseGamepadNow(): boolean {
-  if (currentSkin.id === 'dafeiyu') return false;
+  if (isSpriteCharacter(currentSkin.id)) return false;
   if (currentGamepadMode === 'on') return true;
   if (currentGamepadMode === 'off') return false;
   return liveGamepadActive;
@@ -198,6 +199,7 @@ function buildCurrentNameTagConfig() {
 
 function syncEngine3DState(prevSkinForHandover?: typeof currentSkin): void {
   if (!engine3d) return;
+  const spriteCharacter = isSpriteCharacter(currentSkin.id);
   const style = currentRenderMode === '3d-flat' ? '2d' : '3d';
   engine3d.setRenderStyle(style);
   if (
@@ -205,20 +207,20 @@ function syncEngine3DState(prevSkinForHandover?: typeof currentSkin): void {
     prevSkinForHandover.id !== currentSkin.id &&
     currentLaoWuHandover &&
     style === '3d' &&
-    currentSkin.id !== 'dafeiyu' &&
-    prevSkinForHandover.id !== 'dafeiyu'
+    !spriteCharacter &&
+    !isSpriteCharacter(prevSkinForHandover.id)
   ) {
     engine3d.transitionToSkin(currentSkin, prevSkinForHandover);
   } else {
     engine3d.setCatSkin(currentSkin);
   }
-  engine3d.setCollar(currentSkin.id === 'dafeiyu' ? 'none' : currentCollar);
+  engine3d.setCollar(spriteCharacter ? 'none' : currentCollar);
   engine3d.setNameTag(buildCurrentNameTagConfig());
   engine3d.setKeyboardConfig(lastLayout ?? '65', lastOrient ?? 'cat', false);
   engine3d.showKeyBubbles = currentShowBubbles;
   engine3d.setPrivacyMode(currentPrivacyMode);
-  engine3d.setHeadphones(currentHeadphones && currentSkin.id !== 'dafeiyu');
-  engine3d.setTabletActive(currentTabletOn && currentSkin.id !== 'dafeiyu');
+  engine3d.setHeadphones(currentHeadphones && !spriteCharacter);
+  engine3d.setTabletActive(currentTabletOn && !spriteCharacter);
   engine3d.setGamepadActive(shouldUseGamepadNow());
   engine3d.setTailKeyConfig(currentTailKeyMode, DEFAULT_TAIL_KEY_IDS);
   engine3d.setFpsCap(currentFpsCap === 30 ? 30 : 0);
@@ -226,14 +228,14 @@ function syncEngine3DState(prevSkinForHandover?: typeof currentSkin): void {
 }
 
 function activateRenderEngine(prevSkinForHandover?: typeof currentSkin): void {
-  if (treatActive && (currentPrivacyMode || currentSkin.id === 'dafeiyu')) {
+  const spriteCharacter = isSpriteCharacter(currentSkin.id);
+  if (treatActive && (currentPrivacyMode || spriteCharacter)) {
     stopTreatEnginesSilently();
     treatActive = false;
     notifyHostTreatEnded(treatSessionId);
   }
 
-  const want3d =
-    currentRenderMode !== '2d' && currentSkin.id !== 'dafeiyu' && !webgl3dUnavailable;
+  const want3d = currentRenderMode !== '2d' && !spriteCharacter && !webgl3dUnavailable;
   if (want3d) {
     if (!engine3d) {
       if (!loading3dPromise) {
@@ -384,8 +386,10 @@ function applySettings(payload: AndroidSettingsPayload): void {
 
   const prevSkin = currentSkin;
   const breedId = payload.catBreed || lastBreedId || 'black';
-  const skin = BUILTIN_WEB_CATS.find((c) => c.id === breedId) ?? BUILTIN_WEB_CATS[0];
+  const skin = BUILTIN_WEB_CATS.find((c) => c.id === breedId) ??
+    DEFAULT_BUILTIN_CATS.find((c) => c.id === breedId) ?? BUILTIN_WEB_CATS[0];
   currentSkin = skin;
+  const spriteCharacter = isSpriteCharacter(skin.id);
   let needsResize = false;
 
   if (payload.renderMode !== undefined) {
@@ -463,12 +467,12 @@ function applySettings(payload: AndroidSettingsPayload): void {
   if (typeof payload.headphones === 'boolean') {
     currentHeadphones = payload.headphones;
   }
-  engine.setHeadphones(currentHeadphones && skin.id !== 'dafeiyu');
+  engine.setHeadphones(currentHeadphones && !spriteCharacter);
 
   if (payload.tabletMode !== undefined) {
     currentTabletOn = payload.tabletMode === 'on';
   }
-  engine.setTabletActive(currentTabletOn && skin.id !== 'dafeiyu');
+  engine.setTabletActive(currentTabletOn && !spriteCharacter);
 
   if (payload.gamepadMode !== undefined) {
     currentGamepadMode =
@@ -678,7 +682,7 @@ const bridge = {
     if (typeof sessionId === 'number' && Number.isFinite(sessionId)) {
       treatSessionId = sessionId;
     }
-    if (currentPrivacyMode || currentSkin.id === 'dafeiyu') {
+    if (currentPrivacyMode || isSpriteCharacter(currentSkin.id)) {
       stopTreatEnginesSilently();
       treatActive = false;
       notifyHostTreatEnded(treatSessionId);

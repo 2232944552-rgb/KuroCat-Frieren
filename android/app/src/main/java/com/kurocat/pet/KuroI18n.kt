@@ -54,7 +54,7 @@ object KuroI18n {
 
     private val ZH_CN = mapOf(
         "subtitle" to "v5.1.5 · 透明悬浮打字桌宠 · 免费开源",
-        "skins_badge" to "7款皮肤",
+        "skins_badge" to "8款皮肤",
         "waking" to "🐈‍⬛ 正在唤醒小黑猫...",
         "preview_hint" to "实时预览 · 点键盘敲键 / 摸头 / 喂猫条",
         "preview_treat_hint" to "🐟 滑动手指喂猫条 · 再点按钮结束",
@@ -89,7 +89,7 @@ object KuroI18n {
         "treat_chicken" to "🍗 鸡肉",
         "btn_feed_start" to "开始喂猫条",
         "btn_feed_stop" to "结束喂食",
-        "toast_treat_dafeiyu" to "大肥鱼不吃猫条，先切回任意猫咪吧",
+        "toast_treat_cat_only" to "切换到猫咪形象后即可喂猫条",
         "card_style" to "键盘配列、方向与悬浮大小",
         "kb_65" to "65%",
         "kb_98" to "98 键",
@@ -156,11 +156,12 @@ object KuroI18n {
         "skin.tuxedo" to "奶牛猫",
         "skin.siamese" to "暹罗猫",
         "skin.dafeiyu" to "大肥鱼",
+        "skin.frieren" to "芙莉莲",
     )
 
     private val ZH_TW = mapOf(
         "subtitle" to "v5.1.5 · 透明懸浮打字桌寵 · 免費開源",
-        "skins_badge" to "7款外觀",
+        "skins_badge" to "8款外觀",
         "waking" to "🐈‍⬛ 正在喚醒小黑貓...",
         "preview_hint" to "即時預覽 · 點鍵盤敲鍵 / 摸頭 / 餵貓條",
         "preview_treat_hint" to "🐟 滑動手指餵貓條 · 再點按鈕結束",
@@ -195,7 +196,7 @@ object KuroI18n {
         "treat_chicken" to "🍗 雞肉",
         "btn_feed_start" to "開始餵貓條",
         "btn_feed_stop" to "結束餵食",
-        "toast_treat_dafeiyu" to "大肥魚不吃貓條，先切回任意貓咪吧",
+        "toast_treat_cat_only" to "切換到貓咪外觀後即可餵貓條",
         "card_style" to "鍵盤配列、方向與懸浮大小",
         "kb_65" to "65%",
         "kb_98" to "98 鍵",
@@ -262,11 +263,12 @@ object KuroI18n {
         "skin.tuxedo" to "乳牛貓",
         "skin.siamese" to "暹羅貓",
         "skin.dafeiyu" to "大肥魚",
+        "skin.frieren" to "芙莉蓮",
     )
 
     private val EN_US = mapOf(
         "subtitle" to "v5.1.5 · Transparent Typing Overlay Pet · Open Source",
-        "skins_badge" to "7 Skins",
+        "skins_badge" to "8 Skins",
         "waking" to "🐈‍⬛ Waking KuroCat...",
         "preview_hint" to "Live Preview · Tap keys, pet head, or feed treat",
         "preview_treat_hint" to "🐟 Drag finger to feed treat · Tap Stop when done",
@@ -301,7 +303,7 @@ object KuroI18n {
         "treat_chicken" to "🍗 Chicken",
         "btn_feed_start" to "Feed Treat",
         "btn_feed_stop" to "Stop Feeding",
-        "toast_treat_dafeiyu" to "Switch to a cat skin to feed treats!",
+        "toast_treat_cat_only" to "Switch to a cat skin to feed treats!",
         "card_style" to "Keyboard, Orientation & Size",
         "kb_65" to "65%",
         "kb_98" to "98",
@@ -368,11 +370,12 @@ object KuroI18n {
         "skin.tuxedo" to "Tuxedo",
         "skin.siamese" to "Siamese",
         "skin.dafeiyu" to "BigFish",
+        "skin.frieren" to "Frieren",
     )
 
     private val JA_JP = EN_US + mapOf(
         "subtitle" to "v5.1.5 · 透過タイピングデスクトップペット · 無料オープンソース",
-        "skins_badge" to "7種類",
+        "skins_badge" to "8種類",
         "waking" to "🐈‍⬛ 黒猫を起こしています...",
         "preview_hint" to "プレビュー · キー押下 / なでる / おやつ",
         "preview_treat_hint" to "🐟 指を動かしておやつをあげよう",
@@ -445,11 +448,12 @@ object KuroI18n {
         "skin.tuxedo" to "ハチワレ",
         "skin.siamese" to "シャム猫",
         "skin.dafeiyu" to "クジラ娘",
+        "skin.frieren" to "フリーレン",
     )
 
     private val KO_KR = EN_US + mapOf(
         "subtitle" to "v5.1.5 · 투명 타이핑 오버레이 펫 · 무료 오픈소스",
-        "skins_badge" to "스킨 7종",
+        "skins_badge" to "스킨 8종",
         "waking" to "🐈‍⬛ 검은 고양이 깨우는 중...",
         "preview_hint" to "실시간 미리보기 · 키보드 탭 / 쓰다듬기 / 간식",
         "preview_treat_hint" to "🐟 손가락을 움직여 간식을 주세요",
@@ -518,11 +522,12 @@ object KuroI18n {
         "skin.tuxedo" to "턱시도",
         "skin.siamese" to "샴",
         "skin.dafeiyu" to "고래소녀",
+        "skin.frieren" to "프리렌",
     )
 
     private val ES_ES = EN_US + mapOf(
         "subtitle" to "v5.1.5 · Mascota flotante transparente · Código abierto",
-        "skins_badge" to "7 Aspectos",
+        "skins_badge" to "8 Aspectos",
         "btn_start" to "🚀 Iniciar mascota flotante",
         "btn_stop" to "⏹ Detener mascota flotante",
         "card_perms" to "Configuración en 2 pasos",
@@ -567,7 +572,7 @@ object KuroI18n {
 
     private val PT_BR = EN_US + mapOf(
         "subtitle" to "v5.1.5 · Pet flutuante transparente · Código aberto",
-        "skins_badge" to "7 Visuais",
+        "skins_badge" to "8 Visuais",
         "btn_start" to "🚀 Iniciar pet flutuante",
         "btn_stop" to "⏹ Parar pet flutuante",
         "card_perms" to "Configuração em 2 passos",
@@ -612,7 +617,8 @@ object KuroI18n {
 
     private val RU_RU = EN_US + mapOf(
         "subtitle" to "v5.1.5 · Прозрачный питомец поверх окон · Open Source",
-        "skins_badge" to "7 скинов",
+        "skins_badge" to "8 скинов",
+        "skin.frieren" to "Фрирен",
         "btn_start" to "🚀 Запустить питомца",
         "btn_stop" to "⏹ Остановить питомца",
         "card_perms" to "Настройка за 2 шага",
@@ -658,7 +664,7 @@ object KuroI18n {
 
     private val DE_DE = EN_US + mapOf(
         "subtitle" to "v5.1.5 · Transparentes Overlay-Haustier · Open Source",
-        "skins_badge" to "7 Skins",
+        "skins_badge" to "8 Skins",
         "btn_start" to "🚀 Haustier starten",
         "btn_stop" to "⏹ Haustier stoppen",
         "card_perms" to "Einrichtung in 2 Schritten",

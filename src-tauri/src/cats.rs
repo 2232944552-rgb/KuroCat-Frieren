@@ -241,6 +241,10 @@ pub fn sanitize_cat_id(raw: &str) -> String {
     }
 }
 
+pub(crate) fn is_sprite_character(id: &str) -> bool {
+    matches!(id, "dafeiyu" | "frieren")
+}
+
 pub fn builtin_cats() -> Vec<CatSkinConfig> {
     vec![
         CatSkinConfig {
@@ -542,6 +546,17 @@ pub fn builtin_cats() -> Vec<CatSkinConfig> {
             arm_crease_color: None,
             accent_color: Some("#5cc8ff".to_string()),
             accent_side_color: Some("#2563eb".to_string()),
+            ..Default::default()
+        },
+        CatSkinConfig {
+            id: "frieren".to_string(),
+            name: "芙莉莲".to_string(),
+            emoji: Some("🪄".to_string()),
+            builtin: true,
+            fur_color: "#e7dfd7".to_string(),
+            eye_color_top: "#718a68".to_string(),
+            accent_color: Some("#c5d6a7".to_string()),
+            accent_side_color: Some("#899b66".to_string()),
             ..Default::default()
         },
     ]

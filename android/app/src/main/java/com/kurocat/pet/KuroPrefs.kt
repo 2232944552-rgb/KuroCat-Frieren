@@ -21,7 +21,10 @@ object KuroPrefs {
         KuroSkinOption("tuxedo", "🐄", "奶牛猫", 0xFFD8E2F0.toInt()),
         KuroSkinOption("siamese", "🤎", "暹罗猫", 0xFFD4A373.toInt()),
         KuroSkinOption("dafeiyu", "🐳", "大肥鱼", 0xFF5CC8FF.toInt()),
+        KuroSkinOption("frieren", "🪄", "芙莉莲", 0xFFC5D6A7.toInt()),
     )
+
+    fun isSpriteCharacter(id: String): Boolean = id == "dafeiyu" || id == "frieren"
 
     private fun sp(ctx: Context) = ctx.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
 

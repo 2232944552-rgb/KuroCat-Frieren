@@ -1,3 +1,4 @@
+use crate::cats::is_sprite_character;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::fs;
@@ -395,7 +396,7 @@ pub fn normalize_cat_name_tags(
             break;
         }
         let id = k.trim().to_string();
-        if id.is_empty() || id == "dafeiyu" {
+        if id.is_empty() || is_sprite_character(&id) {
             continue;
         }
         out.insert(

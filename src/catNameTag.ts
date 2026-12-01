@@ -1,3 +1,5 @@
+import { isSpriteCharacter } from './catSkins';
+
 export type NameTagMaterial = 'silver' | 'gold' | 'rose' | 'cobalt' | 'obsidian' | 'cream' | 'crimson';
 export type NameTagStrap = 'red' | 'blue' | 'caramel' | 'pink' | 'green' | 'black' | 'steelchain' | 'chain';
 export type NameTagSize = 'compact' | 'standard' | 'large';
@@ -291,7 +293,7 @@ export function getDefaultCatTagName(
   locale?: string | null,
 ): string {
   const id = (catId || 'black').trim();
-  if (id === 'dafeiyu') return '';
+  if (isSpriteCharacter(id)) return '';
   const table = isChineseTagLocale(locale) ? DEFAULT_CAT_TAG_NAMES : DEFAULT_CAT_TAG_NAMES_EN;
   if (Object.prototype.hasOwnProperty.call(table, id)) {
     return table[id];
@@ -310,7 +312,7 @@ export function resolveCatNameTagEntry(
   locale?: string | null,
 ): CatNameTagEntry {
   const id = (catId || 'black').trim();
-  if (id === 'dafeiyu') {
+  if (isSpriteCharacter(id)) {
     return { name: '', material: 'silver' };
   }
   const saved =
@@ -340,7 +342,7 @@ export function buildNameTagConfigForCat(opts: {
   locale?: string | null;
 }): CatNameTagConfig {
   const id = (opts.catId || 'black').trim();
-  const isDafeiyu = id === 'dafeiyu';
+  const spriteCharacter = isSpriteCharacter(id);
   const entry = resolveCatNameTagEntry(
     id,
     opts.catNameTags,
@@ -360,7 +362,7 @@ export function buildNameTagConfigForCat(opts: {
     opts.collarColor === 'green'
       ? opts.collarColor
       : 'none';
-  const enabled = !isDafeiyu && resolvedName.length > 0 && collar !== 'none';
+  const enabled = !spriteCharacter && resolvedName.length > 0 && collar !== 'none';
   return {
     enabled,
     name: resolvedName,

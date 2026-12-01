@@ -308,6 +308,7 @@ pub(crate) struct LinuxInputRegionSpec {
     pub left_offset_log: i32,
     pub right_offset_log: i32,
     pub is_2d_stage: bool,
+    pub frieren_trackpad: Option<bool>,
     pub picker_rects: Option<[(i32, i32, i32, i32); 3]>,
 }
 
@@ -467,30 +468,41 @@ pub(crate) fn build_linux_input_region_shape(
             "98" => (0.495, 0.23, 0.875, 0.05, 0.96, 0.94),
             _ => (0.48, 0.25, 0.90, 0.06, 0.95, 0.94),
         };
-        push_oval_scanline_bands(
-            &mut rects,
-            cat_cx,
-            0.49,
-            cat_rx,
-            0.27,
-            pet_x0,
-            pet_y0,
-            pet_w_frac,
-            pet_h_frac,
-            win_w,
-            win_h,
-            10,
-        );
-        // Tail zone
-        push_clamped_norm_rect(
-            &mut rects,
-            pet_x0 + 0.64 * pet_w_frac,
-            pet_y0 + 0.48 * pet_h_frac,
-            pet_x0 + tail_max_x * pet_w_frac,
-            pet_y0 + 0.72 * pet_h_frac,
-            win_w,
-            win_h,
-        );
+        let cat_oval = [cat_cx, 0.49, cat_rx, 0.27];
+        let frieren_ovals = spec
+            .frieren_trackpad
+            .map(|trackpad| crate::frieren_input_ovals(spec.layout, trackpad));
+        let pet_ovals = match &frieren_ovals {
+            Some(ovals) => &ovals[..],
+            None => std::slice::from_ref(&cat_oval),
+        };
+        for &[x, y, rx, ry] in pet_ovals {
+            push_oval_scanline_bands(
+                &mut rects,
+                x,
+                y,
+                rx,
+                ry,
+                pet_x0,
+                pet_y0,
+                pet_w_frac,
+                pet_h_frac,
+                win_w,
+                win_h,
+                10,
+            );
+        }
+        if frieren_ovals.is_none() {
+            push_clamped_norm_rect(
+                &mut rects,
+                pet_x0 + 0.64 * pet_w_frac,
+                pet_y0 + 0.48 * pet_h_frac,
+                pet_x0 + tail_max_x * pet_w_frac,
+                pet_y0 + 0.72 * pet_h_frac,
+                win_w,
+                win_h,
+            );
+        }
         // Keyboard & mouse desk zone
         push_clamped_norm_rect(
             &mut rects,
@@ -628,6 +640,7 @@ mod tests {
             left_offset_log: 0,
             right_offset_log: 0,
             is_2d_stage: false,
+            frieren_trackpad: None,
             picker_rects: None,
         };
         let shape = build_linux_input_region_shape(&base);
@@ -635,6 +648,15 @@ mod tests {
         assert!(point_in_shape(&shape, 200, 215)); // cat head/body center
         assert!(point_in_shape(&shape, 330, 260)); // tail curve
         assert!(point_in_shape(&shape, 200, 350)); // keyboard desk
+
+        let frieren_shape = build_linux_input_region_shape(&LinuxInputRegionSpec {
+            frieren_trackpad: Some(false),
+            is_2d_stage: true,
+            ..base.clone()
+        });
+        assert!(point_in_shape(&frieren_shape, 216, 108));
+        assert!(point_in_shape(&frieren_shape, 200, 350));
+        assert!(!point_in_shape(&frieren_shape, 330, 260));
         // Transparent top-left & top-right corners must pass straight through
         assert!(!point_in_shape(&shape, 10, 10));
         assert!(!point_in_shape(&shape, 405, 15));

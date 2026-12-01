@@ -4,11 +4,13 @@ import {
   normalizeKeyboardLayout,
   type KeySpec,
   type KeyboardLayoutId,
+  type KeyboardLayoutDef,
   formatBubbleForVk,
   resolveKeyByVk,
 } from './keyboardLayout';
 import { macbookFinishes } from './macbookFinish';
 import { paintMacBookLegend } from './macbookLegend';
+import { FRIEREN_KEYBOARD, FRIEREN_DESK_SHEAR, frierenCompact, frierenCompactVk, getFrierenKeycaps, paintFrierenSwitch } from './frierenKeyboard';
 import {
   drawClickMark,
   PAD_DEPTH_RATIO,
@@ -20,8 +22,9 @@ import {
 } from './trackpad';
 import { catAudio, sampleTailYowlMouth } from './audio';
 import { t } from './i18n';
-import { resolveCustomSkin, type CatSkinConfig, type ResolvedSkin } from './catSkins';
+import { isSpriteCharacter, resolveCustomSkin, type CatSkinConfig, type ResolvedSkin } from './catSkins';
 import { DaFeiYuRenderer, type DaFeiYuLayout } from './dafeiyuRenderer';
+import { FrierenRenderer } from './frierenRenderer';
 import { GAMEPAD_BTN, type GamepadInputState } from './gamepadTypes';
 import type { PetInteractionEvent, PetTapZone } from './petInteraction';
 import { TREAT_FLAVORS, type TreatFlavor, type TreatPhase, type TreatStatusSnapshot } from './treatTypes';
@@ -36,7 +39,7 @@ import { CatNameTag2D } from './catNameTag2d';
 
 export const LOGICAL_W = 420;
 export const LOGICAL_H = 440;
-export type CatBreed = 'black' | 'ragdoll' | 'dafeiyu';
+export type CatBreed = 'black' | 'ragdoll' | 'dafeiyu' | 'frieren';
 export {
   DEFAULT_TAIL_KEY_IDS,
   TAIL_KEY_PRESETS,
@@ -265,12 +268,13 @@ export class KuroCatEngine {
   private readonly pad = new Trackpad();
   private readonly padWidth = 80;
   private get padDepth(): number {
-    const layout = getKeyboardLayout(this.keyboardLayout);
+    const layout = this.activeKeyLayout;
     const unitWidth = this.kbWidth / layout.totalUnits;
     const unitDepth = this.kbHeight / layout.totalRows;
     return (this.padWidth * PAD_DEPTH_RATIO * unitDepth) / unitWidth;
   }
   private deskWidthScale(y: number): number {
+    if (this.catBreed === 'frieren') return 1 + (0.006 * y) / this.kbHeight;
     return 0.995 + (0.08 * y) / this.kbHeight;
   }
   private get padCenterX(): number {
@@ -335,6 +339,7 @@ export class KuroCatEngine {
   private chromaKeyBg: string | null = null;
   private embedded = false;
   private dafeiyu = new DaFeiYuRenderer();
+  private frieren = new FrierenRenderer();
   private readonly nameTag2d = new CatNameTag2D();
   private catTail = {
     heldVks: new Set<number>(),
@@ -393,6 +398,7 @@ export class KuroCatEngine {
     this.privacyMode = active;
     this.dafeiyu.onPrivacyModeChanged(active);
     if (active) {
+      this.frieren.resetHands();
       this.dizzyUntil = -10000;
       this.dizzyAmount = 0;
       this.tailYowlStartAt = -10000;
@@ -416,6 +422,8 @@ export class KuroCatEngine {
     this.wakeAction(this.privacyTypingAt);
     if (this.catBreed === 'dafeiyu') {
       this.dafeiyu.onPrivacyTyping();
+    } else if (this.catBreed === 'frieren') {
+      this.bodyBob = Math.min(1, this.bodyBob + 0.3);
     } else {
       this.squashSpring.kick(0.65);
     }
@@ -437,7 +445,7 @@ export class KuroCatEngine {
   // ---- Interactive "喂猫条" (Churu Cat Treat) Public API & 2D Engine ----
 
   public startTreatMode(flavor?: TreatFlavor): void {
-    if (this.catBreed === 'dafeiyu') return;
+    if (isSpriteCharacter(this.catBreed)) return;
     if (flavor) {
       this.treatFlavor = flavor;
     }
@@ -910,7 +918,7 @@ export class KuroCatEngine {
   }
 
   public previewTailTap(specId: string): void {
-    const layout = getKeyboardLayout(this.keyboardLayout);
+    const layout = this.activeKeyLayout;
     const spec = layout.keys.find((k) => k.id === specId);
     if (!spec) return;
     const now = performance.now();
@@ -977,8 +985,9 @@ export class KuroCatEngine {
     const scaleY = rect.height / this.canvas.height;
     const sin = Math.abs(Math.sin(this.kbTiltRad));
     const cos = Math.abs(Math.cos(this.kbTiltRad));
-    const halfWidth = this.kbWidth * KEYBOARD_HIT_HALF_WIDTH_RATIO;
     const halfHeight = this.kbHeight * KEYBOARD_HIT_HALF_HEIGHT_RATIO;
+    const halfWidth = this.kbWidth * KEYBOARD_HIT_HALF_WIDTH_RATIO
+      + (this.catBreed === 'frieren' ? FRIEREN_DESK_SHEAR * halfHeight : 0);
     const boundX = (halfWidth * cos + halfHeight * sin) * uniformScale;
     const boundY = (halfWidth * sin + halfHeight * cos) * uniformScale;
     const centerX = offsetX + this.kbCenterX * uniformScale;
@@ -1014,13 +1023,9 @@ export class KuroCatEngine {
     const dy = ly - (this.kbCenterY + this.kbBounce * 1.1 + this.deskHopY);
     const cos = Math.cos(-this.kbTiltRad);
     const sin = Math.sin(-this.kbTiltRad);
-    const kx = dx * cos - dy * sin;
     const ky = dx * sin + dy * cos;
+    const kx = dx * cos - dy * sin - (this.catBreed === 'frieren' ? FRIEREN_DESK_SHEAR * ky : 0);
 
-    const padX = 7;
-    const padY = 6;
-    const innerW = this.kbWidth - padX * 2;
-    const innerH = this.kbHeight - padY * 2;
     if (
       Math.abs(kx) > this.kbWidth * KEYBOARD_HIT_HALF_WIDTH_RATIO ||
       Math.abs(ky) > this.kbHeight * KEYBOARD_HIT_HALF_HEIGHT_RATIO
@@ -1028,36 +1033,14 @@ export class KuroCatEngine {
       return null;
     }
 
-    const layout = getKeyboardLayout(this.keyboardLayout);
-    const isCatFacing = this.keyboardOrientation === 'cat';
-    const isCompactWide = this.keyboardLayout === '108' || this.keyboardLayout === '98';
-    const rowH = innerH / layout.totalRows;
-    const unitW = innerW / layout.totalUnits;
-    const gap = isCompactWide ? 0.85 : 0.9;
+    const layout = this.activeKeyLayout;
     const hitPad = 0.75;
-
     for (const key of layout.keys) {
-      const rY = key.rowY ?? key.row;
-      const rSpan = key.rowSpan ?? 1;
-      const screenRowTop = isCatFacing ? layout.totalRows - (rY + rSpan) : rY;
-      const screenUStart = isCatFacing
-        ? layout.totalUnits - (key.uStart + key.uWidth)
-        : key.uStart;
-      const rowCenterFrac = (screenRowTop + rSpan * 0.5) / layout.totalRows;
-      const depthScale = 0.94 + rowCenterFrac * 0.09;
-
-      const rawX = -innerW / 2 + screenUStart * unitW + gap * 0.5;
-      const rawW = key.uWidth * unitW - gap;
-      const x = rawX * depthScale;
-      const w = rawW * depthScale;
-      const y = -innerH / 2 + screenRowTop * rowH + gap * 0.5;
-      const h = rSpan * rowH - gap - 0.8;
-
+      const { x, y, w, h, shear, midY } = this.keyFaceGeometry(key, layout);
+      const faceX = kx - shear * (ky - midY);
       if (
-        kx >= x - hitPad &&
-        kx <= x + w + hitPad &&
-        ky >= y - hitPad &&
-        ky <= y + h + hitPad
+        faceX >= x - hitPad && faceX <= x + w + hitPad &&
+        ky >= y - hitPad && ky <= y + h + hitPad
       ) {
         return key;
       }
@@ -1135,12 +1118,22 @@ export class KuroCatEngine {
     return this.keyboardLayout === '108' ? 268 : this.keyboardLayout === '98' ? 232 : 192;
   }
 
+  private getFrierenLayout() {
+    return {
+      kbCenterX: this.kbCenterX,
+      kbCenterY: this.kbCenterY,
+      kbWidth: this.kbWidth,
+      kbHeight: this.kbHeight,
+    };
+  }
+
   private computePeekTransform2D(): { tx: number; ty: number; rot: number; pivotX: number; pivotY: number } {
     const p = Math.max(0, Math.min(1, this.peekAmount));
     const isDafeiyu = this.catBreed === 'dafeiyu';
+    const frierenHead = this.catBreed === 'frieren' ? this.frieren.getHitZones(this.getFrierenLayout()).head : null;
     const headY = this.catTopY + 0.24 * this.catHeight;
-    const pivotX = isDafeiyu ? this.getDafeiyuPivotX() : this.catCenterX;
-    const pivotY = isDafeiyu ? 176 : headY;
+    const pivotX = frierenHead?.x ?? (isDafeiyu ? this.getDafeiyuPivotX() : this.catCenterX);
+    const pivotY = frierenHead?.y ?? (isDafeiyu ? 176 : headY);
     if (p <= 0.001) {
       return { tx: 0, ty: 0, rot: 0, pivotX, pivotY };
     }
@@ -1152,8 +1145,8 @@ export class KuroCatEngine {
     const bottomEdge = (this.canvas.height - offsetY) / s;
     const midY = (topEdge + bottomEdge) * 0.5;
     const extraPop = this.peekHover * 14;
-    const edgeInset = isDafeiyu ? 64 : 44;
-    const tiltRad = isDafeiyu ? 1.18 : 1.28;
+    const edgeInset = isSpriteCharacter(this.catBreed) ? 64 : 44;
+    const tiltRad = isSpriteCharacter(this.catBreed) ? 1.18 : 1.28;
 
     let goalTx = 0;
     let goalTy = 0;
@@ -1209,6 +1202,9 @@ export class KuroCatEngine {
     body: { x: number; y: number; rx: number; ry: number };
     tailPts: Vec2[];
   } {
+    if (this.catBreed === 'frieren') {
+      return this.frieren.getHitZones(this.getFrierenLayout());
+    }
     if (this.catBreed === 'dafeiyu') {
       const pivotX = this.getDafeiyuPivotX();
       return {
@@ -1242,24 +1238,16 @@ export class KuroCatEngine {
   }
 
   public hitTestCatZoneLogical(lx: number, ly: number): CatHitZone {
-    if (this.catBreed === 'dafeiyu') {
-      if (this.peekAmount > 0.35) {
-        const pivotX = this.getDafeiyuPivotX();
-        const pivotY = 176;
-        const dx = (lx - pivotX) / 94;
-        const dy = (ly - pivotY) / 104;
-        if (dx * dx + dy * dy <= 1.0) {
-          return 'head';
-        }
-      }
-      return null;
-    }
     const z = this.getCatHitZonesLogical();
     const inEllipse = (c: { x: number; y: number; rx: number; ry: number }) => {
       const dx = (lx - c.x) / c.rx;
       const dy = (ly - c.y) / c.ry;
       return dx * dx + dy * dy <= 1.0;
     };
+    if (isSpriteCharacter(this.catBreed) && this.peekAmount > 0.35) {
+      return inEllipse(z.head) ? 'head' : null;
+    }
+    if (this.catBreed === 'dafeiyu') return null;
     if (inEllipse(z.nose)) return 'nose';
     if (this.peekAmount < 0.55 && z.tailPts.length > 0) {
       const hitPts = (pts: readonly Vec2[], rad: number) => {
@@ -1359,7 +1347,7 @@ export class KuroCatEngine {
     if (zone === 'tail') {
       this.triggerTailPokeDemo();
     } else if (zone === 'nose' || zone === 'head' || zone === 'chin') {
-      if (this.catBreed === 'dafeiyu') {
+      if (isSpriteCharacter(this.catBreed)) {
         this.wakeCat(performance.now(), 'gentle');
         this.petEnergy = Math.max(this.petEnergy, 0.72);
         this.squashSpring.kick(1.2);
@@ -1380,7 +1368,7 @@ export class KuroCatEngine {
   public applyRemotePet(zone: 'head' | 'chin', _petX = 0): void {
     if (this.privacyMode) return;
     const now = performance.now();
-    if (zone === 'chin' && this.catBreed !== 'dafeiyu') {
+    if (zone === 'chin' && !isSpriteCharacter(this.catBreed)) {
       this.chinScratchEnergy = Math.min(1.4, Math.max(this.chinScratchEnergy + 0.42, 0.92));
       this.nextHeartAt = Math.min(this.nextHeartAt, now + 140);
     } else {
@@ -1435,7 +1423,7 @@ export class KuroCatEngine {
     const clampedY = Math.max(-2.8, Math.min(2.8, velY));
     this.scruffDragVelX = this.scruffDragVelX * 0.40 + clampedX * 0.60;
     this.scruffSwingSpring.kick(-clampedX * 2.1);
-    if (this.catBreed !== 'dafeiyu' && !this.privacyMode) {
+    if (!isSpriteCharacter(this.catBreed) && !this.privacyMode) {
       this.recordScruffShake(clampedX, clampedY, performance.now());
     }
     this.wakeAction();
@@ -1660,6 +1648,13 @@ export class KuroCatEngine {
       this.mouseBaseX = isBigFish ? 72 : 54;
       this.mouseBaseY = isBigFish ? 322 : 334;
     }
+    if (this.catBreed === 'frieren') {
+      // Slightly off-axis view over a compact mechanical keyboard.
+      this.kbTiltRad = -0.75 * Math.PI / 180;
+      const layout = this.activeKeyLayout;
+      const pitch = (this.kbWidth - 14) / layout.totalUnits;
+      this.kbHeight = 6 + layout.totalRows * pitch * 0.75;
+    }
     if (!this.mouseVisible && !this.tabletActive) {
       this.kbCenterX = this.logicalW * 0.5;
       this.catCenterX = isBigFish ? this.logicalW * 0.5 : this.logicalW * 0.5 - 6;
@@ -1679,8 +1674,8 @@ export class KuroCatEngine {
     breedId: string,
     skin?: CatSkinConfig | null,
   ): { breed: CatBreed; customSkin: ResolvedSkin | null; species: 'cat' | 'other' } {
-    if (breedId === 'dafeiyu') {
-      return { breed: 'dafeiyu', customSkin: null, species: 'other' };
+    if (breedId === 'dafeiyu' || breedId === 'frieren') {
+      return { breed: breedId, customSkin: null, species: 'other' };
     }
     if ((breedId === 'black' || breedId === 'ragdoll') && (!skin || skin.builtin)) {
       return { breed: breedId, customSkin: null, species: 'cat' };
@@ -1696,10 +1691,17 @@ export class KuroCatEngine {
     if (breedId !== 'dafeiyu' && this.catBreed === 'dafeiyu') {
       this.dafeiyu.releaseSprites();
     }
+    if (breedId !== 'frieren' && this.catBreed === 'frieren') {
+      this.frieren.releaseSprites();
+    }
+    if (breedId !== this.catBreed && (breedId === 'frieren' || this.catBreed === 'frieren')) {
+      this.heldKeys.clear();
+      for (const anim of this.keyAnims.values()) anim.pressed = false;
+    }
     const resolved = this.resolveAppearance(breedId, skin);
     this.catBreed = resolved.breed;
     this.customSkin = resolved.customSkin;
-    if (resolved.breed === 'dafeiyu') {
+    if (resolved.species === 'other') {
       catAudio.setPurrIntensity(0);
       if (this.treatActive) {
         this.stopTreatMode();
@@ -1843,6 +1845,7 @@ export class KuroCatEngine {
         anim.pressAmount = 0;
       }
       this.heldKeys.clear();
+      this.frieren.resetHands();
       this.catTail.heldVks.clear();
       this.catTailHeldAt.clear();
       this.leftPaw.pos = { x: this.catCenterX - 18, y: this.catBaseY };
@@ -2268,6 +2271,7 @@ export class KuroCatEngine {
 
   public releaseCachedResources(): void {
     this.dafeiyu.releaseSprites();
+    this.frieren.releaseSprites();
     if (this.kbCacheCanvas) {
       this.kbCacheCanvas.width = 0;
       this.kbCacheCanvas.height = 0;
@@ -2359,6 +2363,7 @@ export class KuroCatEngine {
       (this.peekHover > 0.01 && this.peekHover < 0.99) ||
       Math.abs(this.peekHoverSpring.v) > 0.02 ||
       (this.catBreed === 'dafeiyu' && this.peekAmount > 0.01 && this.peekAmount < 0.99) ||
+      (this.catBreed === 'frieren' && this.frieren.isReading()) ||
       this.isBlinking ||
       Math.abs(this.eyeXSpring.v) > 0.02 ||
       Math.abs(this.eyeYSpring.v) > 0.02 ||
@@ -2539,7 +2544,7 @@ export class KuroCatEngine {
   }
 
   private pokeAnnoy(amount: number, now: number): void {
-    if (this.catBreed === 'dafeiyu' || this.privacyMode) return;
+    if (isSpriteCharacter(this.catBreed) || this.privacyMode) return;
     this.annoy = Math.max(0, Math.min(1, this.annoy + amount));
     this.lastPokeAt = now;
   }
@@ -2570,7 +2575,7 @@ export class KuroCatEngine {
     if (
       mode === 'abrupt' &&
       recentlyWoken &&
-      this.catBreed !== 'dafeiyu' &&
+      !isSpriteCharacter(this.catBreed) &&
       !this.privacyMode &&
       this.petEnergy < 0.15 &&
       !this.isCross
@@ -2588,7 +2593,7 @@ export class KuroCatEngine {
   }
 
   private recordPointerSpeed(nx: number, ny: number, now: number): void {
-    if (this.catBreed === 'dafeiyu' || this.privacyMode) return;
+    if (isSpriteCharacter(this.catBreed) || this.privacyMode) return;
     const gapMs = now - this.lastPointerSampleAt;
     if (
       this.lastPointerSampleX !== null &&
@@ -2774,7 +2779,7 @@ export class KuroCatEngine {
 
   /** Interactive dizzy trigger: spinning spiral eyes + orbiting golden stars + wobbly head! */
   public triggerDizzyDemo(durationMs = 3800): void {
-    if (this.catBreed === 'dafeiyu' || this.privacyMode) return;
+    if (isSpriteCharacter(this.catBreed) || this.privacyMode) return;
     const now = performance.now();
     this.wakeCat(now, 'gentle');
     this.wakeAt = -10000;
@@ -2811,7 +2816,7 @@ export class KuroCatEngine {
   /** Interactive demo trigger: nose boop -> adorable cross-eyed stare + tiny kitten sneeze! */
   public triggerBoopDemo(): void {
     if (this.privacyMode) return;
-    if (this.catBreed === 'dafeiyu') {
+    if (isSpriteCharacter(this.catBreed)) {
       this.triggerHappyDemo(1200);
       this.squashSpring.kick(-1.3);
       return;
@@ -2852,7 +2857,7 @@ export class KuroCatEngine {
   /** Interactive demo trigger: blissful chin scratch with lifted chin, hearts & warm deeper purr! */
   public triggerChinScratchDemo(durationMs = 2800): void {
     if (this.privacyMode) return;
-    if (this.catBreed === 'dafeiyu') {
+    if (isSpriteCharacter(this.catBreed)) {
       this.triggerHappyDemo(durationMs);
       return;
     }
@@ -2870,7 +2875,7 @@ export class KuroCatEngine {
 
   /** Interactive demo trigger: poke tail -> instant recoil tuck + suspicious side-eye (3x within 6s = grumpy!) */
   public triggerTailPokeDemo(): void {
-    if (this.catBreed === 'dafeiyu' || this.privacyMode) return;
+    if (isSpriteCharacter(this.catBreed) || this.privacyMode) return;
     const now = performance.now();
     this.wakeCat(now, 'gentle');
     this.wakeAt = -10000;
@@ -2983,8 +2988,11 @@ export class KuroCatEngine {
       return;
     }
     const now = performance.now();
-    const spec = resolveKeyByVk(vk, this.keyboardLayout);
-    if (!spec) return;
+    const spec = this.keyForVk(vk);
+    if (!spec) {
+      if (this.catBreed === 'frieren') this.wakeAction(now);
+      return;
+    }
     if (fromDirectClick && !repeat) {
       // User clicked a key directly on KuroCat's desktop keyboard: free the left paw from the mouse
       // so both paws and tail animate naturally just like real typing.
@@ -3029,9 +3037,20 @@ export class KuroCatEngine {
     this.kbBounce = Math.min(1, this.kbBounce + 0.45);
     this.squashSpring.kick(1.85);
 
+    const rawKeyPt = this.getKeyWorldCenter(spec);
+    if (this.catBreed === 'frieren') {
+      const side = rawKeyPt.x < this.kbCenterX ? 'left' : 'right';
+      this.frieren.onKeyDown(side, now);
+      this.heldKeys.set(vk, { side, specId: spec.id, x: rawKeyPt.x, y: rawKeyPt.y, at: now });
+      if (this.showKeyBubbles) {
+        const label = formatBubbleForVk(vk, spec);
+        if (label) this.spawnBubble(label, spec.id === 'space', rawKeyPt.x, now);
+      }
+      return;
+    }
+
     const activelyMousing =
       this.mouseLeftDown || this.mouseRightDown || now - this.lastMouseMoveAt < 320;
-    const rawKeyPt = this.getKeyWorldCenter(spec);
     this.nameTag2d.onTypingImpulse(rawKeyPt.x < this.kbCenterX ? -1 : 1);
     const useTail = this.shouldUseTailForKey(spec, rawKeyPt, activelyMousing, prevAnyKeyAt, now);
 
@@ -3060,7 +3079,7 @@ export class KuroCatEngine {
       else this.earTwitchRight = 1;
     }
 
-    const layout = getKeyboardLayout(this.keyboardLayout);
+    const layout = this.activeKeyLayout;
     const isCatFacing = this.keyboardOrientation === 'cat';
     const keyColCenter = spec.uStart + spec.uWidth * 0.5;
     const screenKeyCol = isCatFacing ? layout.totalUnits - keyColCenter : keyColCenter;
@@ -3210,7 +3229,7 @@ export class KuroCatEngine {
       }
     }
     if (this.privacyMode) return;
-    const spec = resolveKeyByVk(vk, this.keyboardLayout);
+    const spec = this.keyForVk(vk);
     if (!spec) return;
     this.wakeAction();
     let stillHeldSameSpec = false;
@@ -3327,7 +3346,10 @@ export class KuroCatEngine {
   }
 
   public onMouseDown(button: string, point?: PadPoint): void {
-    if (!this.mouseVisible && !this.tabletActive) return;
+    if (!this.mouseVisible && !this.tabletActive) {
+      if (this.catBreed === 'frieren') this.wakeAction();
+      return;
+    }
     if (this.pad.enabled && !this.tabletActive) this.pad.press(point);
     const now = performance.now();
     this.wakeCat(now, 'abrupt');
@@ -3374,7 +3396,10 @@ export class KuroCatEngine {
   }
 
   public onMouseWheel(delta = 0): void {
-    if (!this.mouseVisible && !this.tabletActive) return;
+    if (!this.mouseVisible && !this.tabletActive) {
+      if (this.catBreed === 'frieren') this.wakeAction();
+      return;
+    }
     const now = performance.now();
     if (this.pad.enabled && !this.tabletActive && delta !== 0) {
       this.pad.onScroll(delta, now);
@@ -3401,8 +3426,8 @@ export class KuroCatEngine {
     this.petStrokeCount = 0;
   }
 
-  private isCursorNearDafeiyuPeekHead(relX: number, relY: number): boolean {
-    if (this.catBreed !== 'dafeiyu' || this.peekAmount <= 0.35) return false;
+  private isCursorNearSpritePeekHead(relX: number, relY: number): boolean {
+    if (!isSpriteCharacter(this.catBreed) || this.peekAmount <= 0.35) return false;
     const { tx, ty, rot, pivotX, pivotY } = this.peekTransform;
     if (this.embedded) {
       // Embedded callers pass inverse-peekTransform logical coords via clientToLogical()
@@ -3440,7 +3465,7 @@ export class KuroCatEngine {
     const cursorDelta = Math.hypot(relX - this.cursorRelX, relY - this.cursorRelY);
     const hasPointerPosition = input === 'pointer';
     const effectiveOverCat =
-      overCat || (hasPointerPosition && this.isCursorNearDafeiyuPeekHead(relX, relY));
+      overCat || (hasPointerPosition && this.isCursorNearSpritePeekHead(relX, relY));
     if (
       relX !== this.cursorRelX ||
       relY !== this.cursorRelY ||
@@ -3515,7 +3540,7 @@ export class KuroCatEngine {
           // Only unlock petting energy & purring after intentional back-and-forth / circular strokes (Fixes #13)
           if (this.petStrokeCount >= REQUIRED_STROKES) {
             const zone = this.hitTestCatZoneLogical(px, py);
-            if (zone === 'chin') {
+            if (zone === 'chin' && this.catBreed !== 'frieren') {
               this.chinScratchEnergy = Math.min(1.4, this.chinScratchEnergy + dist * 0.018);
               this.nextHeartAt = Math.min(this.nextHeartAt, now + 180);
               this.onInteractionSync?.({ kind: 'pet', zone: 'chin' });
@@ -3545,22 +3570,67 @@ export class KuroCatEngine {
 
   // ---- Keyboard projection ----
 
+  private get activeKeyLayout(): KeyboardLayoutDef {
+    return this.catBreed === 'frieren' && this.keyboardLayout === '65'
+      ? frierenCompact : getKeyboardLayout(this.keyboardLayout);
+  }
+
+  private keyForVk(vk: number): KeySpec | null {
+    if (this.activeKeyLayout === frierenCompact) {
+      const key = frierenCompactVk.get(vk);
+      if (key) return key;
+    }
+    return resolveKeyByVk(vk, this.keyboardLayout);
+  }
+
+  private keyRowY(fraction: number): number {
+    const innerH = this.kbHeight - (this.catBreed === 'frieren' ? 6 : 12);
+    if (this.catBreed === 'frieren') {
+      // Equally deep physical rows take up progressively more screen space near the viewer.
+      const far = this.deskWidthScale(-innerH / 2);
+      const near = this.deskWidthScale(innerH / 2);
+      fraction = fraction * far / (near + (far - near) * fraction);
+    }
+    return innerH * (fraction - 0.5);
+  }
+
+  private keyRowScale(y: number): number {
+    if (this.catBreed === 'frieren') return this.deskWidthScale(y);
+    return 0.94 + (0.5 + y / (this.kbHeight - 12)) * 0.09;
+  }
+
+  private keyFaceGeometry(key: KeySpec, layout: KeyboardLayoutDef) {
+    const rotated = this.keyboardOrientation === 'cat';
+    const row = key.rowY ?? key.row;
+    const span = key.rowSpan ?? 1;
+    const start = rotated ? layout.totalRows - row - span : row;
+    const unit = (this.kbWidth - 14) / layout.totalUnits;
+    const col = rotated ? layout.totalUnits - key.uStart - key.uWidth : key.uStart;
+    const frieren = this.catBreed === 'frieren';
+    const gap = frieren ? unit * 0.030 : layout.id === '108' || layout.id === '98' ? 0.85 : 0.9;
+    const top = this.keyRowY(start / layout.totalRows);
+    const bottom = this.keyRowY((start + span) / layout.totalRows);
+    const midY = (top + bottom) / 2;
+    const center = (col + key.uWidth / 2 - layout.totalUnits / 2) * unit;
+    const scale = this.keyRowScale(midY);
+    const w = (key.uWidth * unit - gap) * scale;
+    const shear = this.catBreed === 'frieren'
+      ? center * (this.keyRowScale(bottom) - this.keyRowScale(top)) / (bottom - top)
+      : 0;
+    const rowGap = frieren ? (bottom - top) / span * 0.032 : gap;
+    return { x: center * scale - w / 2, y: top + rowGap / 2, w,
+      h: bottom - top - rowGap - (frieren ? 0 : 0.8), shear, midY };
+  }
+
   private projectKeyboardPoint(uCol: number, rowPos: number): Vec2 {
-    const layout = getKeyboardLayout(this.keyboardLayout);
+    const layout = this.activeKeyLayout;
     const isCatFacing = this.keyboardOrientation === 'cat';
     const screenU = isCatFacing ? layout.totalUnits - uCol : uCol;
     const screenRow = isCatFacing ? layout.totalRows - rowPos : rowPos;
 
-    const padX = 7;
-    const padY = 6;
-    const innerW = this.kbWidth - padX * 2;
-    const innerH = this.kbHeight - padY * 2;
-    const localX = -innerW / 2 + (screenU / layout.totalUnits) * innerW;
-    const localY = -innerH / 2 + (screenRow / layout.totalRows) * innerH;
-
-    const depthFactor = 0.94 + (screenRow / layout.totalRows) * 0.09;
-    const px = localX * depthFactor;
-    const py = localY;
+    const py = this.keyRowY(screenRow / layout.totalRows);
+    const px = (screenU / layout.totalUnits - 0.5) * (this.kbWidth - 14) * this.keyRowScale(py)
+      + (this.catBreed === 'frieren' ? FRIEREN_DESK_SHEAR * py : 0);
 
     const cos = Math.cos(this.kbTiltRad);
     const sin = Math.sin(this.kbTiltRad);
@@ -3571,7 +3641,7 @@ export class KuroCatEngine {
   }
 
   private getKeyWorldCenter(spec: KeySpec): Vec2 {
-    const layout = getKeyboardLayout(this.keyboardLayout);
+    const layout = this.activeKeyLayout;
     const isCatFacing = this.keyboardOrientation === 'cat';
     const uClamped = Math.max(0.65, Math.min(layout.totalUnits - 0.65, spec.uStart + spec.uWidth * 0.5));
     const rY = spec.rowY ?? spec.row;
@@ -3728,7 +3798,7 @@ export class KuroCatEngine {
       now - this.lastAnyKeyAt < 650 ||
       this.heldKeys.size > 0 ||
       this.catTail.heldVks.size > 0;
-    const isCatMode = this.catBreed !== 'dafeiyu';
+    const isCatMode = !isSpriteCharacter(this.catBreed);
 
     // 1) Alive cat emotional states: sleep (loaf + Zzz), curious (laser-pointer eyes), annoy -> cross (airplane ears + tail desk-thump),
     //    rich idle vignettes (doze, yawn, stretch, groom, knead), scruffed drag, boop, chin scratch & tail poke!
@@ -4236,7 +4306,7 @@ export class KuroCatEngine {
     this.squintAmount += (wantSquint - this.squintAmount) * (1 - Math.exp(-12 * dt));
     const wantPrivacy = this.privacyMode ? 1 : 0;
     this.privacyClose += (wantPrivacy - this.privacyClose) * (1 - Math.exp(-14 * dt));
-    if (this.catBreed !== 'dafeiyu' && !this.privacyMode && !scruffWanted && !dizzyActive) {
+    if (isCatMode && !this.privacyMode && !scruffWanted && !dizzyActive) {
       if (this.treatPhase === 'licking') {
         catAudio.setPurrIntensity(0.76, 'normal');
       } else if (this.chinAmount > 0.25) {
@@ -4272,6 +4342,10 @@ export class KuroCatEngine {
 
     if (this.catBreed === 'dafeiyu') {
       this.dafeiyu.update(dt, now, this.buildDaFeiYuLayout());
+    } else if (this.catBreed === 'frieren') {
+      const bookBlocked = this.privacyMode || this.isDragging || peekWanted || peekClamped > 0.01 ||
+        this.heldKeys.size > 0 || this.mouseLeftDown || this.mouseRightDown || this.mouseMiddleDown || this.petEnergy > 0.24;
+      this.frieren.update(now, this.lastAmbientAt, bookBlocked);
     } else {
       // Plan A Gamepad 3-limb coordination: route signature 2D cat tail onto 3rd+ simultaneous control!
       if (this.gamepadActive && !this.privacyMode && !this.asleep && this.peekAmount < 0.22) {
@@ -4891,12 +4965,26 @@ export class KuroCatEngine {
     const breath = Math.sin(this.breathPhase) * (1.0 + this.sleepAmount * 0.65);
     const purrShift = this.squintAmount > 0.4 ? Math.sin(this.elapsed * 22) * 0.45 * this.squintAmount : 0;
 
-    if (this.catBreed === 'dafeiyu') {
+    if (isSpriteCharacter(this.catBreed)) {
       const now = performance.now();
       const layout = this.buildDaFeiYuLayout();
       const peekP = Math.max(0, Math.min(1, this.peekAmount));
+      const isFrieren = this.catBreed === 'frieren';
+      const pose = {
+        privacy: this.privacyMode,
+        petEnergy: this.petEnergy,
+        bodyBob: this.bodyBob,
+        leftHeld: false,
+        rightHeld: false,
+      };
+      if (isFrieren) {
+        for (const { side } of this.heldKeys.values()) {
+          if (side === 'left') pose.leftHeld = true;
+          else pose.rightHeld = true;
+        }
+      }
 
-      // Layer 1: BigFish sprite & Live2D eyes (rotated out cleanly from the screen border while peeking)
+      // Layer 1: Character behind the keyboard, rotated when peeking from the screen border.
       ctx.save();
       if (peekP > 0.004) {
         const { tx, ty, rot, pivotX, pivotY } = this.peekTransform;
@@ -4904,7 +4992,8 @@ export class KuroCatEngine {
         ctx.rotate(rot);
         ctx.translate(-pivotX, -pivotY);
       }
-      this.dafeiyu.renderBody(ctx, now, layout, peekP);
+      if (isFrieren) this.frieren.render(ctx, now, layout, pose, 'body');
+      else this.dafeiyu.renderBody(ctx, now, layout, peekP);
       ctx.restore();
 
       // Layer 2: Mini mouse & mechanical keyboard (slide & fade cleanly away in Edge Peek Mode)
@@ -4924,7 +5013,7 @@ export class KuroCatEngine {
         ctx.restore();
       }
 
-      // Layer 3: Keyboard arms & whale slap fade smoothly out as she hides on the screen edge
+      // Layer 3: Keyboard arms fade out as the character hides on the screen edge.
       if (peekP < 0.35) {
         ctx.save();
         if (peekP > 0.004) {
@@ -4936,15 +5025,16 @@ export class KuroCatEngine {
         if (peekP > 0.01) {
           ctx.globalAlpha = Math.max(0, 1 - peekP * 3.0);
         }
-        this.dafeiyu.renderForeground(ctx, this.lastDt, now, layout);
-        if (this.treatPopScale > 0.01) {
+        if (isFrieren) this.frieren.render(ctx, now, layout, pose, 'forearms');
+        else this.dafeiyu.renderForeground(ctx, this.lastDt, now, layout);
+        if (!isFrieren && this.treatPopScale > 0.01) {
           this.drawTreatStick2D(ctx);
         }
         ctx.restore();
       }
 
       // Layer 4: Screen-border-aligned chibi sailor hands wrapping flush around the vertical left/right edge
-      if (peekP > 0.22) {
+      if (!isFrieren && peekP > 0.22) {
         const s = Math.max(0.001, uniformScale);
         const leftEdge = -offsetX / s;
         const rightEdge = (cw - offsetX) / s;
@@ -7463,29 +7553,25 @@ export class KuroCatEngine {
   }
 
   private drawKeyboard(ctx: CanvasRenderingContext2D): void {
-    const layout = getKeyboardLayout(this.keyboardLayout);
+    const layout = this.activeKeyLayout;
     const isCatFacing = this.keyboardOrientation === 'cat';
     const mac = layout.id === 'macbook';
     const finish = macbookFinishes[this.whiteKeyboard ? 'white' : 'black'];
+    const frieren = this.catBreed === 'frieren';
+    const plate = frieren ? FRIEREN_KEYBOARD.plate : mac ? finish.plate : '#d4d6d1';
+    const capAtlas = frieren ? getFrierenKeycaps() : undefined;
     const isDenseLayout = this.keyboardLayout === '108' || this.keyboardLayout === '98';
-    const padX = 7;
-    const padY = 6;
-    const innerW = this.kbWidth - padX * 2;
-    const innerH = this.kbHeight - padY * 2;
-
     ctx.save();
     ctx.translate(this.kbCenterX, this.kbCenterY + this.kbBounce * 1.1 + this.deskHopY);
     ctx.rotate(this.kbTiltRad);
+
+    if (frieren) ctx.transform(1, 0, FRIEREN_DESK_SHEAR, 1, 0, 0);
 
     // True 3D desk trapezoid perspective: far edge (top) is narrower, near edge (bottom) is wider,
     // cleanly re-projected for BOTH cat-facing (Spacebar at narrow top) and viewer-facing (Esc/F-row at narrow top)!
     const topHalfW = (this.kbWidth * this.deskWidthScale(-this.kbHeight / 2)) / 2;
     const botHalfW = (this.kbWidth * this.deskWidthScale(this.kbHeight / 2)) / 2;
     const halfH = this.kbHeight / 2;
-    const rowH = innerH / layout.totalRows;
-    const unitW = innerW / layout.totalUnits;
-    const gap = isDenseLayout ? 0.85 : 0.9;
-
     const drawSingleKey = (
       targetCtx: CanvasRenderingContext2D,
       key: KeySpec,
@@ -7495,26 +7581,27 @@ export class KuroCatEngine {
       pickerAccentTop: string,
       pickerAccentSide: string,
     ) => {
-      const rY = key.rowY ?? key.row;
-      const rSpan = key.rowSpan ?? 1;
-      const screenRowTop = isCatFacing ? layout.totalRows - (rY + rSpan) : rY;
-      const screenUStart = isCatFacing
-        ? layout.totalUnits - (key.uStart + key.uWidth)
-        : key.uStart;
+      const { x, y, w, h, shear, midY } = this.keyFaceGeometry(key, layout);
+      targetCtx.save();
+      if (shear) targetCtx.transform(1, 0, shear, 1, -shear * midY, 0);
+      paintKeyFace(targetCtx, key, x, y, w, h, press, isTailSelected, isTailHovered, pickerAccentTop, pickerAccentSide);
+      targetCtx.restore();
+    };
 
-      const rowCenterFrac = (screenRowTop + rSpan * 0.5) / layout.totalRows;
-      const depthScale = 0.94 + rowCenterFrac * 0.09;
-
-      const rawX = -innerW / 2 + screenUStart * unitW + gap * 0.5;
-      const rawW = key.uWidth * unitW - gap;
-      const x = rawX * depthScale;
-      const w = rawW * depthScale;
-      const y = -innerH / 2 + screenRowTop * rowH + gap * 0.5 + press * 2.0;
-      const h = rSpan * rowH - gap - 0.8;
-
+    const paintKeyFace = (
+      targetCtx: CanvasRenderingContext2D, key: KeySpec, x: number, restY: number, w: number, h: number,
+      press: number, isTailSelected: boolean, isTailHovered: boolean, pickerAccentTop: string, pickerAccentSide: string,
+    ) => {
+      const y = restY + press * 2;
       let topColor = mac ? finish.top : '#f8f8f5';
       let sideColor = mac ? finish.side : '#d0d2cc';
-      if (press > 0.14) {
+      const pressed = press > 0.14;
+      if (frieren) {
+        paintFrierenSwitch(targetCtx, key, capAtlas, x, restY, w, h, press, isCatFacing,
+          isTailSelected, isTailHovered, pickerAccentTop, mac);
+        return;
+      }
+      if (pressed) {
         topColor = this.customSkin
           ? this.customSkin.accentColor
           : this.catBreed === 'dafeiyu'
@@ -7542,8 +7629,8 @@ export class KuroCatEngine {
 
       // When overdrawing an animated key onto the cached base, paint the inner keybed strip behind it
       if (press > 0.01) {
-        targetCtx.fillStyle = mac ? finish.plate : '#d4d6d1';
-        targetCtx.fillRect(x - 0.4, -innerH / 2 + screenRowTop * rowH + gap * 0.5 - 0.4, w + 0.8, h + 3.8);
+        targetCtx.fillStyle = plate;
+        targetCtx.fillRect(x - 0.4, restY - 0.4, w + 0.8, h + 3.8);
       }
 
       targetCtx.fillStyle = sideColor;
@@ -7553,7 +7640,6 @@ export class KuroCatEngine {
       targetCtx.fillStyle = topColor;
       this.roundRect(targetCtx, x, y, w, h - 0.9, 1.8);
       targetCtx.fill();
-
       if (isTailHovered) {
         targetCtx.save();
         targetCtx.strokeStyle = isTailSelected ? '#111214' : pickerAccentTop;
@@ -7579,7 +7665,7 @@ export class KuroCatEngine {
           w,
           h - 0.9,
           isCatFacing,
-          press > 0.14 || isTailSelected ? '#111214' : finish.ink,
+          pressed || isTailSelected ? '#111214' : finish.ink,
         );
         targetCtx.restore();
         return;
@@ -7605,7 +7691,7 @@ export class KuroCatEngine {
           targetCtx.rotate(Math.PI);
         }
         targetCtx.font = `700 ${fontSize}px "Segoe UI", system-ui, sans-serif`;
-        targetCtx.fillStyle = press > 0.14 || isTailSelected
+        targetCtx.fillStyle = pressed || isTailSelected
           ? '#111214'
           : key.accent === 'orange'
             ? '#ffffff'
@@ -7622,15 +7708,64 @@ export class KuroCatEngine {
     const pickerAccentSide =
       this.catBreed === 'dafeiyu' ? '#2563eb' : this.catBreed === 'ragdoll' ? '#4690d8' : '#8cb014';
 
+    const drawCase = (targetCtx: CanvasRenderingContext2D, picking: boolean) => {
+      const caseDepth = frieren ? 7.6 : 5.5;
+      targetCtx.save();
+      if (!this.chromaKeyBg) {
+        targetCtx.shadowColor = 'rgba(0, 0, 0, 0.34)';
+        targetCtx.shadowBlur = picking ? 0 : 11;
+        targetCtx.shadowOffsetY = 5;
+      }
+      if (frieren) {
+        const wall = targetCtx.createLinearGradient(0, halfH, 0, halfH + caseDepth);
+        wall.addColorStop(0, '#abcdda');
+        wall.addColorStop(0.15, '#87adbe');
+        wall.addColorStop(0.75, '#7497ab');
+        wall.addColorStop(0.78, '#59798b');
+        wall.addColorStop(0.82, '#7c9bab');
+        wall.addColorStop(1, '#526e80');
+        targetCtx.fillStyle = wall;
+      } else targetCtx.fillStyle = '#191a1e';
+      this.trapezoidPath(targetCtx, topHalfW, botHalfW, -halfH + (frieren ? 2 : 3.5), halfH + caseDepth, frieren ? 1.5 : 6.5);
+      targetCtx.fill();
+      targetCtx.restore();
+
+      if (frieren) {
+        const satin = targetCtx.createLinearGradient(0, -halfH, 0, halfH);
+        satin.addColorStop(0, FRIEREN_KEYBOARD.shellLight);
+        satin.addColorStop(1, FRIEREN_KEYBOARD.shellDark);
+        targetCtx.fillStyle = satin;
+      } else {
+        targetCtx.fillStyle = mac ? finish.shell : '#24262c';
+      }
+      targetCtx.strokeStyle = picking ? pickerAccentTop : frieren ? FRIEREN_KEYBOARD.rim : '#363840';
+      targetCtx.lineWidth = picking ? 2.0 : 1.1;
+      this.trapezoidPath(targetCtx, topHalfW, botHalfW, -halfH, halfH, frieren ? 1.5 : 6.5);
+      targetCtx.fill();
+      targetCtx.stroke();
+
+      if (frieren) {
+        targetCtx.strokeStyle = FRIEREN_KEYBOARD.highlight;
+        targetCtx.lineWidth = 0.36;
+        this.trapezoidPath(targetCtx, topHalfW - 1, botHalfW - 1, -halfH + 1, halfH - 1, 1);
+        targetCtx.stroke();
+      }
+
+      targetCtx.fillStyle = plate;
+      this.trapezoidPath(targetCtx, topHalfW - (frieren ? 6.5 : 5), botHalfW - (frieren ? 6.5 : 5),
+        -halfH + (frieren ? 2.5 : 4), halfH - (frieren ? 2.5 : 4), frieren ? 0.9 : 3.5);
+      targetCtx.fill();
+    };
+
     if (!this.tailPickerActive) {
       // Cache the entire static keyboard (chassis + Gaussian shadowBlur + all 65/108 unpressed keycaps & legends)
       // on an offscreen canvas so each active frame is just 1 drawImage() + 0-3 pressed keys!
       const { uniformScale } = this.getViewportTransform();
-      const cacheScale = Math.min(2.5, Math.max(1.5, Math.ceil(uniformScale * 2) / 2));
-      const padMargin = 20;
+      const cacheScale = Math.min(frieren ? 10 : 2.5, Math.max(1.5, Math.ceil(uniformScale * 2) / 2));
+      const padMargin = frieren ? 28 : 20;
       const cacheLogW = Math.ceil(botHalfW * 2 + padMargin * 2);
       const cacheLogH = Math.ceil(this.kbHeight + padMargin * 2);
-      const nextKey = `${this.keyboardLayout}|${this.whiteKeyboard}|${this.keyboardOrientation}|${this.kbWidth}|${this.kbHeight}|${cacheScale}|${this.chromaKeyBg ? 1 : 0}`;
+      const nextKey = `${this.keyboardLayout}|${this.whiteKeyboard}|${this.keyboardOrientation}|${this.kbWidth}|${this.kbHeight}|${cacheScale}|${this.chromaKeyBg ? 1 : 0}|${frieren}|${!!capAtlas}`;
 
       if (!this.kbCacheCanvas || this.kbCacheKey !== nextKey) {
         if (!this.kbCacheCanvas) this.kbCacheCanvas = document.createElement('canvas');
@@ -7643,27 +7778,7 @@ export class KuroCatEngine {
           cg.scale(cacheScale, cacheScale);
           cg.translate(cacheLogW * 0.5, cacheLogH * 0.5);
 
-          cg.save();
-          if (!this.chromaKeyBg) {
-            cg.shadowColor = 'rgba(0, 0, 0, 0.34)';
-            cg.shadowBlur = 11;
-            cg.shadowOffsetY = 5;
-          }
-          cg.fillStyle = '#191a1e';
-          this.trapezoidPath(cg, topHalfW, botHalfW, -halfH + 3.5, halfH + 5.5, 6.5);
-          cg.fill();
-          cg.restore();
-
-          cg.fillStyle = mac ? finish.shell : '#24262c';
-          cg.strokeStyle = '#363840';
-          cg.lineWidth = 1.1;
-          this.trapezoidPath(cg, topHalfW, botHalfW, -halfH, halfH, 6.5);
-          cg.fill();
-          cg.stroke();
-
-          cg.fillStyle = mac ? finish.plate : '#d4d6d1';
-          this.trapezoidPath(cg, topHalfW - 5, botHalfW - 5, -halfH + 4, halfH - 4, 3.5);
-          cg.fill();
+          drawCase(cg, false);
 
           for (const key of layout.keys) {
             drawSingleKey(cg, key, 0, false, false, pickerAccentTop, pickerAccentSide);
@@ -7685,27 +7800,7 @@ export class KuroCatEngine {
       }
     } else {
       // Interactive tail-picker mode: draw live highlights & hover outlines
-      ctx.save();
-      if (!this.chromaKeyBg) {
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.34)';
-        ctx.shadowBlur = 0; /* perf: no per-frame blur */
-        ctx.shadowOffsetY = 5;
-      }
-      ctx.fillStyle = '#191a1e';
-      this.trapezoidPath(ctx, topHalfW, botHalfW, -halfH + 3.5, halfH + 5.5, 6.5);
-      ctx.fill();
-      ctx.restore();
-
-      ctx.fillStyle = mac ? finish.shell : '#24262c';
-      ctx.strokeStyle = pickerAccentTop;
-      ctx.lineWidth = 2.0;
-      this.trapezoidPath(ctx, topHalfW, botHalfW, -halfH, halfH, 6.5);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = mac ? finish.plate : '#d4d6d1';
-      this.trapezoidPath(ctx, topHalfW - 5, botHalfW - 5, -halfH + 4, halfH - 4, 3.5);
-      ctx.fill();
+      drawCase(ctx, true);
 
       const selectedTailKeys = this.tailPickerSelection ?? this.tailKeyIdSet;
       for (const key of layout.keys) {
@@ -9765,14 +9860,15 @@ export class KuroCatEngine {
     r: number,
   ): void {
     ctx.beginPath();
+    const cornerSlope = this.catBreed === 'frieren' ? r * (botHalfW - topHalfW) / (botY - topY) : 1;
     ctx.moveTo(-topHalfW + r, topY);
     ctx.lineTo(topHalfW - r, topY);
-    ctx.quadraticCurveTo(topHalfW, topY, topHalfW + 1, topY + r);
+    ctx.quadraticCurveTo(topHalfW, topY, topHalfW + cornerSlope, topY + r);
     ctx.lineTo(botHalfW, botY - r);
     ctx.quadraticCurveTo(botHalfW, botY, botHalfW - r, botY);
     ctx.lineTo(-botHalfW + r, botY);
     ctx.quadraticCurveTo(-botHalfW, botY, -botHalfW, botY - r);
-    ctx.lineTo(-topHalfW - 1, topY + r);
+    ctx.lineTo(-topHalfW - cornerSlope, topY + r);
     ctx.quadraticCurveTo(-topHalfW, topY, -topHalfW + r, topY);
     ctx.closePath();
   }

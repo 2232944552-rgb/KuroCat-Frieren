@@ -18,7 +18,7 @@ import {
   type AgentCompanionEvent,
 } from './agentCompanion';
 import { applyPetInteraction, type PetInteractionEvent } from './petInteraction';
-import { DEFAULT_BUILTIN_CATS, type CatSkinConfig } from './catSkins';
+import { DEFAULT_BUILTIN_CATS, isSpriteCharacter, type CatSkinConfig } from './catSkins';
 import {
   buildNameTagConfigForCat,
   isNameTagMaterial,
@@ -417,7 +417,7 @@ function handleTreatEngineUpdate(source: '2d' | '3d', st: TreatStatusSnapshot): 
 }
 
 function startTreatModeDesktop(flavor?: string): void {
-  if (privacyActive || settings.catBreed === 'dafeiyu') {
+  if (privacyActive || isSpriteCharacter(settings.catBreed)) {
     void invoke('set_treat_active', { active: false }).catch(() => {});
     return;
   }
@@ -888,7 +888,7 @@ function schedule3dDisposeIf2D(): void {
 }
 
 function shouldWearHeadphonesNow(): boolean {
-  if (settings.catBreed === 'dafeiyu') return false;
+  if (isSpriteCharacter(settings.catBreed)) return false;
   const hm: HeadphoneMode =
     settings.headphoneMode === 'auto' || settings.headphoneMode === 'on'
       ? settings.headphoneMode
@@ -899,7 +899,7 @@ function shouldWearHeadphonesNow(): boolean {
 }
 
 function shouldUseTabletNow(): boolean {
-  if (settings.catBreed === 'dafeiyu') return false;
+  if (isSpriteCharacter(settings.catBreed)) return false;
   const tm =
     settings.tabletMode === 'mouse' || settings.tabletMode === 'tablet'
       ? settings.tabletMode
@@ -910,7 +910,7 @@ function shouldUseTabletNow(): boolean {
 }
 
 function shouldUseGamepadNow(): boolean {
-  if (settings.catBreed === 'dafeiyu') return false;
+  if (isSpriteCharacter(settings.catBreed)) return false;
   const gm =
     settings.gamepadMode === 'off' || settings.gamepadMode === 'on'
       ? settings.gamepadMode
@@ -923,7 +923,7 @@ function shouldUseGamepadNow(): boolean {
 function wants3DNow(): boolean {
   return (
     settings.renderMode !== '2d' &&
-    settings.catBreed !== 'dafeiyu' &&
+    !isSpriteCharacter(settings.catBreed) &&
     !tailPickerOpen &&
     !isWin7Ulw &&
     !webgl3dUnavailable
@@ -952,10 +952,10 @@ function syncEngine3DState(): void {
 
   engine3d.showKeyBubbles = settings.showKeyBubbles;
   engine3d.setRenderStyle('3d');
-  if (activeCat && !engine3d.isHandoverActive()) {
+  if (activeCat && !isSpriteCharacter(activeCat.id) && !engine3d.isHandoverActive()) {
     engine3d.setCatSkin(activeCat);
   }
-  engine3d.setCollar(activeCat?.id === 'dafeiyu' ? 'none' : collar);
+  engine3d.setCollar(isSpriteCharacter(activeCat?.id) ? 'none' : collar);
   engine3d.setNameTag(
     buildNameTagConfigForCat({
       catId: activeCat?.id ?? settings.catBreed,
@@ -1284,7 +1284,11 @@ function syncMenuUI(): void {
   document.querySelectorAll<HTMLButtonElement>('[data-collar]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.collar === collarColor);
   });
-  const isDafeiyu = settings.catBreed === 'dafeiyu';
+  const spriteCharacter = isSpriteCharacter(settings.catBreed);
+  const frierenActive = settings.catBreed === 'frieren';
+  tailModeBadgeEl?.closest('.menu-scale-row')?.classList.toggle('hidden', frierenActive);
+  document.getElementById('chk-switch-animation')?.classList.toggle('hidden', frierenActive);
+  if (frierenActive && tailPickerOpen) closeTailPicker();
   const curBreedId = (settings.catBreed || 'black').trim();
   const activeTagEntry: CatNameTagEntry = resolveCatNameTagEntry(
     curBreedId,
@@ -1294,23 +1298,23 @@ function syncMenuUI(): void {
   );
   const breedSwitched = lastSyncedTagBreed !== curBreedId;
   lastSyncedTagBreed = curBreedId;
-  if (isDafeiyu && treatModeActive) {
+  if (spriteCharacter && treatModeActive) {
     cleanupTreatModeDesktop(true);
   }
   const legacyTreatBtnEl = document.getElementById('btn-legacy-feed-treat');
   if (legacyTreatBtnEl) {
-    legacyTreatBtnEl.classList.toggle('hidden', isDafeiyu);
+    legacyTreatBtnEl.classList.toggle('hidden', spriteCharacter);
   }
   const renderModeRowEl = document.getElementById('render-mode-row');
   if (renderModeRowEl) {
-    renderModeRowEl.classList.toggle('hidden', isDafeiyu);
+    renderModeRowEl.classList.toggle('hidden', spriteCharacter);
   }
   const collarRowEl = document.getElementById('collar-row');
   if (collarRowEl) {
-    collarRowEl.classList.toggle('hidden', isDafeiyu);
+    collarRowEl.classList.toggle('hidden', spriteCharacter);
   }
   if (nameTagRowEl) {
-    nameTagRowEl.classList.toggle('hidden', isDafeiyu);
+    nameTagRowEl.classList.toggle('hidden', spriteCharacter);
   }
   if (
     nameTagInputEl &&
@@ -1325,7 +1329,7 @@ function syncMenuUI(): void {
   if (nameTagMatRowEl) {
     nameTagMatRowEl.classList.toggle(
       'hidden',
-      isDafeiyu || activeTagEntry.name.length === 0 || collarColor === 'none',
+      spriteCharacter || activeTagEntry.name.length === 0 || collarColor === 'none',
     );
   }
   document.querySelectorAll<HTMLButtonElement>('[data-tagmat]').forEach((btn) => {
@@ -1343,7 +1347,7 @@ function syncMenuUI(): void {
   });
   const headphoneRowEl = document.getElementById('headphone-row');
   if (headphoneRowEl) {
-    headphoneRowEl.classList.toggle('hidden', settings.catBreed === 'dafeiyu');
+    headphoneRowEl.classList.toggle('hidden', spriteCharacter);
   }
 
   const tabletMode =
@@ -1355,7 +1359,7 @@ function syncMenuUI(): void {
   });
   const tabletRowEl = document.getElementById('tablet-row');
   if (tabletRowEl) {
-    tabletRowEl.classList.toggle('hidden', settings.catBreed === 'dafeiyu');
+    tabletRowEl.classList.toggle('hidden', spriteCharacter);
   }
 
   const gamepadMode =
@@ -1372,11 +1376,11 @@ function syncMenuUI(): void {
   });
   const eyeGazeRowEl = document.getElementById('eye-gaze-row');
   if (eyeGazeRowEl) {
-    eyeGazeRowEl.classList.toggle('hidden', settings.catBreed === 'dafeiyu');
+    eyeGazeRowEl.classList.toggle('hidden', spriteCharacter);
   }
   const gamepadRowEl = document.getElementById('gamepad-row');
   if (gamepadRowEl) {
-    gamepadRowEl.classList.toggle('hidden', settings.catBreed === 'dafeiyu');
+    gamepadRowEl.classList.toggle('hidden', spriteCharacter);
   }
 
   const headerEl = document.getElementById('menu-header');
@@ -1416,7 +1420,7 @@ function syncMenuUI(): void {
     active3d &&
     engine3d &&
     !engine3d.isContextLost() &&
-    prevCatId !== 'dafeiyu' &&
+    !isSpriteCharacter(prevCatId) &&
     activeCat
   ) {
     engine3d.transitionToSkin(activeCat, prevCatSkin ?? undefined);
@@ -1442,7 +1446,7 @@ function syncMenuUI(): void {
   engine.setTrackpad(settings.trackpadEnabled === true);
   engine.onTrackpad(lastPadPoints);
   engine.setKeyboardConfig(kbLayout, kbOrient, settings.whiteKeyboard === true);
-  engine.setTailKeyConfig(tailMode, tailIds);
+  engine.setTailKeyConfig(frierenActive ? 'off' : tailMode, tailIds);
   engine.setEyeGazeMode(eyeGazeMode);
   engine3d?.setEyeGazeMode(eyeGazeMode);
   engine.setFpsCap(fpsCapNum);
@@ -1538,13 +1542,14 @@ function openContextMenu(clientX: number, clientY: number): void {
 }
 
 async function openTailPicker(): Promise<void> {
-  if (tailPickerOpen || tailPickerLoading) return;
+  if (tailPickerOpen || tailPickerLoading || settings.catBreed === 'frieren') return;
   if (treatModeActive) {
     cleanupTreatModeDesktop(true);
   }
   tailPickerLoading = true;
   try {
     settings = await invoke<AppSettings>('get_settings');
+    if (settings.catBreed === 'frieren') return;
     tailPickerSelection = new Set(settings.tailKeyIds ?? DEFAULT_TAIL_KEY_IDS);
     tailPickerStatusOverride = null;
     tailPickerOpen = true;
@@ -3279,7 +3284,7 @@ async function bootstrap(): Promise<void> {
     const flush = () => {
       nameTagDebounceTimer = null;
       const curId = (settings.catBreed || 'black').trim();
-      if (curId === 'dafeiyu') return;
+      if (isSpriteCharacter(curId)) return;
       const activeCat = catList.find((c) => c.id === curId) ?? catList[0];
       const curEntry = resolveCatNameTagEntry(
         curId,
@@ -3367,7 +3372,7 @@ async function bootstrap(): Promise<void> {
         nameTagInputEl.value = '';
       }
       const curId = (settings.catBreed || 'black').trim();
-      if (curId === 'dafeiyu') return;
+      if (isSpriteCharacter(curId)) return;
       const activeCat = catList.find((c) => c.id === curId) ?? catList[0];
       const curEntry = resolveCatNameTagEntry(
         curId,
@@ -3447,7 +3452,7 @@ async function bootstrap(): Promise<void> {
     const tagMatAttr = target.dataset.tagmat;
     if (isNameTagMaterial(tagMatAttr)) {
       const curId = (settings.catBreed || 'black').trim();
-      if (curId !== 'dafeiyu') {
+      if (!isSpriteCharacter(curId)) {
         const activeCat = catList.find((c) => c.id === curId) ?? catList[0];
         const curEntry = resolveCatNameTagEntry(
           curId,

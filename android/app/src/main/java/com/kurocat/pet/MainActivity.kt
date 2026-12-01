@@ -255,9 +255,9 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
             KuroPrefs.isPrivacyGuardEnabled(this)
 
     private fun startPreviewTreat() {
-        if (KuroPrefs.getBreed(this) == "dafeiyu") {
+        if (KuroPrefs.isSpriteCharacter(KuroPrefs.getBreed(this))) {
             if (previewTreatActive) stopPreviewTreat()
-            Toast.makeText(this, t("toast_treat_dafeiyu"), Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, t("toast_treat_cat_only"), Toast.LENGTH_SHORT).show()
             return
         }
         if (isPreviewPrivacyActive()) {
@@ -590,7 +590,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
                 }
                 setOnClickListener {
                     KuroPrefs.setBreed(this@MainActivity, skin.id)
-                    if (skin.id == "dafeiyu" && previewTreatActive) {
+                    if (KuroPrefs.isSpriteCharacter(skin.id) && previewTreatActive) {
                         stopPreviewTreat()
                     }
                     KuroEventBus.postSettingsChanged()
@@ -1384,7 +1384,7 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
             }
 
             val curBreed = KuroPrefs.getBreed(this)
-            if (curBreed == "dafeiyu" && previewTreatActive) {
+            if (KuroPrefs.isSpriteCharacter(curBreed) && previewTreatActive) {
                 stopPreviewTreat()
             }
             KuroPrefs.SKINS.forEach { skin ->
@@ -1398,7 +1398,11 @@ class MainActivity : AppCompatActivity(), KuroPetListener {
                 }
             }
 
-            val curRender = KuroPrefs.getRenderMode(this)
+            val frierenActive = curBreed == "frieren"
+            val curRender = if (frierenActive) "2d" else KuroPrefs.getRenderMode(this)
+            btnRender3d.isEnabled = !frierenActive
+            btnRender3dFlat.isEnabled = !frierenActive
+            btnRender2d.isEnabled = !frierenActive
             styleSeg(btnRender3d, curRender == "3d")
             styleSeg(btnRender3dFlat, curRender == "3d-flat")
             styleSeg(btnRender2d, curRender == "2d")

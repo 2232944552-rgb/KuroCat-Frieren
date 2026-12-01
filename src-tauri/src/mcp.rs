@@ -1,6 +1,6 @@
 use crate::cats::{
-    all_cats, cat_exists, cat_schema_guide, cats_path, delete_custom_cat, patch_custom_cat,
-    sanitize_cat_id, upsert_custom_cat, CatSkinConfig,
+    all_cats, cat_exists, cat_schema_guide, cats_path, delete_custom_cat, is_sprite_character,
+    patch_custom_cat, sanitize_cat_id, upsert_custom_cat, CatSkinConfig,
 };
 use crate::config::{load_settings, save_settings, set_windows_autostart};
 use serde::{Deserialize, Serialize};
@@ -1724,7 +1724,7 @@ fn tool_definitions() -> Value {
     json!([
         {
             "name": "list_cats",
-            "description": "List all available KuroCat skins (built-in cats, 'dafeiyu', and custom cats) and show which skin is currently active on screen.",
+            "description": "List all available KuroCat skins (built-in characters and custom cats) and show which skin is currently active on screen.",
             "inputSchema": {
                 "type": "object",
                 "properties": {},
@@ -1788,7 +1788,7 @@ fn tool_definitions() -> Value {
         },
         {
             "name": "switch_cat",
-            "description": "Switch the active skin displayed on the user's desktop by ID (e.g. 'black', 'ragdoll', 'orange-tabby', 'calico', 'tuxedo', 'siamese', 'dafeiyu', or any custom ID).",
+            "description": "Switch the active skin displayed on the user's desktop by ID (e.g. 'black', 'ragdoll', 'orange-tabby', 'calico', 'tuxedo', 'siamese', 'dafeiyu', 'frieren', or any custom ID).",
             "inputSchema": {
                 "type": "object",
                 "required": ["id"],
@@ -1823,7 +1823,7 @@ fn tool_definitions() -> Value {
             "inputSchema": {
                 "type": "object",
                 "properties": {
-                    "catBreed": { "type": "string", "description": "Active skin ID to switch to (e.g. 'black', 'ragdoll', 'dafeiyu', or custom ID)." },
+                    "catBreed": { "type": "string", "description": "Active skin ID to switch to (e.g. 'black', 'ragdoll', 'dafeiyu', 'frieren', or custom ID)." },
                     "laoWuHandover": { "type": "boolean", "default": true, "description": "Play the Lao Wu handover animation when switching between built-in 3D cats (default: true)." },
                     "renderMode": { "type": "string", "enum": ["2d", "3d"], "description": "Visual engine mode: '2d' or '3d'." },
                     "collarColor": { "type": "string", "enum": ["none", "red", "blue", "pink", "green"], "description": "Optional collar color (works with both classic bell and fish name tag)." },
@@ -2093,7 +2093,7 @@ fn execute_tool(
             }
             let nt_opt = args.get("nameTagText").and_then(|v| v.as_str());
             let nm_opt = args.get("nameTagMaterial").and_then(|v| v.as_str());
-            if (nt_opt.is_some() || nm_opt.is_some()) && s.cat_breed != "dafeiyu" {
+            if (nt_opt.is_some() || nm_opt.is_some()) && !is_sprite_character(&s.cat_breed) {
                 let breed_id = s.cat_breed.clone();
                 let eff_locale = crate::i18n::effective_locale(&s.language);
                 let entry = s.cat_name_tags.entry(breed_id.clone()).or_insert_with(|| {

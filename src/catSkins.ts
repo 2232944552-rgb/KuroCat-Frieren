@@ -358,6 +358,10 @@ export function resolveCustomSkin(raw: CatSkinConfig): ResolvedSkin {
   };
 }
 
+export function isSpriteCharacter(id?: string | null): boolean {
+  return id === 'dafeiyu' || id === 'frieren';
+}
+
 export const DEFAULT_BUILTIN_CATS: CatSkinConfig[] = [
   {
     id: 'black',
@@ -388,5 +392,15 @@ export const DEFAULT_BUILTIN_CATS: CatSkinConfig[] = [
     eyeColorTop: '#2563eb',
     accentColor: '#5cc8ff',
     accentSideColor: '#2563eb',
+  },
+  {
+    id: 'frieren',
+    name: '芙莉莲',
+    emoji: '🪄',
+    builtin: true,
+    furColor: '#e7dfd7',
+    eyeColorTop: '#718a68',
+    accentColor: '#c5d6a7',
+    accentSideColor: '#899b66',
   },
 ];

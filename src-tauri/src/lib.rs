@@ -32,7 +32,7 @@ pub use win_autostart::{parse_admin_autostart_cli_action, run_admin_autostart_cl
 #[cfg(windows)]
 const WIN7_OFFSCREEN_PARK_POS: i32 = -16000;
 
-use cats::{all_cats, cat_exists, cats_path, sanitize_cat_id, CatSkinConfig};
+use cats::{all_cats, cat_exists, cats_path, is_sprite_character, sanitize_cat_id, CatSkinConfig};
 use config::{
     config_path, load_settings, normalize_keyboard_layout, normalize_keyboard_orientation,
     normalize_tail_key_ids, normalize_tail_key_mode, save_settings, set_windows_autostart,
@@ -2306,7 +2306,7 @@ pub(crate) fn trigger_treat_feed_internal(app: &AppHandle, flavor: Option<String
     let state = app.state::<AppState>();
     let resolved_flavor = {
         let mut s = state.settings.lock().unwrap();
-        if s.cat_breed == "dafeiyu" {
+        if is_sprite_character(&s.cat_breed) {
             state.treat_active.store(false, Ordering::Relaxed);
             return;
         }
@@ -5780,14 +5780,49 @@ fn is_over_interactive_silhouette(rx: f64, ry: f64, layout: &str, peek_edge: &st
         _ => rx >= 0.60 && rx <= 0.96 && ry >= 0.38 && ry <= 0.75,
     };
 
-    // Keyboard & mouse lower area
-    let over_desk = match layout {
+    (over_cat || over_tail || is_over_desk(rx, ry, layout), over_cat)
+}
+
+fn is_over_desk(rx: f64, ry: f64, layout: &str) -> bool {
+    match layout {
         "108" => rx >= 0.04 && rx <= 0.96 && ry >= 0.65 && ry <= 0.95,
         "98" => rx >= 0.05 && rx <= 0.96 && ry >= 0.65 && ry <= 0.94,
         _ => rx >= 0.06 && rx <= 0.95 && ry >= 0.65 && ry <= 0.94,
-    };
+    }
+}
 
-    (over_cat || over_tail || over_desk, over_cat)
+pub(crate) fn frieren_input_ovals(layout: &str, trackpad: bool) -> [[f64; 4]; 2] {
+    // Approximate the front-end hit zones in frierenRenderer.ts and its keyboard-relative stage.
+    let (keyboard_x, keyboard_y, keyboard_w, keyboard_h): (f64, f64, f64, f64) = match layout {
+        "108" => (290.0, 356.0, 398.0, 96.0),
+        "98" => (254.0, 355.0, 342.0, 96.0),
+        "macbook" => (214.0, 353.0, 266.0, 88.0),
+        _ => (214.0, 353.0, 266.0, 74.0),
+    };
+    let (stage_w, stage_h) = base_dimensions(layout);
+    let width = (keyboard_w * 0.99).min(280.0);
+    let height = width * 1199.0 / 1312.0;
+    let trackpad_offset = if trackpad { 24.0 } else { 0.0 };
+    let left = keyboard_x + trackpad_offset - width / 2.0;
+    let top = keyboard_y - keyboard_h * 0.19 - height;
+    let oval = |x: f64, y: f64, rx: f64, ry: f64| {
+        [
+            (left + width * x) / stage_w,
+            (top + height * y) / stage_h,
+            width * rx / stage_w,
+            height * ry / stage_h,
+        ]
+    };
+    [oval(0.510, 0.281, 0.325, 0.273), oval(0.505, 0.743, 0.245, 0.199)]
+}
+
+fn is_over_frieren_silhouette(rx: f64, ry: f64, layout: &str, trackpad: bool) -> (bool, bool) {
+    let over_pet = frieren_input_ovals(layout, trackpad)
+        .into_iter()
+        .any(|[x, y, radius_x, radius_y]| {
+            ((rx - x) / radius_x).powi(2) + ((ry - y) / radius_y).powi(2) <= 1.0
+        });
+    (over_pet || is_over_desk(rx, ry, layout), over_pet)
 }
 
 #[cfg(any(not(target_os = "linux"), test))]
@@ -6208,19 +6243,21 @@ fn start_hit_test_loop(
                 if let Some((_, _, raw_w, raw_h)) = linux_window_client_rect(&win) {
                     let win_log_w = ((raw_w.max(1) as f64) / sf).round() as i32;
                     let win_log_h = ((raw_h.max(1) as f64) / sf).round() as i32;
-                    let (locked_l, layout_l, scale_l, is_2d_stage_l) = {
+                    let (locked_l, layout_l, scale_l, is_2d_stage_l, frieren_trackpad) = {
                         let s = settings.lock().unwrap();
                         let layout: &'static str = match s.keyboard_layout.as_str() {
                             "108" => "108",
                             "98" => "98",
+                            "macbook" => "macbook",
                             _ => "65",
                         };
-                        let use_2d = s.render_mode == "2d" || s.cat_breed == "dafeiyu";
+                        let use_2d = s.render_mode == "2d" || is_sprite_character(&s.cat_breed);
                         (
                             s.click_through_locked,
                             layout,
                             s.scale.clamp(0.20, 1.50),
                             use_2d,
+                            (s.cat_breed == "frieren").then_some(s.trackpad_enabled),
                         )
                     };
                     let effective_locked_l = locked_l && !input_hook::is_alt_pressed();
@@ -6293,6 +6330,7 @@ fn start_hit_test_loop(
                         left_offset_log,
                         right_offset_log,
                         is_2d_stage: is_2d_stage_l,
+                        frieren_trackpad,
                         picker_rects,
                     };
                     if last_linux_region_spec.as_ref() != Some(&spec) {
@@ -6351,14 +6389,24 @@ fn start_hit_test_loop(
             let rx = (cx - pet_x) as f64 / w;
             let ry = (cy - pet_y) as f64 / h;
             let inside = rx >= 0.0 && rx <= 1.0 && ry >= 0.0 && ry <= 1.0;
-            let (locked, always_on_top, yield_on_fullscreen, layout_str, cur_scale, is_2d_stage) = {
+            let (
+                locked,
+                always_on_top,
+                yield_on_fullscreen,
+                layout_str,
+                cur_scale,
+                is_2d_stage,
+                frieren_trackpad,
+            ) = {
                 let s = settings.lock().unwrap();
                 let layout = match s.keyboard_layout.as_str() {
                     "108" => "108",
                     "98" => "98",
+                    "macbook" => "macbook",
                     _ => "65",
                 };
-                let use_2d = is_win7_ulw || s.render_mode == "2d" || s.cat_breed == "dafeiyu";
+                let use_2d =
+                    is_win7_ulw || s.render_mode == "2d" || is_sprite_character(&s.cat_breed);
                 (
                     s.click_through_locked,
                     s.always_on_top,
@@ -6366,6 +6414,7 @@ fn start_hit_test_loop(
                     layout,
                     s.scale.clamp(0.20, 1.50),
                     use_2d,
+                    (s.cat_breed == "frieren").then_some(s.trackpad_enabled),
                 )
             };
             #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
@@ -6658,7 +6707,11 @@ fn start_hit_test_loop(
                     (false, false)
                 }
             } else if inside_pet {
-                is_over_interactive_silhouette(pet_rx, pet_ry, layout_str, &cur_peek)
+                if let Some(trackpad) = frieren_trackpad {
+                    is_over_frieren_silhouette(pet_rx, pet_ry, layout_str, trackpad)
+                } else {
+                    is_over_interactive_silhouette(pet_rx, pet_ry, layout_str, &cur_peek)
+                }
             } else {
                 (false, false)
             };
