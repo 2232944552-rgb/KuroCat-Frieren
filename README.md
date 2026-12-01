@@ -1,3 +1,9 @@
+## 芙莉莲桌宠 · Windows x64
+
+这是基于 KuroCat 5.1.7 的芙莉莲角色版。安装后，在 KuroCat 的角色列表里选择「芙莉莲」。她会用两只手敲定制键盘，摸头时微笑，静置约 14 秒后拿出魔法书，敲键就会收书。
+
+[下载 Windows 安装包](https://github.com/2232944552-rgb/KuroCat-Frieren/releases/latest/download/KuroCat-Frieren-Windows-x64-setup.exe) · [查看高清演示](https://github.com/2232944552-rgb/KuroCat-Frieren/releases/latest/download/frieren-showcase-hd.mp4)
+
 <div align="center">
   <img src="website/public/assets/kurocat-icon.png" alt="KuroCat" width="84" height="84" />
   <h1>KuroCat — 开源 3D 桌面打字小黑猫 &amp; AI 伴侣</h1>
