@@ -170,17 +170,22 @@ def resolve_closure(
         meta = pkgs[name]
         selected.append(meta)
 
-        deps = meta.get("Depends", "")
-        for group in deps.split(","):
-            group = group.strip()
-            if not group:
-                continue
-            alts = [alt.strip().split()[0].split(":")[0] for alt in group.split("|") if alt.strip()]
-            for alt in alts:
-                target = alt if alt in pkgs else provides.get(alt)
-                if target and target not in seen and want_pkg(target):
-                    queue.append(target)
-                    break
+        dep_fields = [meta.get("Pre-Depends", ""), meta.get("Depends", "")]
+        for deps in dep_fields:
+            for group in deps.split(","):
+                group = group.strip()
+                if not group:
+                    continue
+                alts = [
+                    alt.strip().split()[0].split(":")[0]
+                    for alt in group.split("|")
+                    if alt.strip()
+                ]
+                for alt in alts:
+                    target = alt if alt in pkgs else provides.get(alt)
+                    if target and target not in seen and want_pkg(target):
+                        queue.append(target)
+                        break
 
     return selected
 
@@ -282,7 +287,7 @@ def main() -> int:
     cache_dir = Path(args.cache_dir).resolve()
     deb_dir = cache_dir / "debs"
     index_gz = cache_dir / "Packages.gz"
-    marker = sysroot / ".kurocat-loongarch64-abi1-sysroot-v2"
+    marker = sysroot / ".kurocat-loongarch64-abi1-sysroot-v3"
 
     if marker.is_file() and not args.dry_run:
         print(f"==> Reusing cached LoongArch64 ABI 1.0 sysroot at {sysroot}")
