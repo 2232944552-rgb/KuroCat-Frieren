@@ -34,7 +34,7 @@
     <a href="https://kurocat.org/ru/download/"><strong>📥 Скачать</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/ru/vs/bongo-cat/"><strong>⚡ vs Bongo Cat</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/ru/obs/"><strong>🎥 OBS</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/ru/mcp/"><strong>🤖 ИИ / MCP</strong></a> &nbsp;·&nbsp;
+    <a href="https://kurocat.org/ru/mcp/"><strong>✦ ИИ / MCP</strong></a> &nbsp;·&nbsp;
     <a href="https://github.com/qianyiai/homebrew-tap"><strong>🍺 Homebrew</strong></a>
   </p>
 </div>
@@ -80,7 +80,7 @@
 
 <a id="mcp"></a>
 
-## 🤖 AI-Компаньон для Кода и Свой Питомец в Один Промпт &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
+## <img src="../icon-ai-companion.svg" width="24" height="24" align="absmiddle" alt="" /> AI-Компаньон для Кода и Свой Питомец в Один Промпт &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
 ### 📡 Живой Прогресс Задач Агента прямо на Рабочем Столе (Нативные Hooks без Траты Токенов)
 
@@ -159,7 +159,7 @@
 </table>
 
 - **✨ Двойной движок 3D / 2D**: Батчинг на GPU, авто-энергосбережение 30 FPS в играх, плавный масштаб 20%–150%, 3D-ошейник с колокольчиком и автоматические игровые наушники.
-- **🤖 AI-компаньон для кода**: Реакции в реальном времени для **Claude Code, Codex, DeepSeek, Doubao, WorkBuddy, Cursor и Antigravity** (автопечать, Enter хвостом и уведомления о статусе).
+- **✦ AI-компаньон для кода**: Реакции в реальном времени для **Claude Code, Codex, DeepSeek, Doubao, WorkBuddy, Cursor и Antigravity** (автопечать, Enter хвостом и уведомления о статусе).
 - **🎨 7 встроенных скинов + MCP-студия**: 6 котов + **🐳 BigFish (девочка-кит)**, поглаживание по голове и живое мурлыканье.
 - **⌨️ Клавиатуры 65% / 108 клавиш и независимая мышь**: Мгновенная смена раскладки и ракурса, настраиваемые клавиши для хвоста, разные цвета ЛКМ/ПКМ/СКМ и 3D-пузыри клавиш.
 - **🙈 Системная защита паролей**: Автоматически определяет поля паролей в Win / Mac / Linux и блокирует передачу нажатий на уровне хука — кот закрывает глаза, а BigFish прикрывает глаза руками.
@@ -182,7 +182,7 @@
 | **🐉 KylinOS V10** | GTK3 + WebKitGTK (GLIBC 2.31) | 2.11&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**x64 .deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-amd64.deb) · [**ARM64 .deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-arm64.deb) |
 | **🖥️ Win7 x64** | Портативная x64 (с WebView2) | 179.9&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) · [**CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) |
 | **🖥️ Win7 x86** | Портативная x86 (с WebView2) | 160.0&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) · [**CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) |
-| **🤖 Android** | APK для Android | 6.23&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-android.apk) · [**CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-android.apk) |
+| **📱 Android** | APK для Android | 6.23&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-android.apk) · [**CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-android.apk) |
 
 **🍺 Установка в 1 строку на macOS через Homebrew** (рекомендуется — автоматически снимает карантин без `xattr`):
 
@@ -190,7 +190,7 @@
 brew install --cask qianyiai/tap/kurocat
 ```
 
-**🤖 Установка в 1 строку на Windows** (запрашивает `latest.json` и проверяет SHA-256):
+**⚡ Установка в 1 строку на Windows** (запрашивает `latest.json` и проверяет SHA-256):
 
 ```powershell
 irm https://kurocat.org/install.ps1 | iex

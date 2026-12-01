@@ -34,7 +34,7 @@
     <a href="https://kurocat.org/ja/download/"><strong>📥 ダウンロード</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/ja/vs/bongo-cat/"><strong>⚡ vs Bongo Cat</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/ja/obs/"><strong>🎥 OBS</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/ja/mcp/"><strong>🤖 AI / MCP</strong></a> &nbsp;·&nbsp;
+    <a href="https://kurocat.org/ja/mcp/"><strong>✦ AI / MCP</strong></a> &nbsp;·&nbsp;
     <a href="https://github.com/qianyiai/homebrew-tap"><strong>🍺 Homebrew</strong></a>
   </p>
 </div>
@@ -80,7 +80,7 @@
 
 <a id="mcp"></a>
 
-## 🤖 AI コーディング相棒 &amp; ワンプロンプト愛猫カスタム &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
+## <img src="../icon-ai-companion.svg" width="24" height="24" align="absmiddle" alt="" /> AI コーディング相棒 &amp; ワンプロンプト愛猫カスタム &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
 ### 📡 エージェント連携・タスク進捗をデスクトップにリアルタイム表示（トークン消費ゼロ）
 
@@ -159,7 +159,7 @@ JSON 設定不要、Windows / macOS / Linux 共通。KuroCat はローカル **S
 </table>
 
 - **✨ 3D フィギュア / 2D クラシック切替**：GPU バッチ描画とゲーム中の 30 FPS 自動省電力、20%–150% 無段階ズーム、3D 首輪＆ゲーミングヘッドセット対応。
-- **🤖 AI コーディング相棒連動**：**Claude Code / Codex / DeepSeek / Cursor / Antigravity** 等の状態をリアルタイム反映し、自動タイピングや完了通知を表示。
+- **✦ AI コーディング相棒連動**：**Claude Code / Codex / DeepSeek / Cursor / Antigravity** 等の状態をリアルタイム反映し、自動タイピングや完了通知を表示。
 - **🎨 内蔵 7 スキン ＋ MCP で無限カスタム**：猫 6 種＋**🐳 クジラ娘（大肥魚）**。頭なでなで＆ 24.5Hz ゴロゴロ音対応。
 - **⌨️ 65% / 108 キー双視点 ＋ 独立マウス**：フルサイズ切替・しっぽキー選択・左右中クリック独立発光・3D キーバブル表示。
 - **🙈 OS レベルのパスワード保護**：Win / Mac のパスワード欄を自動検知し、キー内容を転送せず猫が目を閉じ（クジラ娘は両手で目隠し）キーを遮蔽。
@@ -182,7 +182,7 @@ JSON 設定不要、Windows / macOS / Linux 共通。KuroCat はローカル **S
 | **🐉 KylinOS V10** | GTK3 + WebKitGTK (GLIBC 2.31) | 2.11&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**x64 .deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-amd64.deb) · [**ARM64 .deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-arm64.deb) |
 | **🖥️ Win7 x64** | x64 ポータブル (WebView2 同梱) | 179.9&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) · [**CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) |
 | **🖥️ Win7 x86** | x86 ポータブル (WebView2 同梱) | 160.0&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) · [**CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) |
-| **🤖 Android** | Android APK | 6.23&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-android.apk) · [**CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-android.apk) |
+| **📱 Android** | Android APK | 6.23&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-android.apk) · [**CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-android.apk) |
 
 **🍺 macOS Homebrew ワンライン導入**（推奨・隔離属性を自動解除するため手動 `xattr` 不要）：
 

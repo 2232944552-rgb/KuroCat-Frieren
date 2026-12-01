@@ -34,7 +34,7 @@
     <a href="https://kurocat.org/pt/download/"><strong>📥 Downloads</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/pt/vs/bongo-cat/"><strong>⚡ vs Bongo Cat</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/pt/obs/"><strong>🎥 OBS</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/pt/mcp/"><strong>🤖 IA / MCP</strong></a> &nbsp;·&nbsp;
+    <a href="https://kurocat.org/pt/mcp/"><strong>✦ IA / MCP</strong></a> &nbsp;·&nbsp;
     <a href="https://github.com/qianyiai/homebrew-tap"><strong>🍺 Homebrew</strong></a>
   </p>
 </div>
@@ -80,7 +80,7 @@
 
 <a id="mcp"></a>
 
-## 🤖 Companheiro de Código IA &amp; Seu Pet em Um Só Prompt &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
+## <img src="../icon-ai-companion.svg" width="24" height="24" align="absmiddle" alt="" /> Companheiro de Código IA &amp; Seu Pet em Um Só Prompt &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
 ### 📡 Progresso de Tarefas do Agente ao Vivo na Área de Trabalho (Hooks Nativos sem Tokens)
 
@@ -159,7 +159,7 @@ Olhe esta foto do meu pet e crie um pet de área de trabalho KuroCat personaliza
 </table>
 
 - **✨ Motor duplo 3D / 2D clássico**: Renderização em lote na GPU, economia automática de 30 FPS durante jogos, zoom suave de 20%–150%, coleira 3D e headset gamer automático.
-- **🤖 Companheiro de código com IA**: Reações em tempo real para **Claude Code, Codex, DeepSeek, Doubao, WorkBuddy, Cursor e Antigravity** (digitação automática, Enter com a cauda e alertas de status).
+- **✦ Companheiro de código com IA**: Reações em tempo real para **Claude Code, Codex, DeepSeek, Doubao, WorkBuddy, Cursor e Antigravity** (digitação automática, Enter com a cauda e alertas de status).
 - **🎨 7 skins integradas + Estúdio IA MCP**: 6 gatos artesanais + **🐳 BigFish (menina-baleia)** com carinho na cabeça e ronronar real.
 - **⌨️ Teclados 65% / 108 teclas e mouse independente**: Alternância instantânea de layout e perspectiva, teclas de cauda personalizáveis, cores próprias para cliques esq./dir./meio e bolhas 3D.
 - **🙈 Proteção de senhas no nível do SO**: Detecta campos de senha no Win / Mac / Linux e bloqueia o repasse no hook — o gato fecha os olhos e a BigFish cobre os olhos com as mãos.
@@ -182,7 +182,7 @@ Olhe esta foto do meu pet e crie um pet de área de trabalho KuroCat personaliza
 | **🐉 KylinOS V10** | GTK3 + WebKitGTK (GLIBC 2.31) | 2.11&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**x64 .deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-amd64.deb) · [**ARM64 .deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-arm64.deb) |
 | **🖥️ Win7 x64** | Portátil x64 (WebView2 incluso) | 179.9&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) · [**CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) |
 | **🖥️ Win7 x86** | Portátil x86 (WebView2 incluso) | 160.0&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) · [**CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) |
-| **🤖 Android** | APK Android | 6.23&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-android.apk) · [**CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-android.apk) |
+| **📱 Android** | APK Android | 6.23&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-android.apk) · [**CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-android.apk) |
 
 **🍺 Instalação em 1 linha no macOS via Homebrew** (recomendado — remove a quarentena automaticamente sem `xattr`):
 
@@ -190,7 +190,7 @@ Olhe esta foto do meu pet e crie um pet de área de trabalho KuroCat personaliza
 brew install --cask qianyiai/tap/kurocat
 ```
 
-**🤖 Instalação em 1 linha no Windows** (consulta `latest.json` ao vivo com verificação SHA-256 automática):
+**⚡ Instalação em 1 linha no Windows** (consulta `latest.json` ao vivo com verificação SHA-256 automática):
 
 ```powershell
 irm https://kurocat.org/install.ps1 | iex

@@ -34,7 +34,7 @@
     <a href="https://kurocat.org/zh-tw/download/"><strong>📥 下載校驗</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/zh-tw/vs/bongo-cat/"><strong>⚡ vs Bongo Cat</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/zh-tw/obs/"><strong>🎥 OBS 源</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/zh-tw/mcp/"><strong>🤖 AI / MCP</strong></a> &nbsp;·&nbsp;
+    <a href="https://kurocat.org/zh-tw/mcp/"><strong>✦ AI / MCP</strong></a> &nbsp;·&nbsp;
     <a href="https://github.com/qianyiai/homebrew-tap"><strong>🍺 Homebrew</strong></a>
   </p>
 </div>
@@ -80,7 +80,7 @@
 
 <a id="mcp"></a>
 
-## 🤖 AI 程式伴侶 &amp; 一鍵客製你家毛孩 &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
+## <img src="../icon-ai-companion.svg" width="24" height="24" align="absmiddle" alt="" /> AI 程式伴侶 &amp; 一鍵客製你家毛孩 &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
 ### 📡 連接 Agent，桌面即時顯示任務進度（零 Token 原生 Hooks）
 
@@ -174,7 +174,7 @@
 </table>
 
 - **✨ 3D 立體公仔 / 2D 經典雙引擎**：GPU 批次繪製與遊戲自動 30 FPS 省電模式，支援 20%–150% 無段縮放、3D 項圈鈴鐺與遊戲自動戴電競耳機。
-- **🤖 AI 程式開發伴侶連動**：支援 **Claude Code / Codex / DeepSeek / 豆包工作版 / WorkBuddy / Cursor / Antigravity**，寫程式自動代打、跑指令尾巴敲 Enter、待確認/報錯/完工即時互動。
+- **✦ AI 程式開發伴侶連動**：支援 **Claude Code / Codex / DeepSeek / 豆包工作版 / WorkBuddy / Cursor / Antigravity**，寫程式自動代打、跑指令尾巴敲 Enter、待確認/報錯/完工即時互動。
 - **🎨 7 款內建外觀 + MCP 無限捏貓**：經典小黑貓、布偶貓、大橘貓、三花貓、乳牛貓、暹羅貓 + **🐳 大肥魚（鯨魚娘）**，支援摸頭瞇眼與 24.5Hz 呼嚕聲。
 - **⌨️ 65% / 108 鍵雙視角 + 獨立鍵鼠**：一鍵切換全尺寸數字區與正反視角，支援自訂尾巴拍鍵，滑鼠左/右/中鍵獨立分色按壓與錯落 3D 按鍵氣泡。
 - **🙈 系統級輸入密碼防偷窺**：自動偵測 Win / Mac 密碼欄，底層鉤子直接攔截不外傳按鍵——貓咪閉眼、大肥魚雙手遮眼並遮蔽鍵帽。
@@ -197,7 +197,7 @@
 | **🐉 麒麟 V10 SP1** | GTK3 + WebKitGTK (GLIBC 2.31) | 2.11&nbsp;MB | [**☁️ 夸克**](https://pan.quark.cn/s/673684ea4103) · [**x64 .deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-amd64.deb) · [**ARM64 .deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-arm64.deb) |
 | **🖥️ Win7 x64** | 64 位元離線免安裝（含 WebView2） | 179.9&nbsp;MB | [**☁️ 夸克**](https://pan.quark.cn/s/673684ea4103) · [**高速 CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) |
 | **🖥️ Win7 x86** | 32 位元離線免安裝（含 WebView2） | 160.0&nbsp;MB | [**☁️ 夸克**](https://pan.quark.cn/s/673684ea4103) · [**高速 CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) |
-| **🤖 Android** | Android 客戶端 APK | 6.23&nbsp;MB | [**☁️ 夸克**](https://pan.quark.cn/s/673684ea4103) · [**高速 CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-android.apk) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-android.apk) |
+| **📱 Android** | Android 客戶端 APK | 6.23&nbsp;MB | [**☁️ 夸克**](https://pan.quark.cn/s/673684ea4103) · [**高速 CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-android.apk) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-android.apk) |
 
 **🍺 macOS Homebrew 一鍵安裝**（推薦，自動清除隔離屬性、免手動 `xattr`）：
 
@@ -205,7 +205,7 @@
 brew install --cask qianyiai/tap/kurocat
 ```
 
-**🤖 Windows / AI 助手一鍵安裝最新版**（即時拉取官方最新正式版 + 自動 SHA-256 校驗）：
+**⚡ Windows / AI 助手一鍵安裝最新版**（即時拉取官方最新正式版 + 自動 SHA-256 校驗）：
 
 ```powershell
 irm https://kurocat.org/install.ps1 | iex
