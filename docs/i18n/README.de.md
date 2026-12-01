@@ -34,7 +34,7 @@
     <a href="https://kurocat.org/de/download/"><strong>📥 Downloads</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/de/vs/bongo-cat/"><strong>⚡ vs Bongo Cat</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/de/obs/"><strong>🎥 OBS</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/de/mcp/"><strong>🤖 KI / MCP</strong></a> &nbsp;·&nbsp;
+    <a href="https://kurocat.org/de/mcp/"><strong>✦ KI / MCP</strong></a> &nbsp;·&nbsp;
     <a href="https://github.com/qianyiai/homebrew-tap"><strong>🍺 Homebrew</strong></a>
   </p>
 </div>
@@ -80,7 +80,7 @@
 
 <a id="mcp"></a>
 
-## 🤖 KI-Coding-Begleiter &amp; Dein Haustier mit Einem Prompt &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
+## <img src="../icon-ai-companion.svg" width="24" height="24" align="absmiddle" alt="" /> KI-Coding-Begleiter &amp; Dein Haustier mit Einem Prompt &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
 ### 📡 Live-Aufgabenfortschritt deiner KI-Agents auf dem Desktop (Zero-Token Native Hooks)
 
@@ -159,7 +159,7 @@ Schau dir dieses Foto meines Haustiers an, erstelle daraus ein individuelles Kur
 </table>
 
 - **✨ 3D-Figur / 2D-Klassik Dual-Engine**: GPU-Instancing, automatischer 30-FPS-Stromsparmodus in Spielen, stufenloser Zoom 20%–150%, 3D-Halsband mit Glöckchen &amp; automatisches Gaming-Headset.
-- **🤖 KI-Coding-Begleiter**: Echtzeit-Reaktionen für **Claude Code, Codex, DeepSeek, Doubao, WorkBuddy, Cursor &amp; Antigravity** (Auto-Tippen, Schweif-Enter &amp; Statusmeldungen).
+- **✦ KI-Coding-Begleiter**: Echtzeit-Reaktionen für **Claude Code, Codex, DeepSeek, Doubao, WorkBuddy, Cursor &amp; Antigravity** (Auto-Tippen, Schweif-Enter &amp; Statusmeldungen).
 - **🎨 7 integrierte Skins + MCP-KI-Studio**: 6 liebevolle Katzen + **🐳 BigFish (Wal-Mädchen)** mit Streichel-Reaktion und echtem Schnurren.
 - **⌨️ 65% / 108 Tasten &amp; unabhängige Maus**: Sofortiger Layout- und Perspektivwechsel, frei wählbare Schweif-Tasten, eigene Farben für Links-/Rechts-/Mittelklick und 3D-Tastenblasen.
 - **🙈 Passwort-Sichtschutz auf OS-Ebene**: Erkennt Passwortfelder unter Win / Mac / Linux, blockiert Tastenweiterleitung auf Hook-Ebene — die Katze schließt die Augen, BigFish hält sich die Augen zu.
@@ -182,7 +182,7 @@ Schau dir dieses Foto meines Haustiers an, erstelle daraus ein individuelles Kur
 | **🐉 KylinOS V10** | GTK3 + WebKitGTK (GLIBC 2.31) | 2.11&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**x64 .deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-amd64.deb) · [**ARM64 .deb**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-kylin-v10-arm64.deb) |
 | **🖥️ Win7 x64** | x64 Portabel (inkl. WebView2) | 179.9&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) · [**CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x64-portable.zip) |
 | **🖥️ Win7 x86** | x86 Portabel (inkl. WebView2) | 160.0&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) · [**CDN**](https://kurocat.org/releases/v5.1.5/KuroCat-v5.1.5-win7-x86-portable.zip) |
-| **🤖 Android** | Android APK | 6.23&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-android.apk) · [**CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-android.apk) |
+| **📱 Android** | Android APK | 6.23&nbsp;MB | [**☁️ Quark**](https://pan.quark.cn/s/673684ea4103) · [**GitHub**](https://github.com/qianyiai/KuroCat/releases/download/v5.1.8/KuroCat-v5.1.8-android.apk) · [**CDN**](https://kurocat.org/releases/v5.1.8/KuroCat-v5.1.8-android.apk) |
 
 **🍺 macOS Einzeiler via Homebrew** (empfohlen — entfernt Quarantäne automatisch ohne `xattr`):
 
@@ -190,7 +190,7 @@ Schau dir dieses Foto meines Haustiers an, erstelle daraus ein individuelles Kur
 brew install --cask qianyiai/tap/kurocat
 ```
 
-**🤖 Windows Einzeiler-Installation** (lädt live über `latest.json` mit automatischer SHA-256-Prüfung):
+**⚡ Windows Einzeiler-Installation** (lädt live über `latest.json` mit automatischer SHA-256-Prüfung):
 
 ```powershell
 irm https://kurocat.org/install.ps1 | iex
