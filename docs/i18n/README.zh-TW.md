@@ -191,41 +191,53 @@ irm https://kurocat.org/install.ps1 | iex
 
 <a id="mcp"></a>
 
-## 🤖 AI 伴侶與 MCP 捏貓
+## 🤖 AI 伴侶與 MCP 一鍵捏貓
 
 [![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
-KuroCat 單檔原生內建 **Stdio** 與 **本機 Streamable HTTP（`127.0.0.1:27420`）** 雙模式 MCP Server，無需安裝 Node.js 或 Python：
+**一張照片 + 一個指令，讓你家毛孩上桌打字** — 不用折騰 JSON 設定檔，也不分 Windows / macOS / Linux。KuroCat 單檔原生內建 **本機 Streamable HTTP（`127.0.0.1:27420`）** 與 **Stdio** 雙模式 MCP Server，開啟即預設啟動，無需安裝 Node.js 或 Python。
 
-1. 執行 KuroCat，右鍵小貓 → 開啟 **「開啟 MCP 擴充」** → 點擊 **「複製 MCP 設定」**（或點 **「發給 AI 自動設定」**）。
-2. 貼到 **Claude Desktop / Cursor / Antigravity / Windsurf / Cline** 後，直接發照片或用自然語言指揮 AI：
+| ① 開啟 KuroCat | ② 上傳你家毛孩照片 | ③ 貼上下方通用指令 |
+| :---: | :---: | :---: |
+| 自動開啟本機 MCP<br /><sub>無需裝環境 · 無需改路徑</sub> | 正臉或全身照<br /><sub>傳給支援 MCP 或終端機的桌面 AI</sub> | 自動識圖還原花色<br /><sub>生成後無需重啟直接上桌</sub> |
 
-> 💬 *「看這張我家三花貓的照片，用 KuroCat MCP 按牠的花色、耳型和斑點給我捏一隻專屬 3D 桌寵並切過去！」*  
-> 💬 *「把桌寵縮放到 85%，切換為 108 鍵面向觀眾視角，並關閉懸浮按鍵氣泡。」*
+**✨ 通用客製貓一鍵指令**（Win · macOS · Linux 通用，點擊右上角即可一鍵複製）：
+
+```text
+請看我傳給你的這張我家毛孩的照片，幫我把牠客製成一隻專屬 KuroCat 桌面寵物並立刻切換上桌：
+1. 本機 KuroCat 正在執行，已預設開啟跨平台本地 MCP 服務（http://127.0.0.1:27420/mcp，Win / Mac / Linux 通用）；若目前客戶端尚未接入 MCP，請直接向 POST http://127.0.0.1:27420/mcp 發送標準 JSON-RPC 2.0 請求呼叫工具（或先幫我設定後呼叫）。
+2. 先呼叫 get_cat_schema 取得最新外觀參數；再觀察照片裡的毛色底色、耳尖與鼻尖、瞳色（含異瞳）、虎斑/三花/斑塊位置及鍵盤高亮色。
+3. 呼叫 upsert_cat（設定 activate: true）儲存並自動切換上桌（無需重啟）；完成後告訴我名字、ID 與還原細節，方便我繼續微調！
+```
+
+> [!TIP]
+> **適用客戶端**：`Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` · `豆包工作版` 等支援 MCP 或本機終端機呼叫的桌面 AI 客戶端（純網頁版聊天視窗無法存取 `127.0.0.1`）。
+>
+> **🐾 捏完還想微調？** 直接繼續對 AI 說：*「把耳朵調粉一點」* / *「左眼改成琥珀色異瞳」* / *「鍵盤換成 108 鍵並關閉懸浮氣泡」*，同樣無需重啟直接生效；也支援透過右鍵選單 **「發給 AI 自動設定」** 連動程式開發狀態（思考 / 寫程式 / 執行指令 / 完工）。
 
 <details>
-<summary>📋 <b>展開查看 Stdio / HTTP 設定 JSON 與 10 項內建 MCP 工具清單</b></summary>
+<summary>📋 <b>展開查看開發者手動 MCP JSON（HTTP / Stdio）與 10 項內建工具清單</b></summary>
 
 <br />
 
-**方式 A：Stdio 模式（所有 MCP 客戶端通用）**
+**方式 A：本機 Streamable HTTP 模式（推薦 · 桌寵執行即自動開啟，Win / macOS / Linux 通用）**
+```json
+{
+  "mcpServers": {
+    "kurocat": {
+      "url": "http://127.0.0.1:27420/mcp"
+    }
+  }
+}
+```
+
+**方式 B：Stdio 模式（所有 MCP 客戶端通用）**
 ```json
 {
   "mcpServers": {
     "kurocat": {
       "command": "C:\\Users\\<你的使用者名稱>\\AppData\\Local\\KuroCat\\KuroCat.exe",
       "args": ["--mcp"]
-    }
-  }
-}
-```
-
-**方式 B：本機 Streamable HTTP 模式（桌寵執行時直連）**
-```json
-{
-  "mcpServers": {
-    "kurocat": {
-      "url": "http://127.0.0.1:27420/mcp"
     }
   }
 }

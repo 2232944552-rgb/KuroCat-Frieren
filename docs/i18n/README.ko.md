@@ -183,20 +183,32 @@ brew install --cask qianyiai/tap/kurocat
 
 <a id="mcp"></a>
 
-## 🤖 AI 동반자 &amp; MCP 커스텀 스튜디오
+## 🤖 AI 동반자 &amp; 원클릭 MCP 커스텀 스튜디오
 
 [![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
-단일 실행 파일에 **Stdio** 및 로컬 **Streamable HTTP (`127.0.0.1:27420`)** MCP 서버가 기본 내장되어 있습니다 (Node.js / Python 불필요):
+**사진 한 장 + 명령어 하나로 우리 집 반려동물을 데스크톱 위에** — JSON 설정 파일 없이 Windows / macOS / Linux 공통으로 동작합니다. KuroCat 단일 실행 파일은 로컬 **Streamable HTTP (`127.0.0.1:27420`)** 및 **Stdio** MCP 서버를 기본 내장하고 있어 실행 즉시 자동으로 열립니다 (Node.js / Python 불필요).
 
-1. KuroCat 실행 후 우클릭 → **MCP 확장 켜기** → **MCP 설정 복사**.
-2. **Claude Desktop / Cursor / Antigravity / Windsurf**에 붙여넣고 자연어로 요청하세요:
+| ① KuroCat 실행 | ② 반려동물 사진 업로드 | ③ 아래 공통 프롬프트 붙여넣기 |
+| :---: | :---: | :---: |
+| 로컬 MCP 자동 활성화<br /><sub>환경 설치 · 경로 수정 불필요</sub> | 정면 또는 전신 사진<br /><sub>MCP·터미널 지원 AI에 전송</sub> | 털색과 무늬를 자동 재현<br /><sub>재시작 없이 즉시 데스크톱 적용</sub> |
 
-> 💬 *"우리 집 삼색 고양이 사진이야. KuroCat MCP로 귀 모양과 무늬까지 맞춘 3D 데스크톱 펫을 만들어 바로 전환해 줘!"*  
-> 💬 *"크기를 85%로 조정하고 108키 시청자 시점으로 바꾼 뒤 키 버블을 꺼 줘."*
+**✨ 범용 커스텀 고양이 원클릭 프롬프트** (Win · macOS · Linux 공통 · 우측 상단 클릭으로 복사):
+
+```text
+내가 보낸 우리 집 반려동물 사진을 보고 나만의 KuroCat 데스크톱 펫으로 만든 뒤 바로 전환해 줘:
+1. 현재 PC에서 KuroCat이 실행 중이며 크로스 플랫폼 로컬 MCP 서버(http://127.0.0.1:27420/mcp, Win / Mac / Linux 공통)가 기본 활성화되어 있어. 아직 이 클라이언트에 MCP가 연결되어 있지 않다면 POST http://127.0.0.1:27420/mcp 로 표준 JSON-RPC 2.0 요청을 직접 보내 도구를 호출해 줘(또는 먼저 설정 후 호출).
+2. 먼저 get_cat_schema 를 호출해 최신 스킨 파라미터를 확인하고, 사진 속 기본 털색·귀 끝과 코·눈동자 색(오드아이 포함)·줄무늬/삼색/반점 위치와 어울리는 키보드 강조 색상을 분석해 줘.
+3. upsert_cat (activate: true 설정)을 호출해 저장하고 재시작 없이 바로 전환해 줘. 완료되면 이어서 미세 조정할 수 있게 이름·ID·재현 세부 내용을 알려 줘!
+```
+
+> [!TIP]
+> **지원 클라이언트**: `Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` 등 MCP 또는 로컬 터미널/HTTP 호출을 지원하는 데스크톱 AI 클라이언트 (일반 웹 브라우저 채팅창은 `127.0.0.1`에 접근할 수 없습니다).
+>
+> **🐾 만든 뒤 미세 조정하기**: *"귀 안쪽을 좀 더 핑크색으로 바꿔 줘"* / *"왼쪽 눈을 호박색 오드아이로 바꿔 줘"* / *"108키 시청자 시점으로 바꾸고 키 버블을 꺼 줘"*처럼 이어서 말하면 재시작 없이 즉시 반영됩니다. 우클릭 → **AI 자동 설정으로 보내기**로 코딩 에이전트 상태 연동도 가능합니다.
 
 <details>
-<summary>📋 <b>Stdio / HTTP 설정 JSON 및 내장 10개 MCP 도구 목록 보기</b></summary>
+<summary>📋 <b>개발자용 수동 MCP JSON (HTTP / Stdio) 및 내장 10개 MCP 도구 목록 보기</b></summary>
 
 <br />
 

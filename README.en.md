@@ -193,41 +193,53 @@ irm https://kurocat.org/install.ps1 | iex
 
 <a id="mcp"></a>
 
-## 🤖 AI Companion &amp; MCP Cat Studio
+## 🤖 AI Companion &amp; One-Prompt MCP Cat Studio
 
 [![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
-KuroCat ships a zero-dependency **Stdio** and local **Streamable HTTP (`127.0.0.1:27420`)** MCP Server inside the single binary:
+**One photo + one prompt to put your own pet on your desk** — no JSON editing, same prompt on Windows, macOS &amp; Linux. KuroCat ships a zero-dependency local **Streamable HTTP (`127.0.0.1:27420`)** &amp; **Stdio** MCP Server enabled out of the box (no Node.js or Python needed).
 
-1. Launch KuroCat, right-click the pet → enable **MCP Extension** → click **Copy MCP Config** (or **Send to AI Auto-Setup**).
-2. Paste into **Claude Desktop / Cursor / Antigravity / Windsurf / Cline** and prompt in natural language:
+| ① Open KuroCat | ② Upload Your Pet's Photo | ③ Paste the Universal Prompt |
+| :---: | :---: | :---: |
+| Local MCP auto-enabled<br /><sub>Zero runtime · Zero path edits</sub> | Front or full-body photo<br /><sub>Send to any local-capable AI client</sub> | Auto-sculpts fur &amp; markings<br /><sub>Switches live without restarting</sub> |
 
-> 💬 *"Look at this photo of my calico cat — use KuroCat MCP to sculpt a matching 3D desktop pet with its ear shape and spots, then switch to it!"*  
-> 💬 *"Scale KuroCat to 85%, switch to the 108-key viewer perspective, and hide floating key bubbles."*
+**✨ Universal One-Prompt Cat Customizer** (Win · macOS · Linux — click top-right to copy):
+
+```text
+Please look at this photo of my pet and sculpt a custom KuroCat desktop pet based on it, then switch to it immediately:
+1. KuroCat is already running on this machine with its local cross-platform MCP server enabled by default (http://127.0.0.1:27420/mcp, works on Win / Mac / Linux). If MCP is not yet configured in this client, send standard JSON-RPC 2.0 POST requests directly to http://127.0.0.1:27420/mcp (or configure it first).
+2. Call get_cat_schema first to inspect the latest skin parameters, then analyze the photo's base coat color, ear tips & nose, eye colors (including heterochromia), tabby/calico/spot placement, and a matching keyboard highlight color.
+3. Call upsert_cat with activate: true to save and switch live without restarting, then share the pet name, ID, and details so I can fine-tune it further!
+```
+
+> [!TIP]
+> **Works with**: `Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` and any desktop AI client with MCP or local HTTP/terminal access (browser-only web chats cannot reach `127.0.0.1`).
+>
+> **🐾 Want to tweak it?** Just follow up with *"make the inner ears pinker"*, *"give the left eye amber heterochromia"*, or *"switch to the 108-key viewer perspective and hide key bubbles"* — hot-reloads immediately. You can also right-click KuroCat → **Send to AI Auto-Setup** to sync live coding agent states.
 
 <details>
-<summary>📋 <b>Show Stdio / HTTP JSON Config &amp; All 10 Built-in MCP Tools</b></summary>
+<summary>📋 <b>Show Developer MCP JSON (HTTP / Stdio) &amp; All 10 Built-in MCP Tools</b></summary>
 
 <br />
 
-**Option A: Stdio (universal MCP client support)**
+**Option A: Local Streamable HTTP (Recommended · enabled by default on Win / macOS / Linux)**
+```json
+{
+  "mcpServers": {
+    "kurocat": {
+      "url": "http://127.0.0.1:27420/mcp"
+    }
+  }
+}
+```
+
+**Option B: Stdio (universal MCP client support)**
 ```json
 {
   "mcpServers": {
     "kurocat": {
       "command": "C:\\Users\\<YOUR_USER>\\AppData\\Local\\KuroCat\\KuroCat.exe",
       "args": ["--mcp"]
-    }
-  }
-}
-```
-
-**Option B: Local Streamable HTTP (while KuroCat is running)**
-```json
-{
-  "mcpServers": {
-    "kurocat": {
-      "url": "http://127.0.0.1:27420/mcp"
     }
   }
 }

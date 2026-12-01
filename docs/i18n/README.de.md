@@ -189,20 +189,32 @@ irm https://kurocat.org/install.ps1 | iex
 
 <a id="mcp"></a>
 
-## 🤖 KI-Begleiter &amp; MCP-Katzenstudio
+## 🤖 KI-Begleiter &amp; One-Prompt MCP-Katzenstudio
 
 [![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
-KuroCat enthält einen abhängigkeitsfreien **Stdio**- und lokalen **Streamable-HTTP-MCP-Server (`127.0.0.1:27420`)** direkt in der einzelnen Binärdatei — ohne Node.js oder Python:
+**Ein Foto + ein Prompt — und dein eigenes Haustier tippt auf deinem Desktop** — ohne JSON-Konfiguration, identisch unter Windows, macOS &amp; Linux. KuroCat startet seinen lokalen **Streamable-HTTP-MCP-Server (`127.0.0.1:27420`)** sowie **Stdio** automatisch beim Öffnen (ohne Node.js oder Python).
 
-1. KuroCat starten, Rechtsklick → **MCP-Erweiterung aktivieren** → **MCP-Konfiguration kopieren**.
-2. In **Claude Desktop / Cursor / Antigravity / Windsurf / Cline** einfügen und natürlich anweisen:
+| ① KuroCat öffnen | ② Foto deines Haustiers hochladen | ③ Universal-Prompt einfügen |
+| :---: | :---: | :---: |
+| Lokales MCP sofort aktiv<br /><sub>Kein Setup · Keine Pfade ändern</sub> | Porträt- oder Ganzkörperfoto<br /><sub>An deinen lokalen KI-Client senden</sub> | Erkennt Fellfarbe &amp; Muster<br /><sub>Sofort live ohne Neustart</sub> |
 
-> 💬 *„Schau dir das Foto meiner Glückskatze an — erstelle mit KuroCat MCP eine passende 3D-Desktop-Katze mit ihren Ohren und Flecken und wechsle direkt zu ihr!“*  
-> 💬 *„Skaliere KuroCat auf 85%, wechsle auf die 108-Tasten-Zuschauerperspektive und blende die Tastenblasen aus.“*
+**✨ Universeller One-Prompt-Katzen-Customizer** (Win · macOS · Linux — oben rechts kopieren):
+
+```text
+Schau dir dieses Foto meines Haustiers an, erstelle daraus ein individuelles KuroCat-Desktop-Haustier und wechsle sofort zu ihm:
+1. KuroCat läuft bereits auf diesem Gerät mit standardmäßig aktiviertem plattformübergreifendem lokalem MCP-Server (http://127.0.0.1:27420/mcp, für Win / Mac / Linux). Falls MCP in diesem Client noch nicht eingerichtet ist, sende Standard-JSON-RPC-2.0-POST-Anfragen direkt an http://127.0.0.1:27420/mcp (oder richte es zuerst ein).
+2. Rufe zuerst get_cat_schema auf, um die aktuellen Skin-Parameter zu laden; analysiere dann Grundfellfarbe, Ohrenspitzen & Nase, Augenfarben (inkl. Heterochromie), Tiger-/Glückskatzen-/Fleckenmuster sowie eine passende Tastatur-Akzentfarbe.
+3. Rufe upsert_cat mit activate: true auf, um das Haustier ohne Neustart zu speichern und live zu aktivieren, und nenne mir danach Name, ID und Details für weitere Feinanpassungen!
+```
+
+> [!TIP]
+> **Unterstützte Clients**: `Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` sowie jeder Desktop-KI-Client mit MCP oder lokalem HTTP-/Terminalzugriff (reine Browser-Webchats erreichen `127.0.0.1` nicht).
+>
+> **🐾 Noch feinjustieren?** Schreib einfach weiter: *„mach die Ohren etwas rosafarbener“*, *„gib dem linken Auge bernsteinfarbene Heterochromie“* oder *„wechsle auf die 108-Tasten-Zuschauerperspektive“* — wird sofort ohne Neustart übernommen.
 
 <details>
-<summary>📋 <b>Stdio / HTTP JSON-Konfiguration &amp; alle 10 integrierten MCP-Tools anzeigen</b></summary>
+<summary>📋 <b>Manuelle Entwickler-MCP-JSON (HTTP / Stdio) &amp; alle 10 integrierten MCP-Tools anzeigen</b></summary>
 
 <br />
 

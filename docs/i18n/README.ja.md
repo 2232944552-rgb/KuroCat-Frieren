@@ -183,20 +183,32 @@ brew install --cask qianyiai/tap/kurocat
 
 <a id="mcp"></a>
 
-## 🤖 AI 相棒 &amp; MCP カスタマイズ
+## 🤖 AI 相棒 &amp; ワンプロンプト MCP カスタマイズ
 
 [![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
-単体バイナリに **Stdio** とローカル **Streamable HTTP（`127.0.0.1:27420`）** の MCP サーバーを内蔵（Node.js / Python 不要）：
+**写真 1 枚 ＋ プロンプト 1 つで、うちの愛猫をデスクトップに** — JSON 設定不要、Windows / macOS / Linux 共通。KuroCat はローカル **Streamable HTTP（`127.0.0.1:27420`）** と **Stdio** の MCP サーバーを単体バイナリに内蔵し、起動するだけで自動的に有効になります（Node.js / Python 不要）。
 
-1. KuroCat を起動し、右クリック → **MCP 拡張を有効化** → **MCP 設定をコピー**。
-2. **Claude Desktop / Cursor / Antigravity / Windsurf** に貼り付けて自然言語で指示：
+| ① KuroCat を起動 | ② 愛猫の写真をアップロード | ③ 下の共通プロンプトを貼り付け |
+| :---: | :---: | :---: |
+| ローカル MCP が自動起動<br /><sub>環境構築・パス変更不要</sub> | 正面または全身写真<br /><sub>MCP・端末対応の AI に送信</sub> | 模様・毛色を自動で再現<br /><sub>再起動なしで即デスクトップ反映</sub> |
 
-> 💬 *「うちの三毛猫の写真を見て、KuroCat MCP で耳の形と模様を合わせた専用 3D ペットを作って切り替えて！」*  
-> 💬 *「サイズを 85% にして、108 キー視聴者視点に切り替え、キーバブルをオフにして。」*
+**✨ 共通カスタム猫ワンクリックプロンプト**（Win · macOS · Linux 共通・右上からコピー）：
+
+```text
+添付したうちの子（ペット）の写真を見て、専用の KuroCat デスクトップペットを作成し、すぐに切り替えてください：
+1. この PC で KuroCat が起動中で、クロスプラットフォームのローカル MCP サーバー（http://127.0.0.1:27420/mcp、Win / Mac / Linux 共通）がデフォルトで有効です。このクライアントに未接続の場合は、POST http://127.0.0.1:27420/mcp へ標準 JSON-RPC 2.0 リクエストを直接送信してツールを呼び出してください（または先に設定してから呼び出してください）。
+2. まず get_cat_schema で最新のスキン仕様を取得し、写真の毛色のベース・耳先と鼻先・瞳の色（オッドアイ含む）・しま模様／三毛／斑点の位置・似合うキーボード発光色を観察してください。
+3. upsert_cat（activate: true を指定）を呼び出して保存＆即座に切り替え（再起動不要）、後から微調整できるよう名前・ID・再現ポイントを教えてください！
+```
+
+> [!TIP]
+> **対応クライアント**：`Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` など MCP またはローカル端末／HTTP リクエストに対応したデスクトップ AI（ブラウザ専用の Web チャットからは `127.0.0.1` にアクセスできません）。
+>
+> **🐾 作成後の微調整も自然言語で**：*「耳の中をもう少しピンクに」* / *「左目をアンバーのオッドアイに」* / *「108 キー視聴者視点に切り替えて」* と言えば再起動なしで即反映されます。右クリック → **AI へ自動設定を送信** でコーディング状態連動も設定可能です。
 
 <details>
-<summary>📋 <b>Stdio / HTTP 設定 JSON と内蔵 10 MCP ツール一覧を開く</b></summary>
+<summary>📋 <b>開発者向け手動 MCP JSON（HTTP / Stdio）と内蔵 10 MCP ツール一覧を開く</b></summary>
 
 <br />
 

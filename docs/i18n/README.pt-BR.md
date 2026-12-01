@@ -189,20 +189,32 @@ irm https://kurocat.org/install.ps1 | iex
 
 <a id="mcp"></a>
 
-## 🤖 Companheiro IA &amp; Estúdio de Gatos MCP
+## 🤖 Companheiro IA &amp; Estúdio de Gatos MCP em Um Só Prompt
 
 [![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
-O KuroCat já traz no executável único um servidor MCP **Stdio** e **Streamable HTTP local (`127.0.0.1:27420`)** sem precisar de Node.js ou Python:
+**Uma foto + um prompt para colocar o seu pet na área de trabalho** — sem editar JSON, o mesmo prompt no Windows, macOS e Linux. O KuroCat traz um servidor MCP **Streamable HTTP local (`127.0.0.1:27420`)** e **Stdio** ativado por padrão ao abrir (sem Node.js ou Python).
 
-1. Abra o KuroCat, botão direito → ative **Extensão MCP** → clique em **Copiar configuração MCP**.
-2. Cole no **Claude Desktop / Cursor / Antigravity / Windsurf / Cline** e peça em linguagem natural:
+| ① Abra o KuroCat | ② Envie a foto do seu pet | ③ Cole o prompt universal |
+| :---: | :---: | :---: |
+| MCP local ativado por padrão<br /><sub>Sem dependências · Sem ajustar caminhos</sub> | Foto de rosto ou corpo inteiro<br /><sub>Envie ao seu cliente de IA local</sub> | Recria pelagem e manchas<br /><sub>Aplica ao vivo sem reiniciar</sub> |
 
-> 💬 *"Olha essa foto do meu gato tricolor: usa o KuroCat MCP para esculpir um pet 3D com as orelhas e manchas dele e troca para ele agora!"*  
-> 💬 *"Deixa o KuroCat em 85%, muda para o teclado 108 teclas visão do espectador e oculta as bolhas de teclas."*
+**✨ Prompt universal para personalizar seu gato** (Win · macOS · Linux — clique no canto superior direito para copiar):
+
+```text
+Olhe esta foto do meu pet e crie um pet de área de trabalho KuroCat personalizado inspirado nele, alternando para ele imediatamente:
+1. O KuroCat já está rodando nesta máquina com o servidor MCP local multiplataforma ativado por padrão (http://127.0.0.1:27420/mcp, funciona em Win / Mac / Linux). Se o MCP ainda não estiver configurado neste cliente, envie requisições POST JSON-RPC 2.0 padrão diretamente para http://127.0.0.1:27420/mcp (ou configure primeiro).
+2. Chame get_cat_schema primeiro para obter os parâmetros de skin mais recentes; depois analise a cor base da pelagem, pontas das orelhas e focinho, cor dos olhos (incluindo heterocromia), listras/tricolor/manchas e uma cor de destaque do teclado combinando.
+3. Chame upsert_cat com activate: true para salvar e trocar ao vivo sem reiniciar; depois me informe nome, ID e detalhes para eu continuar ajustando!
+```
+
+> [!TIP]
+> **Compatível com**: `Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` e qualquer cliente de IA desktop com MCP ou acesso HTTP/terminal local (chats puramente no navegador não alcançam `127.0.0.1`).
+>
+> **🐾 Quer ajustar depois?** Basta continuar conversando: *"deixe as orelhas mais rosadas"*, *"coloque o olho esquerdo âmbar com heterocromia"* ou *"mude para o teclado de 108 teclas visão do espectador"* — atualiza na hora sem reiniciar.
 
 <details>
-<summary>📋 <b>Ver configuração JSON (Stdio / HTTP) e as 10 ferramentas MCP integradas</b></summary>
+<summary>📋 <b>Ver configuração JSON manual (HTTP / Stdio) e as 10 ferramentas MCP integradas</b></summary>
 
 <br />
 
