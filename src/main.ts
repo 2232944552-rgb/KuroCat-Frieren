@@ -927,7 +927,7 @@ function replaceCanvas3d(): HTMLCanvasElement {
   fresh.id = 'pet-canvas-3d';
   fresh.className = old.className;
   fresh.style.opacity = old.style.opacity;
-  fresh.classList.remove('pet-hover', 'pet-dragging');
+  fresh.classList.remove('pet-hover', 'pet-dragging', 'webgl-probe-init');
   old.replaceWith(fresh);
   canvas3d = fresh;
   canvas3dDirty = false;
@@ -1195,9 +1195,11 @@ function activateRenderEngine(): void {
         suppressTreatEndSync = false;
       }
       engine3d?.stop();
+      canvas3d.classList.remove('webgl-probe-init');
       canvas3d.classList.add('hidden');
       active3d = false;
     }
+    canvas3d.classList.remove('webgl-probe-init');
     canvas.classList.remove('hidden');
     if (engine) {
       syncEngine2DState();
@@ -1256,7 +1258,7 @@ function activateRenderEngine(): void {
         canvas.height = 1;
       }
       canvas.classList.add('hidden');
-      canvas3d.classList.remove('hidden');
+      canvas3d.classList.remove('hidden', 'webgl-probe-init');
       engine3d.resize();
       engine3d.start();
       active3d = true;
@@ -1281,6 +1283,21 @@ function activateRenderEngine(): void {
         if (canvas3dDirty) {
           replaceCanvas3d();
         }
+        // WebKitGTK with ON_DEMAND hardware acceleration can fail or lose WebGL context
+        // when getContext() is called on a `display: none` (0x0) canvas. Give #pet-canvas-3d
+        // a real non-zero invisible layout box during context acquisition.
+        const wasHidden = canvas3d.classList.contains('hidden');
+        if (wasHidden) {
+          canvas3d.classList.remove('hidden');
+          canvas3d.classList.add('webgl-probe-init');
+        }
+        const stage = canvas3d.parentElement;
+        const initW = Math.max(1, stage ? stage.clientWidth : canvas3d.clientWidth || window.innerWidth || 420);
+        const initH = Math.max(1, stage ? stage.clientHeight : canvas3d.clientHeight || window.innerHeight || 440);
+        if (canvas3d.width < 2 || canvas3d.height < 2) {
+          canvas3d.width = initW;
+          canvas3d.height = initH;
+        }
         const created = new KuroCatEngine3D(canvas3d, { embedded: false, stageHost });
         if (created.isContextLost()) {
           created.dispose();
@@ -1297,10 +1314,11 @@ function activateRenderEngine(): void {
         activateRenderEngine();
       })
       .catch((err) => {
-        console.warn('3D WebGL unavailable, falling back to 2D mode:', err);
+        console.warn('[KuroCat-3D] unavailable, falling back to 2D mode:', err);
         webgl3dUnavailable = true;
         active3d = false;
         replaceCanvas3d();
+        canvas3d.classList.remove('webgl-probe-init');
         canvas3d.classList.add('hidden');
         canvas.classList.remove('hidden');
         activateRenderEngine();

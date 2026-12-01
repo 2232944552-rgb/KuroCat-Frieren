@@ -453,6 +453,8 @@ jobs:
             libgtk-3-dev \
             libwebkit2gtk-4.0-dev \
             libappindicator3-1 \
+            libgl1-mesa-dri \
+            libegl1-mesa \
             xvfb \
             xauth \
             xz-utils
@@ -480,10 +482,10 @@ jobs:
           "$HOME/.cargo/bin/rustc" --version
           "$HOME/.cargo/bin/cargo" --version
 
-      - name: Build frontend dist/
+      - name: Build frontend dist/ (WebGL2 + WebGL1 Linux/Kylin bundle)
         run: |
           npm ci
-          npm run build
+          npm run build:linux
 
       - name: Run Kylin V10 Rust unit tests
         run: cargo test --manifest-path src-kylin/Cargo.toml
@@ -504,13 +506,32 @@ jobs:
           chmod +x scripts/build-kylin-v10-deb.sh
           bash scripts/build-kylin-v10-deb.sh "$TAG" "${{ matrix.arch }}"
 
-      - name: Headless Xvfb runtime smoke test
+      - name: Headless Xvfb runtime smoke test (live WebKitGTK-4.0 3D WebGL + software fallback)
         run: |
+          echo "=== [Smoke 1/2] Live WebGL 3D on WebKitGTK-4.0 (Mesa llvmpipe) ==="
+          rm -rf /tmp/kurocat-smoke-3d
+          mkdir -p /tmp/kurocat-smoke-3d
+          timeout 12 xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX" \
+            env XDG_CONFIG_HOME=/tmp/kurocat-smoke-3d LIBGL_ALWAYS_SOFTWARE=1 KUROCAT_DEVTOOLS=1 \
+            ./src-kylin/target/release/KuroCat > /tmp/kylin-smoke-3d.log 2>&1 || true
+          cat /tmp/kylin-smoke-3d.log
+          grep -q 'GTK3 + WebKitGTK-4.0 initialized' /tmp/kylin-smoke-3d.log
+          grep -q 'local bridge listening' /tmp/kylin-smoke-3d.log
+          grep -q '\[KuroCat-3D\] initialized:' /tmp/kylin-smoke-3d.log
+          if grep -q 'THREE.WebGLProgram: Shader Error' /tmp/kylin-smoke-3d.log; then
+            echo "ERROR: WebGL shader compilation error detected!" >&2
+            exit 1
+          fi
+
+          echo "=== [Smoke 2/2] Software-render 2D fallback ==="
+          rm -rf /tmp/kurocat-smoke-sw
+          mkdir -p /tmp/kurocat-smoke-sw
           timeout 8 xvfb-run -a -s "-screen 0 1280x720x24" \
-            env KUROCAT_SOFTWARE_RENDER=1 ./src-kylin/target/release/KuroCat > /tmp/kylin-smoke.log 2>&1 || true
-          cat /tmp/kylin-smoke.log
-          grep -q 'GTK3 + WebKitGTK-4.0 initialized' /tmp/kylin-smoke.log
-          grep -q 'local bridge listening' /tmp/kylin-smoke.log
+            env XDG_CONFIG_HOME=/tmp/kurocat-smoke-sw KUROCAT_SOFTWARE_RENDER=1 \
+            ./src-kylin/target/release/KuroCat > /tmp/kylin-smoke-sw.log 2>&1 || true
+          cat /tmp/kylin-smoke-sw.log
+          grep -q 'GTK3 + WebKitGTK-4.0 initialized' /tmp/kylin-smoke-sw.log
+          grep -q 'local bridge listening' /tmp/kylin-smoke-sw.log
 
       - name: Upload Kylin V10 artifacts
         uses: actions/upload-artifact@v4
