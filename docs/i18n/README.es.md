@@ -24,8 +24,6 @@
     <a href="https://github.com/qianyiai/KuroCat/releases/latest"><img src="https://img.shields.io/github/v/release/qianyiai/KuroCat?style=flat-square&color=38bdf8" alt="Latest Release" /></a>
     <a href="https://github.com/qianyiai/KuroCat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/qianyiai/KuroCat?style=flat-square&color=22c55e" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/Platform-Win%20%C2%B7%20Mac%20%C2%B7%20Linux%20%C2%B7%20Android-818cf8?style=flat-square" alt="Cross Platform" />
-    <br />
-    <a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai%2FKuroCat | Trendshift" width="210" height="46" /></a>
   </p>
 
   <p>
@@ -40,12 +38,12 @@
 </div>
 
 > [!TIP]
-> **☁️ Espejo Oficial Quark Drive** (Win / Mac / Linux / Android): [**Abrir「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103) (código `/~f3813cZv6O~:/`)
+> **☁️ Espejo Oficial Quark Drive**: [**Abrir「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103) (código `/~f3813cZv6O~:/`)
 
 > [!CAUTION]
-> **Sitio falso con malware `kurocat.net`** — ¡NO descargar! Oficial: [**kurocat.org**](https://kurocat.org/es/) · [GitHub](https://github.com/qianyiai/KuroCat) · [Homebrew](https://github.com/qianyiai/homebrew-tap) · [**Aviso de Seguridad**](https://kurocat.org/es/security/) · [`SECURITY.md`](../../SECURITY.md)
+> **¡Sitio falso con malware `kurocat.net`!** Oficial: [**kurocat.org**](https://kurocat.org/es/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**Seguridad**](https://kurocat.org/es/security/) · [`SECURITY.md`](../../SECURITY.md)
 
-## 🎬 Demos en Vivo
+## 🎬 Demos en Vivo &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 
 <table>
   <tr>
@@ -107,10 +105,7 @@ Mira esta foto de mi mascota y crea una mascota de escritorio KuroCat personaliz
 3. Llama a upsert_cat con activate: true para guardar y cambiar en vivo sin reiniciar; después dime el nombre, ID y detalles para seguir ajustándola.
 ```
 
-> [!TIP]
-> **Clientes compatibles**: `Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` y cualquier cliente de IA de escritorio con MCP o acceso HTTP/terminal local (los chats puramente web no pueden llegar a `127.0.0.1`).
->
-> **🐾 ¿Quieres afinar detalles?** Solo sigue escribiendo: *"pon las orejas más rosadas"*, *"haz el ojo izquierdo ámbar con heterocromía"* o *"cambia al teclado de 108 teclas vista espectador"* — se actualiza al instante sin reiniciar.
+🐾 <sub>**¿Quieres ajustarlo?** Sigue diciendo *"pon las orejas más rosadas"*, *"haz el ojo izquierdo ámbar"* o *"cambia a 108 teclas"* — recarga en vivo sin reiniciar (requiere cliente IA de escritorio; los chats web no alcanzan `127.0.0.1`).</sub>
 
 <details>
 <summary>📋 <b>Ver configuración JSON manual (HTTP / Stdio) y las 10 herramientas MCP integradas</b></summary>
@@ -145,26 +140,13 @@ Mira esta foto de mi mascota y crea una mascota de escritorio KuroCat personaliz
 
 ## ✨ Características Principales
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-108key.webp" alt="Teclado compacto 65% y completo 108 teclas con doble perspectiva" />
-      <br /><sub>Compacto 65% / Completo 108 teclas × Vista gato y vista espectador</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-mouse.webp" alt="Resaltado independiente de botones del ratón y actualización automática" />
-      <br /><sub>Resaltado independiente de clic izq./der. + Auto-actualizador</sub>
-    </td>
-  </tr>
-</table>
+<img src="../features-3d-showcase-en.webp" alt="KuroCat 3D Highlights" width="100%" />
 
-- **✨ Motor dual 3D / 2D clásico**: Renderizado por lotes en GPU, modo ahorro a 30 FPS automático en juegos, zoom fluido 20%–150%, collar 3D y auriculares gaming automáticos.
-- **✦ Compañero de programación con IA**: Reacciones en vivo para **Claude Code, Codex, DeepSeek, Doubao, WorkBuddy, Cursor y Antigravity** (tecleo automático, Enter con la cola y alertas de estado).
-- **🎨 7 skins integrados + Estudio IA MCP**: 6 gatos hechos a mano + **🐳 BigFish (chica ballena)**, caricias en la cabeza y ronroneo real.
-- **⌨️ Teclados 65% / 108 teclas y ratón independiente**: Cambio instantáneo de distribución y perspectiva, teclas de cola personalizables, colores propios para clic izq./der./central y burbujas 3D.
-- **🙈 Protección de contraseñas a nivel de SO**: Detecta campos de contraseña en Win / Mac / Linux y bloquea el reenvío en el hook: el gato cierra los ojos y BigFish se tapa los ojos con ambas manos.
-- **🎥 Overlay OBS Alpha y actualizaciones silenciosas**: Transparencia real sin croma, fijación multimonitor y actualizaciones automáticas verificadas con SHA-256.
-
+| | |
+| :--- | :--- |
+| **🎨 Motor Dual 3D / 2D Clásico**<br />6 gatos 3D + 🐳 BigFish con collar 3D, placa de pez personalizada, auriculares gaming y ronroneo de 24.5Hz. | **⌨️ Distribuciones 65% / 98 / 108 / Mac**<br />Cambio instantáneo de teclado, trackpad MacBook, gamepad y perspectiva con colores por clic. |
+| **🙈 Protección de Contraseñas a Nivel de SO**<br />Detecta campos de contraseña en Win / Mac / Linux / Android y cubre los ojos sin reenviar teclas. | **🎥 Overlay OBS Alpha y Ventana Live**<br />Fuente transparente `27421/obs` integrada sin croma más modo solo OBS. |
+| **🎮 Cero Tirones en Juegos 3A y CAD**<br />Raw Input pasivo para ratones de alto polling, ahorro automático 30 FPS y pausa segura anti-cheat. | **🪶 Ultraligero, Open Source y Actualizable**<br />Rust + Tauri v2 (~3 MB, ~76 MB RAM), fijación multimonitor y actualizaciones SHA-256. |
 ---
 
 <a id="download"></a>

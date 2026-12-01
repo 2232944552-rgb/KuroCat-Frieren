@@ -24,8 +24,6 @@
     <a href="https://github.com/qianyiai/KuroCat/releases/latest"><img src="https://img.shields.io/github/v/release/qianyiai/KuroCat?style=flat-square&color=38bdf8" alt="Latest Release" /></a>
     <a href="https://github.com/qianyiai/KuroCat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/qianyiai/KuroCat?style=flat-square&color=22c55e" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/Platform-Win%20%C2%B7%20Mac%20%C2%B7%20Linux%20%C2%B7%20Android-818cf8?style=flat-square" alt="Cross Platform" />
-    <br />
-    <a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai%2FKuroCat | Trendshift" width="210" height="46" /></a>
   </p>
 
   <p>
@@ -40,12 +38,12 @@
 </div>
 
 > [!TIP]
-> **☁️ 公式 Quark 高速ミラー**（Win / Mac / Linux / Android 同梱）：[**「KuroCat 谦一_官方」を開く →**](https://pan.quark.cn/s/673684ea4103)（共有コード `/~f3813cZv6O~:/`）
+> **☁️ 公式 Quark 高速ミラー**：[**「KuroCat 谦一_官方」を開く →**](https://pan.quark.cn/s/673684ea4103)（共有コード `/~f3813cZv6O~:/`）
 
 > [!CAUTION]
-> **偽サイト `kurocat.net`（マルウェア危険）**：実行厳禁！公式：[**kurocat.org**](https://kurocat.org/ja/) · [GitHub](https://github.com/qianyiai/KuroCat) · [Homebrew](https://github.com/qianyiai/homebrew-tap) · [**偽サイト警告**](https://kurocat.org/ja/security/) · [`SECURITY.md`](../../SECURITY.md)
+> **偽サイト `kurocat.net` 厳禁！** 公式：[**kurocat.org**](https://kurocat.org/ja/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**偽サイト警告**](https://kurocat.org/ja/security/) · [`SECURITY.md`](../../SECURITY.md)
 
-## 🎬 実機デモ
+## 🎬 実機デモ &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 
 <table>
   <tr>
@@ -107,10 +105,7 @@ JSON 設定不要、Windows / macOS / Linux 共通。KuroCat はローカル **S
 3. upsert_cat（activate: true を指定）を呼び出して保存＆即座に切り替え（再起動不要）、後から微調整できるよう名前・ID・再現ポイントを教えてください！
 ```
 
-> [!TIP]
-> **対応クライアント**：`Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` など MCP またはローカル端末／HTTP リクエストに対応したデスクトップ AI（ブラウザ専用の Web チャットからは `127.0.0.1` にアクセスできません）。
->
-> **🐾 作成後の微調整も自然言語で**：*「耳の中をもう少しピンクに」* / *「左目をアンバーのオッドアイに」* / *「108 キー視聴者視点に切り替えて」* と言えば再起動なしで即反映されます。右クリック → **AI へ自動設定を送信** でコーディング状態連動も設定可能です。
+🐾 <sub>**微調整も自然言語で**：*「耳をもう少しピンクに」* / *「左目をアンバーのオッドアイに」* / *「108 キーに切替」* と言えば再起動なしで即反映（ブラウザ専用チャットは `127.0.0.1` に接続不可）。</sub>
 
 <details>
 <summary>📋 <b>開発者向け手動 MCP JSON（HTTP / Stdio）と内蔵 10 MCP ツール一覧を開く</b></summary>
@@ -145,26 +140,13 @@ JSON 設定不要、Windows / macOS / Linux 共通。KuroCat はローカル **S
 
 ## ✨ 主な特徴
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-108key.webp" alt="65% / 108 キー＆双方向視点" />
-      <br /><sub>65% コンパクト / 108 フルサイズ × 猫視点 / 視聴者視点</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-mouse.webp" alt="マウス左右クリック独立ハイライト＆自動更新" />
-      <br /><sub>マウス左／右クリック独立発光 ＋ アプリ内自動更新</sub>
-    </td>
-  </tr>
-</table>
+<img src="../features-3d-showcase-en.webp" alt="KuroCat 3D Highlights" width="100%" />
 
-- **✨ 3D フィギュア / 2D クラシック切替**：GPU バッチ描画とゲーム中の 30 FPS 自動省電力、20%–150% 無段階ズーム、3D 首輪＆ゲーミングヘッドセット対応。
-- **✦ AI コーディング相棒連動**：**Claude Code / Codex / DeepSeek / Cursor / Antigravity** 等の状態をリアルタイム反映し、自動タイピングや完了通知を表示。
-- **🎨 内蔵 7 スキン ＋ MCP で無限カスタム**：猫 6 種＋**🐳 クジラ娘（大肥魚）**。頭なでなで＆ 24.5Hz ゴロゴロ音対応。
-- **⌨️ 65% / 108 キー双視点 ＋ 独立マウス**：フルサイズ切替・しっぽキー選択・左右中クリック独立発光・3D キーバブル表示。
-- **🙈 OS レベルのパスワード保護**：Win / Mac のパスワード欄を自動検知し、キー内容を転送せず猫が目を閉じ（クジラ娘は両手で目隠し）キーを遮蔽。
-- **🎥 OBS 透過オーバーレイ＆自動更新**：クロマキー不要の透過配信、マルチディスプレイ固定、SHA-256 検証付きワンクリック更新。
-
+| | |
+| :--- | :--- |
+| **🎨 3D フィギュア / 2D クラシック切替**<br />もふもふ猫 6 種＋🐳 クジラ娘。3D 首輪・お魚ネームタグ・ゲーミングヘッドセット＆ 24.5Hz ゴロゴロ音対応。 | **⌨️ 65% / 98 / 108 / Mac 配列対応**<br />テンキー・MacBook トラックパッド・ゲームパッド＆前後視点をワンクリック切替。 |
+| **🙈 OS レベルのパスワード目隠し**<br />Win / Mac / Linux / Android のパスワード欄を検知し、キー転送を遮断して手で目隠し。 | **🎥 OBS 透過オーバーレイ＆配信ウィンドウ**<br />クロマキー不要の `27421/obs` Alpha 透過ソースと OBS 専用モードを内蔵。 |
+| **🎮 3A ゲーム・重負荷 CAD でゼロカクつき**<br />高ポーリングマウス向けパッシブ Raw Input、自動 30 FPS 省電力＆アンチチート一時停止対応。 | **🪶 超軽量オープンソース＆自動更新**<br />Rust + Tauri v2（約 3 MB・常駐 ~76 MB）、マルチディスプレイ固定＆ SHA-256 検証更新。 |
 ---
 
 <a id="download"></a>

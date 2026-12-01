@@ -24,8 +24,6 @@
     <a href="https://github.com/qianyiai/KuroCat/releases/latest"><img src="https://img.shields.io/github/v/release/qianyiai/KuroCat?style=flat-square&color=38bdf8" alt="Latest Release" /></a>
     <a href="https://github.com/qianyiai/KuroCat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/qianyiai/KuroCat?style=flat-square&color=22c55e" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/Platform-Win%20%C2%B7%20Mac%20%C2%B7%20Linux%20%C2%B7%20Android-818cf8?style=flat-square" alt="Cross Platform" />
-    <br />
-    <a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai%2FKuroCat | Trendshift" width="210" height="46" /></a>
   </p>
 
   <p>
@@ -40,12 +38,12 @@
 </div>
 
 > [!TIP]
-> **☁️ 공식 Quark 고속 미러** (Win / Mac / Linux / Android 통합): [**「KuroCat 谦一_官方」열기 →**](https://pan.quark.cn/s/673684ea4103) (공유 코드 `/~f3813cZv6O~:/`)
+> **☁️ 공식 Quark 고속 미러**: [**「KuroCat 谦一_官方」열기 →**](https://pan.quark.cn/s/673684ea4103) (코드 `/~f3813cZv6O~:/`)
 
 > [!CAUTION]
-> **가짜 악성 사이트 `kurocat.net` 주의!** 절대 실행 금지 · 공식: [**kurocat.org**](https://kurocat.org/ko/) · [GitHub](https://github.com/qianyiai/KuroCat) · [Homebrew](https://github.com/qianyiai/homebrew-tap) · [**보안 공지**](https://kurocat.org/ko/security/) · [`SECURITY.md`](../../SECURITY.md)
+> **가짜 악성 사이트 `kurocat.net` 주의!** 공식: [**kurocat.org**](https://kurocat.org/ko/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**보안 공지**](https://kurocat.org/ko/security/) · [`SECURITY.md`](../../SECURITY.md)
 
-## 🎬 실시간 데모
+## 🎬 실시간 데모 &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 
 <table>
   <tr>
@@ -107,10 +105,7 @@ JSON 설정 파일 없이 Windows / macOS / Linux 공통으로 동작합니다. 
 3. upsert_cat (activate: true 설정)을 호출해 저장하고 재시작 없이 바로 전환해 줘. 완료되면 이어서 미세 조정할 수 있게 이름·ID·재현 세부 내용을 알려 줘!
 ```
 
-> [!TIP]
-> **지원 클라이언트**: `Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` 등 MCP 또는 로컬 터미널/HTTP 호출을 지원하는 데스크톱 AI 클라이언트 (일반 웹 브라우저 채팅창은 `127.0.0.1`에 접근할 수 없습니다).
->
-> **🐾 만든 뒤 미세 조정하기**: *"귀 안쪽을 좀 더 핑크색으로 바꿔 줘"* / *"왼쪽 눈을 호박색 오드아이로 바꿔 줘"* / *"108키 시청자 시점으로 바꾸고 키 버블을 꺼 줘"*처럼 이어서 말하면 재시작 없이 즉시 반영됩니다. 우클릭 → **AI 자동 설정으로 보내기**로 코딩 에이전트 상태 연동도 가능합니다.
+🐾 <sub>**미세 조정도 자연어로**: *"귀를 더 핑크색으로"* / *"왼쪽 눈을 호박색 오드아이로"* / *"108키 배열로 변경"* — 재시작 없이 즉시 적용됩니다 (웹 전용 채팅은 `127.0.0.1` 접근 불가).</sub>
 
 <details>
 <summary>📋 <b>개발자용 수동 MCP JSON (HTTP / Stdio) 및 내장 10개 MCP 도구 목록 보기</b></summary>
@@ -143,28 +138,15 @@ JSON 설정 파일 없이 Windows / macOS / Linux 공통으로 동작합니다. 
 
 ---
 
-## ✨ 핵심 기능
+## ✨ 주요 기능
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-108key.webp" alt="65% / 108키 양방향 시점" />
-      <br /><sub>65% 컴팩트 / 108 풀사이즈 × 고양이 시점 / 시청자 시점</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-mouse.webp" alt="마우스 좌우 클릭 독립 강조 및 자동 업데이트" />
-      <br /><sub>마우스 좌 / 우 독립 하이라이트 + 앱 내 자동 업데이트</sub>
-    </td>
-  </tr>
-</table>
+<img src="../features-3d-showcase-en.webp" alt="KuroCat 3D Highlights" width="100%" />
 
-- **✨ 3D 피규어 / 2D 클래식 듀얼 엔진**: GPU 배칭 렌더링, 게임 시 30 FPS 자동 절전, 20%–150% 자유 크기 조절, 3D 목줄 및 게이밍 헤드셋 지원.
-- **✦ AI 코딩 동반자 연동**: **Claude Code, Codex, DeepSeek, Cursor, Antigravity** 등의 상태를 실시간 반영하여 자동 타이핑 및 완료 알림 제공.
-- **🎨 기본 스킨 7종 + MCP AI 커스텀**: 고양이 6종 + **🐳 고래소녀(BigFish)** 내장, 쓰다듬기 및 24.5Hz 골골송 지원.
-- **⌨️ 65% / 108키 양방향 시점 + 독립 마우스**: 풀사이즈 전환, 커스텀 꼬리 타건, 좌/우/휠 클릭 개별 색상 강조, 3D 키 버블 표시.
-- **🙈 OS 수준 비밀번호 보호**: Win / Mac 비밀번호 입력란을 자동 감지해 키 입력을 전달하지 않고 고양이가 눈을 감습니다(고래소녀는 양손으로 눈 가림).
-- **🎥 OBS 투명 오버레이 &amp; 자동 업데이트**: 크로마키 없는 Alpha 투명 방송 소스, 다중 모니터 고정, SHA-256 검증 원클릭 업데이트.
-
+| | |
+| :--- | :--- |
+| **🎨 3D 피규어 / 2D 클래식 듀얼 엔진**<br />복슬복슬 고양이 6종 + 🐳 고래소녀, 3D 목줄·생선 이름표·게이밍 헤드셋 및 24.5Hz 골골송 지원. | **⌨️ 65% / 98 / 108 / MacBook 배열**<br />풀사이즈·Mac 트랙패드·게임패드 및 시점 전환, 좌/우/휠 클릭 개별 색상 강조. |
+| **🙈 OS 수준 비밀번호 자동 보호**<br />Win / Mac / Linux / Android 비밀번호 입력란 감지 시 키 전송을 차단하고 두 손으로 눈을 가립니다. | **🎥 OBS Alpha 투명 소스 &amp; 방송 창**<br />크로마키 없는 `27421/obs` 투명 브라우저 소스 및 OBS 전용 모드 기본 내장. |
+| **🎮 3A 게임 &amp; 무거운 CAD 무지연 호환**<br />고폴링 마우스용 패시브 Raw Input, 30 FPS 자동 절전 및 안티치트 안전 일시정지 제공. | **🪶 초경량 오픈소스 · 무중단 업데이트**<br />Rust + Tauri v2 (~3 MB 설치, ~76 MB RAM), 다중 모니터 고정 및 SHA-256 자동 업데이트. |
 ---
 
 <a id="download"></a>

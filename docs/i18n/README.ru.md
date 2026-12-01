@@ -24,8 +24,6 @@
     <a href="https://github.com/qianyiai/KuroCat/releases/latest"><img src="https://img.shields.io/github/v/release/qianyiai/KuroCat?style=flat-square&color=38bdf8" alt="Latest Release" /></a>
     <a href="https://github.com/qianyiai/KuroCat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/qianyiai/KuroCat?style=flat-square&color=22c55e" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/Platform-Win%20%C2%B7%20Mac%20%C2%B7%20Linux%20%C2%B7%20Android-818cf8?style=flat-square" alt="Cross Platform" />
-    <br />
-    <a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai%2FKuroCat | Trendshift" width="210" height="46" /></a>
   </p>
 
   <p>
@@ -40,12 +38,12 @@
 </div>
 
 > [!TIP]
-> **☁️ Официальное зеркало Quark Drive** (Win / Mac / Linux / Android): [**Открыть「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103) (код `/~f3813cZv6O~:/`)
+> **☁️ Официальное зеркало Quark Drive**: [**Открыть「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103) (код `/~f3813cZv6O~:/`)
 
 > [!CAUTION]
-> **Поддельный сайт с вирусом `kurocat.net`** — НЕ скачивайте! Официально: [**kurocat.org**](https://kurocat.org/ru/) · [GitHub](https://github.com/qianyiai/KuroCat) · [Homebrew](https://github.com/qianyiai/homebrew-tap) · [**Безопасность**](https://kurocat.org/ru/security/) · [`SECURITY.md`](../../SECURITY.md)
+> **Фейк с вирусом `kurocat.net`!** Официально: [**kurocat.org**](https://kurocat.org/ru/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**Безопасность**](https://kurocat.org/ru/security/) · [`SECURITY.md`](../../SECURITY.md)
 
-## 🎬 Живые Демо
+## 🎬 Живые Демо &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 
 <table>
   <tr>
@@ -107,10 +105,7 @@
 3. Вызови upsert_cat с параметром activate: true, чтобы сохранить и применить питомца без перезапуска, а затем напиши мне его имя, ID и детали для дальнейшей подстройки!
 ```
 
-> [!TIP]
-> **Поддерживаемые клиенты**: `Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` и любые десктопные AI-клиенты с MCP или локальным терминалом/HTTP (обычные веб-чаты в браузере не имеют доступа к `127.0.0.1`).
->
-> **🐾 Хотите подправить детали?** Просто напишите дальше: *«сделай уши розовее»*, *«сделай левый глаз янтарным (гетерохромия)»* или *«переключи на 108 клавиш видом к зрителю»* — всё обновится мгновенно без перезапуска.
+🐾 <sub>**Хотите доработать?** Просто напишите *«сделай уши розовее»* / *«левый глаз янтарным»* / *«клавиатуру 108 клавиш»* — обновится без перезапуска (нужен десктопный AI-клиент; веб-чаты не видят `127.0.0.1`).</sub>
 
 <details>
 <summary>📋 <b>Показать ручной JSON-конфиг (HTTP / Stdio) и все 10 встроенных MCP-инструментов</b></summary>
@@ -145,26 +140,13 @@
 
 ## ✨ Главные Возможности
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-108key.webp" alt="Компактная 65% и полноразмерная 108-клавишная клавиатура" />
-      <br /><sub>Компактная 65% / Полная 108 клавиш × Вид кота и зрителя</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-mouse.webp" alt="Независимая подсветка ЛКМ/ПКМ и автообновление" />
-      <br /><sub>Независимая подсветка ЛКМ / ПКМ + Автообновление в приложении</sub>
-    </td>
-  </tr>
-</table>
+<img src="../features-3d-showcase-en.webp" alt="KuroCat 3D Highlights" width="100%" />
 
-- **✨ Двойной движок 3D / 2D**: Батчинг на GPU, авто-энергосбережение 30 FPS в играх, плавный масштаб 20%–150%, 3D-ошейник с колокольчиком и автоматические игровые наушники.
-- **✦ AI-компаньон для кода**: Реакции в реальном времени для **Claude Code, Codex, DeepSeek, Doubao, WorkBuddy, Cursor и Antigravity** (автопечать, Enter хвостом и уведомления о статусе).
-- **🎨 7 встроенных скинов + MCP-студия**: 6 котов + **🐳 BigFish (девочка-кит)**, поглаживание по голове и живое мурлыканье.
-- **⌨️ Клавиатуры 65% / 108 клавиш и независимая мышь**: Мгновенная смена раскладки и ракурса, настраиваемые клавиши для хвоста, разные цвета ЛКМ/ПКМ/СКМ и 3D-пузыри клавиш.
-- **🙈 Системная защита паролей**: Автоматически определяет поля паролей в Win / Mac / Linux и блокирует передачу нажатий на уровне хука — кот закрывает глаза, а BigFish прикрывает глаза руками.
-- **🎥 Прозрачный OBS и тихие обновления**: Нативный альфа-канал без хромакея, привязка к монитору и автообновления с проверкой SHA-256.
-
+| | |
+| :--- | :--- |
+| **🎨 Двойной движок 3D / 2D**<br />6 пушистых 3D-котов + 🐳 BigFish, 3D-ошейник с рыбкой-биркой, игровые наушники и мурлыканье 24.5Hz. | **⌨️ Раскладки 65% / 98 / 108 / MacBook**<br />Мгновенное переключение раскладок, трекпада Mac, геймпада и ракурсов с раздельной подсветкой мыши. |
+| **🙈 Системная защита паролей**<br />Определяет поля паролей в Win / Mac / Linux / Android и закрывает глаза лапками без передачи нажатий. | **🎥 Прозрачный OBS и окно Live**<br />Встроенный альфа-источник `27421/obs` без хромакея и режим «только для OBS». |
+| **🎮 Без лагов в 3A-играх и CAD**<br />Пассивный Raw Input для высокочастотных мышей, авто 30 FPS в играх и пауза для античитов. | **🪶 Сверхлёгкий Open Source · Автообновления**<br />Rust + Tauri v2 (~3 МБ, ~76 МБ ОЗУ), привязка к монитору и обновления с проверкой SHA-256. |
 ---
 
 <a id="download"></a>

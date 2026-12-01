@@ -24,8 +24,6 @@
     <a href="https://github.com/qianyiai/KuroCat/releases/latest"><img src="https://img.shields.io/github/v/release/qianyiai/KuroCat?style=flat-square&color=38bdf8" alt="Latest Release" /></a>
     <a href="https://github.com/qianyiai/KuroCat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/qianyiai/KuroCat?style=flat-square&color=22c55e" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/Platform-Win%20%C2%B7%20Mac%20%C2%B7%20Linux%20%C2%B7%20Android-818cf8?style=flat-square" alt="Cross Platform" />
-    <br />
-    <a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai%2FKuroCat | Trendshift" width="210" height="46" /></a>
   </p>
 
   <p>
@@ -40,12 +38,12 @@
 </div>
 
 > [!TIP]
-> **☁️ Offizieller Quark-Drive-Mirror** (Win / Mac / Linux / Android): [**「KuroCat 谦一_官方」öffnen →**](https://pan.quark.cn/s/673684ea4103) (Code `/~f3813cZv6O~:/`)
+> **☁️ Offizieller Quark-Drive-Mirror**: [**「KuroCat 谦一_官方」öffnen →**](https://pan.quark.cn/s/673684ea4103) (Code `/~f3813cZv6O~:/`)
 
 > [!CAUTION]
-> **Fake-Malware-Seite `kurocat.net`** — NICHT herunterladen! Offiziell: [**kurocat.org**](https://kurocat.org/de/) · [GitHub](https://github.com/qianyiai/KuroCat) · [Homebrew](https://github.com/qianyiai/homebrew-tap) · [**Sicherheitshinweis**](https://kurocat.org/de/security/) · [`SECURITY.md`](../../SECURITY.md)
+> **Fake-Malware-Seite `kurocat.net`!** Offiziell: [**kurocat.org**](https://kurocat.org/de/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**Sicherheit**](https://kurocat.org/de/security/) · [`SECURITY.md`](../../SECURITY.md)
 
-## 🎬 Live-Demos
+## 🎬 Live-Demos &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 
 <table>
   <tr>
@@ -107,10 +105,7 @@ Schau dir dieses Foto meines Haustiers an, erstelle daraus ein individuelles Kur
 3. Rufe upsert_cat mit activate: true auf, um das Haustier ohne Neustart zu speichern und live zu aktivieren, und nenne mir danach Name, ID und Details für weitere Feinanpassungen!
 ```
 
-> [!TIP]
-> **Unterstützte Clients**: `Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` sowie jeder Desktop-KI-Client mit MCP oder lokalem HTTP-/Terminalzugriff (reine Browser-Webchats erreichen `127.0.0.1` nicht).
->
-> **🐾 Noch feinjustieren?** Schreib einfach weiter: *„mach die Ohren etwas rosafarbener“*, *„gib dem linken Auge bernsteinfarbene Heterochromie“* oder *„wechsle auf die 108-Tasten-Zuschauerperspektive“* — wird sofort ohne Neustart übernommen.
+🐾 <sub>**Feintuning gewünscht?** Schreib einfach *„Ohren etwas rosafarbener“*, *„linkes Auge bernsteinfarben“* oder *„108-Tasten-Layout“* — sofort live ohne Neustart (Desktop-KI-Client nötig; Browser-Chats erreichen `127.0.0.1` nicht).</sub>
 
 <details>
 <summary>📋 <b>Manuelle Entwickler-MCP-JSON (HTTP / Stdio) &amp; alle 10 integrierten MCP-Tools anzeigen</b></summary>
@@ -145,26 +140,13 @@ Schau dir dieses Foto meines Haustiers an, erstelle daraus ein individuelles Kur
 
 ## ✨ Highlights
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-108key.webp" alt="65% Kompakt- und 108-Tasten-Vollformat in zwei Perspektiven" />
-      <br /><sub>65% Kompakt / 108 Tasten Vollformat × Katzen- &amp; Zuschauer-Perspektive</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-mouse.webp" alt="Unabhängige Links/Rechts-Maustasten-Highlights und Auto-Updater" />
-      <br /><sub>Unabhängige L/R-Maus-Highlights + In-App-Auto-Updater</sub>
-    </td>
-  </tr>
-</table>
+<img src="../features-3d-showcase-en.webp" alt="KuroCat 3D Highlights" width="100%" />
 
-- **✨ 3D-Figur / 2D-Klassik Dual-Engine**: GPU-Instancing, automatischer 30-FPS-Stromsparmodus in Spielen, stufenloser Zoom 20%–150%, 3D-Halsband mit Glöckchen &amp; automatisches Gaming-Headset.
-- **✦ KI-Coding-Begleiter**: Echtzeit-Reaktionen für **Claude Code, Codex, DeepSeek, Doubao, WorkBuddy, Cursor &amp; Antigravity** (Auto-Tippen, Schweif-Enter &amp; Statusmeldungen).
-- **🎨 7 integrierte Skins + MCP-KI-Studio**: 6 liebevolle Katzen + **🐳 BigFish (Wal-Mädchen)** mit Streichel-Reaktion und echtem Schnurren.
-- **⌨️ 65% / 108 Tasten &amp; unabhängige Maus**: Sofortiger Layout- und Perspektivwechsel, frei wählbare Schweif-Tasten, eigene Farben für Links-/Rechts-/Mittelklick und 3D-Tastenblasen.
-- **🙈 Passwort-Sichtschutz auf OS-Ebene**: Erkennt Passwortfelder unter Win / Mac / Linux, blockiert Tastenweiterleitung auf Hook-Ebene — die Katze schließt die Augen, BigFish hält sich die Augen zu.
-- **🎥 OBS-Alpha-Quelle &amp; stille Updates**: Native Transparenz ohne Chroma-Key, Multi-Monitor-Fixierung und SHA-256-geprüfte Auto-Updates.
-
+| | |
+| :--- | :--- |
+| **🎨 3D-Figur / 2D-Klassik Dual-Engine**<br />6 flauschige 3D-Katzen + 🐳 BigFish mit 3D-Halsband, Fisch-Namensmarke, Gaming-Headset &amp; 24.5Hz Schnurren. | **⌨️ 65% / 98 / 108 / MacBook Layouts**<br />Sofortiger Wechsel von Layout, Mac-Trackpad, Gamepad &amp; Perspektive mit getrennten Maus-Highlights. |
+| **🙈 Passwort-Sichtschutz auf OS-Ebene**<br />Erkennt Passwortfelder unter Win / Mac / Linux / Android und verdeckt die Augen ohne Tastenweiterleitung. | **🎥 Natives OBS-Alpha-Overlay &amp; Live-Fenster**<br />Integrierte `27421/obs` transparente Browser-Quelle (ohne Chroma-Key) plus Nur-OBS-Modus. |
+| **🎮 Ruckelfrei in 3A-Games &amp; CAD**<br />Passives Raw Input für High-Polling-Mäuse, 30-FPS-Stromsparmodus &amp; Anti-Cheat-Pause per Klick. | **🪶 Ultraleichtes Open Source · Stille Updates**<br />Rust + Tauri v2 (~3 MB Installer, ~76 MB RAM), Multi-Monitor-Fixierung &amp; SHA-256 Auto-Updates. |
 ---
 
 <a id="download"></a>

@@ -24,8 +24,6 @@
     <a href="https://github.com/qianyiai/KuroCat/releases/latest"><img src="https://img.shields.io/github/v/release/qianyiai/KuroCat?style=flat-square&color=38bdf8" alt="Latest Release" /></a>
     <a href="https://github.com/qianyiai/KuroCat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/qianyiai/KuroCat?style=flat-square&color=22c55e" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/Platform-Win%20%C2%B7%20Mac%20%C2%B7%20Linux%20%C2%B7%20Android-818cf8?style=flat-square" alt="Cross Platform" />
-    <br />
-    <a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai%2FKuroCat | Trendshift" width="210" height="46" /></a>
   </p>
 
   <p>
@@ -40,12 +38,12 @@
 </div>
 
 > [!TIP]
-> **☁️ Espelho Oficial Quark Drive** (Win / Mac / Linux / Android): [**Abrir「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103) (código `/~f3813cZv6O~:/`)
+> **☁️ Espelho Oficial Quark Drive**: [**Abrir「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103) (código `/~f3813cZv6O~:/`)
 
 > [!CAUTION]
-> **Site falso com malware `kurocat.net`** — NÃO baixe! Oficial: [**kurocat.org**](https://kurocat.org/pt/) · [GitHub](https://github.com/qianyiai/KuroCat) · [Homebrew](https://github.com/qianyiai/homebrew-tap) · [**Aviso de Segurança**](https://kurocat.org/pt/security/) · [`SECURITY.md`](../../SECURITY.md)
+> **Site falso com malware `kurocat.net`!** Oficial: [**kurocat.org**](https://kurocat.org/pt/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**Segurança**](https://kurocat.org/pt/security/) · [`SECURITY.md`](../../SECURITY.md)
 
-## 🎬 Demonstrações ao Vivo
+## 🎬 Demonstrações ao Vivo &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 
 <table>
   <tr>
@@ -107,10 +105,7 @@ Olhe esta foto do meu pet e crie um pet de área de trabalho KuroCat personaliza
 3. Chame upsert_cat com activate: true para salvar e trocar ao vivo sem reiniciar; depois me informe nome, ID e detalhes para eu continuar ajustando!
 ```
 
-> [!TIP]
-> **Compatível com**: `Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` e qualquer cliente de IA desktop com MCP ou acesso HTTP/terminal local (chats puramente no navegador não alcançam `127.0.0.1`).
->
-> **🐾 Quer ajustar depois?** Basta continuar conversando: *"deixe as orelhas mais rosadas"*, *"coloque o olho esquerdo âmbar com heterocromia"* ou *"mude para o teclado de 108 teclas visão do espectador"* — atualiza na hora sem reiniciar.
+🐾 <sub>**Quer ajustar depois?** Continue pedindo *"orelhas mais rosadas"*, *"olho esquerdo âmbar"* ou *"trocar para 108 teclas"* — atualiza na hora (requer cliente de IA desktop; chats web não acessam `127.0.0.1`).</sub>
 
 <details>
 <summary>📋 <b>Ver configuração JSON manual (HTTP / Stdio) e as 10 ferramentas MCP integradas</b></summary>
@@ -145,26 +140,13 @@ Olhe esta foto do meu pet e crie um pet de área de trabalho KuroCat personaliza
 
 ## ✨ Destaques
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-108key.webp" alt="Teclado compacto 65% e completo 108 teclas em dupla perspectiva" />
-      <br /><sub>Compacto 65% / Completo 108 teclas × Visão do gato e do espectador</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="../../website/public/assets/showcase-mouse.webp" alt="Destaque independente dos botões do mouse e atualização automática" />
-      <br /><sub>Destaque independente do clique esq./dir. + Auto-atualizador</sub>
-    </td>
-  </tr>
-</table>
+<img src="../features-3d-showcase-en.webp" alt="KuroCat 3D Highlights" width="100%" />
 
-- **✨ Motor duplo 3D / 2D clássico**: Renderização em lote na GPU, economia automática de 30 FPS durante jogos, zoom suave de 20%–150%, coleira 3D e headset gamer automático.
-- **✦ Companheiro de código com IA**: Reações em tempo real para **Claude Code, Codex, DeepSeek, Doubao, WorkBuddy, Cursor e Antigravity** (digitação automática, Enter com a cauda e alertas de status).
-- **🎨 7 skins integradas + Estúdio IA MCP**: 6 gatos artesanais + **🐳 BigFish (menina-baleia)** com carinho na cabeça e ronronar real.
-- **⌨️ Teclados 65% / 108 teclas e mouse independente**: Alternância instantânea de layout e perspectiva, teclas de cauda personalizáveis, cores próprias para cliques esq./dir./meio e bolhas 3D.
-- **🙈 Proteção de senhas no nível do SO**: Detecta campos de senha no Win / Mac / Linux e bloqueia o repasse no hook — o gato fecha os olhos e a BigFish cobre os olhos com as mãos.
-- **🎥 Overlay OBS Alpha e atualizações silenciosas**: Transparência real sem tela verde, fixação multimonitor e atualizações verificadas por SHA-256.
-
+| | |
+| :--- | :--- |
+| **🎨 Motor Duplo 3D / 2D Clássico**<br />6 gatos 3D + 🐳 BigFish com coleira 3D, plaquinha de peixe, headset gamer e ronronar de 24.5Hz. | **⌨️ Layouts 65% / 98 / 108 / MacBook**<br />Troca instantânea de teclado, trackpad Mac, controle e perspectiva com destaque independente do mouse. |
+| **🙈 Proteção de Senhas no Nível do SO**<br />Detecta campos de senha no Win / Mac / Linux / Android e cobre os olhos sem repassar teclas. | **🎥 Overlay OBS Alpha e Janela Live**<br />Fonte transparente `27421/obs` nativa sem tela verde e modo somente OBS. |
+| **🎮 Zero Travamentos em Jogos 3A e CAD**<br />Raw Input passivo para mouses de alto polling, economia 30 FPS automática e pausa segura anti-cheat. | **🪶 Ultraleve, Open Source e Atualizável**<br />Rust + Tauri v2 (~3 MB, ~76 MB RAM), fixação multimonitor e atualizações verificadas por SHA-256. |
 ---
 
 <a id="download"></a>

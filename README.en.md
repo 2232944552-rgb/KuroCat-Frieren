@@ -24,8 +24,6 @@
     <a href="https://github.com/qianyiai/KuroCat/releases/latest"><img src="https://img.shields.io/github/v/release/qianyiai/KuroCat?style=flat-square&color=38bdf8" alt="Latest Release" /></a>
     <a href="https://github.com/qianyiai/KuroCat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/qianyiai/KuroCat?style=flat-square&color=22c55e" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/Platform-Win%20%C2%B7%20Mac%20%C2%B7%20Linux%20%C2%B7%20Android-818cf8?style=flat-square" alt="Cross Platform" />
-    <br />
-    <a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai%2FKuroCat | Trendshift" width="210" height="46" /></a>
   </p>
 
   <p>
@@ -40,12 +38,12 @@
 </div>
 
 > [!TIP]
-> **☁️ Official Quark Drive Mirror** (Win / Mac / Linux / Android pack): [**Open「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103) (code `/~f3813cZv6O~:/`) — fast direct mirror in China!
+> **☁️ Quark Drive All-Platform Mirror**: [**Open「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103) (code `/~f3813cZv6O~:/`) — fast direct access in China!
 
 > [!CAUTION]
-> **Fake malware site `kurocat.net`** — do NOT download! Official channels only: [**kurocat.org**](https://kurocat.org/en/) · [GitHub](https://github.com/qianyiai/KuroCat) · [Homebrew](https://github.com/qianyiai/homebrew-tap) · [**Security Advisory**](https://kurocat.org/en/security/) · [`SECURITY.md`](./SECURITY.md)
+> **Beware fake malware site `kurocat.net`!** Official only: [**kurocat.org**](https://kurocat.org/en/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**Security**](https://kurocat.org/en/security/) · [`SECURITY.md`](./SECURITY.md)
 
-## 🎬 Live Demos
+## 🎬 Live Demos &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 
 <table>
   <tr>
@@ -107,10 +105,7 @@ Please look at this photo of my pet and sculpt a custom KuroCat desktop pet base
 3. Call upsert_cat with activate: true to save and switch live without restarting, then share the pet name, ID, and details so I can fine-tune it further!
 ```
 
-> [!TIP]
-> **Works with**: `Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` and any desktop AI client with MCP or local HTTP/terminal access (browser-only web chats cannot reach `127.0.0.1`).
->
-> **🐾 Want to tweak it?** Just follow up with *"make the inner ears pinker"*, *"give the left eye amber heterochromia"*, or *"switch to the 108-key viewer perspective and hide key bubbles"* — hot-reloads immediately. You can also right-click KuroCat → **Send to AI Auto-Setup** to sync live coding agent states.
+🐾 <sub>**Want to fine-tune it?** Follow up with *"make the ears pinker"*, *"give the left eye amber heterochromia"*, or *"switch to 108-key layout"* — hot-reloads live (requires a desktop AI client; browser-only chats cannot reach `127.0.0.1`).</sub>
 
 <details>
 <summary>📋 <b>Show Developer MCP JSON (HTTP / Stdio) &amp; All 10 Built-in MCP Tools</b></summary>
@@ -160,26 +155,13 @@ Custom skins are stored in `%APPDATA%\kuro-cat-pet\cats.json` (Windows) or `~/Li
 
 ## ✨ Highlights
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="website/public/assets/showcase-108key.webp" alt="65% Compact and 108-Key Full-Size Dual Perspective" />
-      <br /><sub>65% Compact / 108-Key Full-Size × Cat View &amp; Viewer View</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="website/public/assets/showcase-mouse.webp" alt="Independent L/R Mouse Highlights and Auto-Updater" />
-      <br /><sub>Independent L / R Mouse Highlights + In-App Auto-Updater</sub>
-    </td>
-  </tr>
-</table>
+<img src="docs/features-3d-showcase-en.webp" alt="KuroCat 3D Highlights: 108-key & gaming headset, 6 fluffy 3D breeds with fish tag & MacBook trackpad, OS-level password privacy guard" width="100%" />
 
-- **✨ 3D Figurine / 2D Classic Dual Engine**: GPU-instanced keycaps, automatic 30 FPS power-saving during games, 20%–150% smooth scaling, 3D collar bell &amp; auto-gaming headphones.
-- **✦ AI Coding Companion**: Real-time reactions for **Claude Code, Codex, DeepSeek, Doubao, WorkBuddy, Cursor &amp; Antigravity** — auto-typing, tail-Enter on commands, and status notifications.
-- **🎨 7 Built-in Skins + MCP AI Studio**: 6 hand-crafted cats + **🐳 BigFish (whale-girl)** with head-petting and synthesized 24.5Hz Web Audio purring.
-- **⌨️ 65% / 108-Key &amp; Independent Mouse**: Instant layout &amp; perspective flip, customizable tail-key patting, distinct Left/Right/Middle click colors, and floating 3D key bubbles.
-- **🙈 OS-Level Password Privacy Guard**: Automatically detects Windows &amp; macOS password fields, blocks keystroke forwarding at the hook level, and makes the cat close its eyes (BigFish covers both eyes).
-- **🎥 OBS Alpha Source &amp; Silent Upgrades**: Native transparent overlay, multi-monitor pinning, macOS fullscreen Space support, and SHA-256 verified auto-updates.
-
+| | |
+| :--- | :--- |
+| **🎨 3D Figurine / 2D Classic Dual Engine**<br />6 fluffy 3D cats + 🐳 BigFish with 3D collar bells, custom fish name tags, gaming headsets &amp; 24.5Hz purring. | **⌨️ 65% / 98 / 108 / MacBook Layouts**<br />Instant layout, perspective, glass trackpad &amp; gamepad switching with independent L/R/M mouse highlights. |
+| **🙈 OS-Level Password Privacy Guard**<br />Detects password fields on Win / Mac / Linux / Android at the hook level, covering eyes without forwarding keys. | **🎥 Native OBS Alpha Overlay &amp; Live Window**<br />Built-in `27421/obs` transparent browser source (no chroma key needed) plus a dedicated chroma-key capture window. |
+| **🎮 Zero-Stutter 3A Gaming &amp; Heavy CAD**<br />Passive Raw Input for high-polling mice, automatic 30 FPS game power-saving &amp; one-click Anti-Cheat Safe Mode. | **🪶 Ultra-Light Open Source · Silent Updates**<br />Built with Rust + Tauri v2 (~3 MB installer, ~76 MB RAM), multi-monitor pinning &amp; SHA-256 verified auto-updates. |
 ---
 
 <a id="download"></a>

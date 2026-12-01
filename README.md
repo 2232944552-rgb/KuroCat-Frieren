@@ -24,8 +24,6 @@
     <a href="https://github.com/qianyiai/KuroCat/releases/latest"><img src="https://img.shields.io/github/v/release/qianyiai/KuroCat?style=flat-square&color=38bdf8" alt="Latest Release" /></a>
     <a href="https://github.com/qianyiai/KuroCat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/qianyiai/KuroCat?style=flat-square&color=22c55e" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/Platform-Win%20%C2%B7%20Mac%20%C2%B7%20Linux%20%C2%B7%20Android-818cf8?style=flat-square" alt="Cross Platform" />
-    <br />
-    <a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai%2FKuroCat | Trendshift" width="210" height="46" /></a>
   </p>
 
   <p>
@@ -40,12 +38,12 @@
 </div>
 
 > [!TIP]
-> **☁️ 夸克网盘高速分流**（Win / Mac / Linux / Android 全打包）：[**打开「KuroCat 谦一_官方」获取 →**](https://pan.quark.cn/s/673684ea4103)（口令 `/~f3813cZv6O~:/`），点开即可免费支持开源维护！
+> **☁️ 夸克网盘全平台分流**：[**打开「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103)（口令 `/~f3813cZv6O~:/`），点开即免费支持开源！
 
 > [!CAUTION]
-> **谨防假冒木马站 `kurocat.net`！** 切勿下载或运行 · 唯一官方：[**kurocat.org**](https://kurocat.org/) · [GitHub](https://github.com/qianyiai/KuroCat) · [Homebrew](https://github.com/qianyiai/homebrew-tap) · [**防伪安全公告**](https://kurocat.org/security/) · [`SECURITY.md`](./SECURITY.md)
+> **谨防假冒木马站 `kurocat.net`！** 唯一官方：[**kurocat.org**](https://kurocat.org/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**安全公告**](https://kurocat.org/security/) · [`SECURITY.md`](./SECURITY.md)
 
-## 🎬 实机演示
+## 🎬 实机演示 &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 
 <table>
   <tr>
@@ -107,10 +105,7 @@
 3. 调用 upsert_cat（设置 activate: true）保存并自动切换上桌（无需重启）；完成后告诉我名字、ID 与还原细节，方便我继续微调！
 ```
 
-> [!TIP]
-> **适用客户端**：`Claude Code` · `Cursor` · `Codex` · `Antigravity` · `Windsurf` · `WorkBuddy` · `豆包工作版` 等支持 MCP 或本机终端调用的桌面 AI 客户端（纯网页版聊天窗无法访问 `127.0.0.1`）。
->
-> **🐾 捏完还想微调？** 直接继续对 AI 说：*「把耳朵调粉一点」* / *「左眼改成琥珀色异瞳」* / *「键盘换成 108 键并关闭悬浮气泡」*，同样无需重启直接生效；也支持通过右键菜单 **「发给 AI 自动配置」** 联动编程状态（思考 / 写代码 / 跑命令 / 完工）。
+🐾 <sub>**捏完还想微调？** 直接继续对 AI 说 *「把耳朵调粉一点」* / *「左眼改成琥珀色异瞳」* / *「键盘换成 108 键」*，无需重启直接生效（纯网页聊天窗无法访问本机 `127.0.0.1`，请使用桌面 AI 客户端）。</sub>
 
 <details>
 <summary>📋 <b>展开查看开发者手动 MCP JSON（HTTP / Stdio）与 10 项内置工具清单</b></summary>
@@ -160,26 +155,13 @@
 
 ## ✨ 核心特性
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="website/public/assets/showcase-108key.webp" alt="65% 紧凑 / 108 键全尺寸双视角" />
-      <br /><sub>65% 紧凑 / 108 键全尺寸 × 面向猫咪 / 面向观众双视角</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="website/public/assets/showcase-mouse.webp" alt="鼠标左右键独立高亮 + 自动更新提醒" />
-      <br /><sub>鼠标左 / 右键独立双色高亮 + App 内静默更新</sub>
-    </td>
-  </tr>
-</table>
+<img src="docs/features-3d-showcase.webp" alt="KuroCat 3D 核心特性：108 键与电竞耳机、多品种毛绒 3D 与小鱼猫牌、输密码系统级自动防偷窥" width="100%" />
 
-- **✨ 3D 立体手办 / 2D 经典双引擎**：GPU 合批渲染与游戏自动 30 FPS 省电模式，支持 20%–150% 无级缩放、3D 项圈铃铛与游戏自动戴电竞耳机。
-- **✦ AI 编程伴侣联动**：支持 **Claude Code / Codex / DeepSeek / 豆包工作版 / WorkBuddy / Cursor / Antigravity**，写代码自动代打、跑命令尾巴敲回车、待确认/报错/完工实时互动。
-- **🎨 7 款内置皮肤 + MCP 无限捏猫**：经典小黑猫、布偶猫、大橘猫、三花猫、奶牛猫、暹罗猫 + **🐳 大肥鱼（鲸鱼娘）**，支持摸头眯眼与 24.5Hz 呼噜声。
-- **⌨️ 65% / 108 键双视角 + 独立键鼠**：一键切换全尺寸小键盘与正反视角，支持自定义尾巴拍键，鼠标左/右/中键独立分色按压与错落 3D 按键气泡。
-- **🙈 系统级输密码防偷窥**：自动感知 Win / Mac 密码框，底层钩子直接拦截不外传按键——猫咪闭眼、大肥鱼双手捂眼并遮蔽键帽。
-- **🎥 OBS 透明源 & 多屏无感升级**：原生 Alpha 透明直播源、多显示器工作区固定、macOS 全屏空间悬浮、SHA-256 校验一键自动更新。
-
+| | |
+| :--- | :--- |
+| **🎨 3D 手办 / 2D 经典双引擎**<br />6 款毛绒猫咪 + 🐳 大肥鱼，支持 3D 项圈、小鱼猫牌、电竞耳机与摸头 24.5Hz 呼噜声。 | **⌨️ 65% / 98 / 108 / Mac 全配列**<br />一键切换小键盘、MacBook 触控板、手柄与正反视角，键鼠左中右独立分色高亮。 |
+| **🙈 系统级输密码自动防偷窥**<br />底层自动感知 Win / Mac / Linux / Android 密码框，直接拦截按键不外传并双手捂眼。 | **🎥 OBS 原生透明源 &amp; 绿幕窗**<br />内置 `27421/obs` Alpha 透明源（免抠像），支持仅 OBS 显示与直播伴侣绿幕窗口。 |
+| **🎮 3A 游戏 &amp; 重型 CAD 零掉帧**<br />高回报率鼠标自动切被动 Raw Input，全屏游戏自动 30 FPS 省电并支持反作弊一键暂停。 | **🪶 极轻量免费开源 · 无感升级**<br />Rust + Tauri v2 打造（安装包 ~3 MB，常驻 ~76 MB），支持多屏固定与 SHA-256 静默更新。 |
 ---
 
 <a id="download"></a>
