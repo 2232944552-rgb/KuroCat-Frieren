@@ -79,7 +79,7 @@
 
 ### 📡 Live Agent Task Progress on Your Desktop (Zero-Token Native Hooks)
 
-<img src="../ai-companion-showcase-en.webp" alt="KuroCat AI Coding Companion: live multi-session Agent task progress bubbles" width="100%" />
+<img src="../ai-companion-demo-en.webp" alt="KuroCat AI Coding Companion: live multi-session Agent task progress bubbles" width="100%" />
 
 - **Multi-session live stack**: Displays up to 4 concurrent agent progress pills right above the cat (`💻 Coding` · `🧠 Thinking` · `⏳ Waiting` · `✅ Done` · `❌ Error`) without covering the pet.
 - **Never miss an approval**: KuroCat auto-types while your AI writes code, taps Enter with its tail on shell commands, and flashes an amber pill + gentle chime the moment an agent waits for confirmation or finishes.

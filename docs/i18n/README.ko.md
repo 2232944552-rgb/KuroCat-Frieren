@@ -79,7 +79,7 @@
 
 ### 📡 에이전트 연결 시 데스크톱 실시간 작업 진행 표시 (토큰 0 네이티브 Hooks)
 
-<img src="../ai-companion-showcase-en.webp" alt="KuroCat AI Coding Companion: live Agent task progress" width="100%" />
+<img src="../ai-companion-demo-en.webp" alt="KuroCat AI Coding Companion: live Agent task progress" width="100%" />
 
 - **다중 세션 동시 스택**: 고양이 머리 위에 최대 4개의 에이전트 진행 상태 버블(`💻 코딩` · `🧠 생각` · `⏳ 승인 대기` · `✅ 완료` · `❌ 오류`)을 깔끔하게 쌓아 보여 줍니다.
 - **다른 창을 보면서도 승인 알림을 놓치지 않음**: AI가 코드를 작성할 때 고양이가 자동 타이핑하고, 승인 요청이나 작업 완료 시 즉시 색상 버블과 알림음으로 알려 줍니다.

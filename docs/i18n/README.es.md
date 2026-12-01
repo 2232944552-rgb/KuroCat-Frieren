@@ -79,7 +79,7 @@
 
 ### 📡 Progreso de Tareas del Agente en Vivo en tu Escritorio (Hooks Nativos sin Tokens)
 
-<img src="../ai-companion-showcase-en.webp" alt="KuroCat AI Coding Companion: live Agent task progress" width="100%" />
+<img src="../ai-companion-demo-en.webp" alt="KuroCat AI Coding Companion: live Agent task progress" width="100%" />
 
 - **Pila multisesión en vivo**: Muestra hasta 4 burbujas de estado simultáneas sobre el gato (`💻 Programando` · `🧠 Pensando` · `⏳ Esperando` · `✅ Listo` · `❌ Error`) sin tapar a la mascota.
 - **No pierdas ninguna aprobación**: KuroCat teclea automáticamente mientras la IA programa y enciende una alerta ámbar con sonido suave cuando un agente espera tu confirmación o termina.

@@ -79,7 +79,7 @@
 
 ### 📡 连接 Agent，桌面实时显示任务进度（零 Token 原生 Hooks）
 
-<img src="docs/ai-companion-showcase.webp" alt="KuroCat AI 编程伴侣：连接 Agent 实时显示多会话任务进度" width="100%" />
+<img src="docs/ai-companion-demo.webp" alt="KuroCat AI 编程伴侣：连接 Agent 实时显示多会话任务进度" width="100%" />
 
 - **多会话并行堆叠**：猫头正上方最多同时叠显 4 路 Agent 实时进度气泡（`💻 写代码` · `🧠 思考` · `⏳ 等你确认` · `✅ 完工` · `❌ 报错`），绝不遮挡猫咪。
 - **切出 IDE 也不漏审批**：AI 写代码时小猫自动狂敲键盘、跑命令尾巴敲 Enter；需要你点批准或任务完工时立刻亮灯 + 轻快提示音提醒。

@@ -79,7 +79,7 @@
 
 ### 📡 エージェント連携・タスク進捗をデスクトップにリアルタイム表示（トークン消費ゼロ）
 
-<img src="../ai-companion-showcase-en.webp" alt="KuroCat AI Coding Companion: live Agent task progress" width="100%" />
+<img src="../ai-companion-demo-en.webp" alt="KuroCat AI Coding Companion: live Agent task progress" width="100%" />
 
 - **マルチセッション同時表示**：猫の頭上に最大 4 件の Agent 進捗バブル（`💻 実装中` · `🧠 思考中` · `⏳ 承認待ち` · `✅ 完了` · `❌ エラー`）を上方向に自動スタック表示。
 - **別ウィンドウ作業中でも承認を見逃さない**：コーディング中は猫が自動でタイピング、承認待ちや完了時はカラー点灯＆通知音でお知らせします。
