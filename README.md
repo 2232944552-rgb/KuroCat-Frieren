@@ -42,34 +42,15 @@
 
 ## 🎬 实机演示 &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 
-<table>
-  <tr>
-    <td align="center" width="52%" valign="top">
-      <a href="https://kurocat.org/" target="_blank" rel="noopener">
-        <img src="docs/wake-pet-demo.webp" alt="KuroCat 3D 小黑猫午睡起床气与摸头呼噜演示" width="380" />
-      </a>
-      <br />
-      <strong>🐈‍⬛ <a href="https://kurocat.org/">打开官网在线试玩（直接敲键盘 &amp; 摸猫头）→</a></strong>
-      <br />
-      <sub>
-        午睡打盹 → 吵醒起床气 → 摸头呼噜消气 ·
-        <a href="https://kurocat.org/media/wake-pet-9s.mp4">9s 含音效 MP4</a>
-      </sub>
-    </td>
-    <td align="center" width="48%" valign="top">
-      <a href="https://kurocat.org/#whale-demo" target="_blank" rel="noopener">
-        <img src="docs/whale-demo.webp" alt="KuroCat 大肥鱼（鲸鱼娘）14s 实机演示" width="272" />
-      </a>
-      <br />
-      <strong>🐳 <a href="https://kurocat.org/#whale-demo">观看大肥鱼 1080P 60fps 原片 →</a></strong>
-      <br />
-      <sub>
-        鼠键尾三线同动 · 加速脸红大笑 · 密码捂眼 ·
-        <a href="https://kurocat.org/media/whale-douyin-14s.mp4">国内高速 MP4</a>
-      </sub>
-    </td>
-  </tr>
-</table>
+<a href="https://kurocat.org/" target="_blank" rel="noopener">
+  <img src="docs/hero-demo.webp" alt="KuroCat 实机演示：左 3D 经典小黑猫午睡起床气摸头呼噜 · 右大肥鱼鲸鱼娘鼠键尾三线同动与密码捂眼" width="100%" />
+</a>
+
+<p align="center">
+  <strong>🌐 <a href="https://kurocat.org/">打开官网在线试玩（直接敲键盘 &amp; 摸猫头）→</a></strong> &nbsp;·&nbsp;
+  <a href="https://kurocat.org/media/wake-pet-9s.mp4">🐈‍⬛ 9s 含音效 MP4</a> &nbsp;·&nbsp;
+  <a href="https://kurocat.org/media/whale-douyin-14s.mp4">🐳 大肥鱼 1080P 原片</a>
+</p>
 
 ---
 

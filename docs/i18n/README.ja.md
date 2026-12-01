@@ -42,34 +42,15 @@
 
 ## 🎬 実機デモ &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 
-<table>
-  <tr>
-    <td align="center" width="52%" valign="top">
-      <a href="https://kurocat.org/ja/#playground" target="_blank" rel="noopener">
-        <img src="../wake-pet-demo-ja.webp" alt="KuroCat 3D 黒猫デモ（居眠り → 起床時の不機嫌 → なでなでゴロゴロ）" width="380" />
-      </a>
-      <br />
-      <strong>🐈‍⬛ <a href="https://kurocat.org/ja/#playground">公式サイトで 3D リアルタイム体験（タイピング＆なでなで）→</a></strong>
-      <br />
-      <sub>
-        居眠り → 起こされて不機嫌 → なでなでゴロゴロ ·
-        <a href="https://kurocat.org/media/wake-pet-9s-ja.mp4">音声付き 9 秒 MP4</a>
-      </sub>
-    </td>
-    <td align="center" width="48%" valign="top">
-      <a href="https://kurocat.org/ja/#whale-demo" target="_blank" rel="noopener">
-        <img src="../whale-demo-ja.webp" alt="KuroCat クジラ娘（大肥魚）14 秒デモ動画" width="272" />
-      </a>
-      <br />
-      <strong>🐳 <a href="https://kurocat.org/ja/#whale-demo">クジラ娘 1080P 60fps デモ動画を見る →</a></strong>
-      <br />
-      <sub>
-        マウス＋タイピング＋尻尾同時アクション · 照れ笑い · パスワード目隠し ·
-        <a href="https://kurocat.org/media/whale-douyin-14s-ja.mp4">高速 MP4 ミラー</a>
-      </sub>
-    </td>
-  </tr>
-</table>
+<a href="https://kurocat.org/ja/" target="_blank" rel="noopener">
+  <img src="../hero-demo-en.webp" alt="KuroCat 実機デモ：3D 黒猫＋クジラ娘（大肥魚）リアルタイム連動" width="100%" />
+</a>
+
+<p align="center">
+  <strong>🌐 <a href="https://kurocat.org/ja/">公式サイトで 3D 体験 →</a></strong> &nbsp;·&nbsp;
+  <a href="https://kurocat.org/media/wake-pet-9s-ja.mp4">🐈‍⬛ 9秒音声付き MP4</a> &nbsp;·&nbsp;
+  <a href="https://kurocat.org/media/whale-douyin-14s-ja.mp4">🐳 クジラ娘 1080P 動画</a>
+</p>
 
 ---
 

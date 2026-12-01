@@ -42,34 +42,15 @@
 
 ## 🎬 실시간 데모 &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 
-<table>
-  <tr>
-    <td align="center" width="52%" valign="top">
-      <a href="https://kurocat.org/ko/#playground" target="_blank" rel="noopener">
-        <img src="../wake-pet-demo-ko.webp" alt="KuroCat 3D 검은 고양이 데모 (낮잠 → 깨어나 투정 → 쓰다듬기 골골송)" width="380" />
-      </a>
-      <br />
-      <strong>🐈‍⬛ <a href="https://kurocat.org/ko/#playground">공식 웹사이트에서 3D 실시간 체험하기 (타이핑 &amp; 쓰다듬기) →</a></strong>
-      <br />
-      <sub>
-        낮잠 → 깨어나 투정 → 쓰다듬어 골골송 ·
-        <a href="https://kurocat.org/media/wake-pet-9s-ko.mp4">사운드 포함 9초 MP4</a>
-      </sub>
-    </td>
-    <td align="center" width="48%" valign="top">
-      <a href="https://kurocat.org/ko/#whale-demo" target="_blank" rel="noopener">
-        <img src="../whale-demo-ko.webp" alt="KuroCat 고래소녀(BigFish) 14초 데모 영상" width="272" />
-      </a>
-      <br />
-      <strong>🐳 <a href="https://kurocat.org/ko/#whale-demo">고래소녀 1080P 60fps 데모 영상 보기 →</a></strong>
-      <br />
-      <sub>
-        마우스 + 타이핑 + 꼬리 동시 입력 · 고속 미소 · 비밀번호 눈 가리기 ·
-        <a href="https://kurocat.org/media/whale-douyin-14s-ko.mp4">고속 MP4 미러</a>
-      </sub>
-    </td>
-  </tr>
-</table>
+<a href="https://kurocat.org/ko/" target="_blank" rel="noopener">
+  <img src="../hero-demo-en.webp" alt="KuroCat 실기 데모: 3D 검은 고양이 + 고래소녀(BigFish)" width="100%" />
+</a>
+
+<p align="center">
+  <strong>🌐 <a href="https://kurocat.org/ko/">공식 사이트 3D 체험 →</a></strong> &nbsp;·&nbsp;
+  <a href="https://kurocat.org/media/wake-pet-9s-ko.mp4">🐈‍⬛ 9초 사운드 MP4</a> &nbsp;·&nbsp;
+  <a href="https://kurocat.org/media/whale-douyin-14s-ko.mp4">🐳 고래소녀 1080P 영상</a>
+</p>
 
 ---
 

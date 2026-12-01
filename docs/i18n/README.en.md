@@ -42,34 +42,15 @@
 
 ## 🎬 Live Demos &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 
-<table>
-  <tr>
-    <td align="center" width="52%" valign="top">
-      <a href="https://kurocat.org/en/#playground" target="_blank" rel="noopener">
-        <img src="../wake-pet-demo-en.webp" alt="KuroCat 3D Black Cat Demo: Sleep, Wake-Up Anger, and Head-Pat Purring" width="380" />
-      </a>
-      <br />
-      <strong>🐈‍⬛ <a href="https://kurocat.org/en/#playground">Try the Live 3D Web Playground (type &amp; pet) →</a></strong>
-      <br />
-      <sub>
-        Sleep → Wake-up grump → Head-pat purr ·
-        <a href="https://kurocat.org/media/wake-pet-9s-en.mp4">9s MP4 with Audio</a>
-      </sub>
-    </td>
-    <td align="center" width="48%" valign="top">
-      <a href="https://kurocat.org/en/#whale-demo" target="_blank" rel="noopener">
-        <img src="../whale-demo-en.webp" alt="KuroCat BigFish Whale-Girl 14s Demo" width="272" />
-      </a>
-      <br />
-      <strong>🐳 <a href="https://kurocat.org/en/#whale-demo">Watch 1080P 60fps BigFish Video →</a></strong>
-      <br />
-      <sub>
-        Mouse + typing + whale-tail patting · blush smile · password cover ·
-        <a href="https://kurocat.org/media/whale-douyin-14s-en.mp4">Direct MP4</a>
-      </sub>
-    </td>
-  </tr>
-</table>
+<a href="https://kurocat.org/en/" target="_blank" rel="noopener">
+  <img src="../hero-demo-en.webp" alt="KuroCat Live Demo: 3D Black Cat nap/grumpy/purr + BigFish whale-girl typing, tail-Enter & password eye-cover" width="100%" />
+</a>
+
+<p align="center">
+  <strong>🌐 <a href="https://kurocat.org/en/">Try Interactive 3D Playground →</a></strong> &nbsp;·&nbsp;
+  <a href="https://kurocat.org/media/wake-pet-9s-en.mp4">🐈‍⬛ 9s MP4 with Audio</a> &nbsp;·&nbsp;
+  <a href="https://kurocat.org/media/whale-douyin-14s-en.mp4">🐳 BigFish 1080P 60fps</a>
+</p>
 
 ---
 

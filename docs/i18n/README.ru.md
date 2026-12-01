@@ -42,34 +42,15 @@
 
 ## 🎬 Живые Демо &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>
 
-<table>
-  <tr>
-    <td align="center" width="52%" valign="top">
-      <a href="https://kurocat.org/ru/#playground" target="_blank" rel="noopener">
-        <img src="../wake-pet-demo-en.webp" alt="3D-демо KuroCat: дремота, недовольство при пробуждении и мурлыканье" width="380" />
-      </a>
-      <br />
-      <strong>🐈‍⬛ <a href="https://kurocat.org/ru/#playground">Попробовать 3D-песочницу в браузере (печатайте и гладьте) →</a></strong>
-      <br />
-      <sub>
-        Сон → Ворчание при пробуждении → Мурлыканье от поглаживания ·
-        <a href="https://kurocat.org/media/wake-pet-9s-ru.mp4">9 сек. MP4 со звуком</a>
-      </sub>
-    </td>
-    <td align="center" width="48%" valign="top">
-      <a href="https://kurocat.org/ru/#whale-demo" target="_blank" rel="noopener">
-        <img src="../whale-demo-en.webp" alt="14-секундное демо BigFish в KuroCat" width="272" />
-      </a>
-      <br />
-      <strong>🐳 <a href="https://kurocat.org/ru/#whale-demo">Смотреть 1080P 60fps видео BigFish →</a></strong>
-      <br />
-      <sub>
-        Мышь + клавиатура + хвост синхронно · румянец и смех · закрытие глаз на паролях ·
-        <a href="https://kurocat.org/media/whale-douyin-14s-ru.mp4">Прямой MP4</a>
-      </sub>
-    </td>
-  </tr>
-</table>
+<a href="https://kurocat.org/ru/" target="_blank" rel="noopener">
+  <img src="../hero-demo-en.webp" alt="Живое демо KuroCat: 3D чёрный кот + BigFish" width="100%" />
+</a>
+
+<p align="center">
+  <strong>🌐 <a href="https://kurocat.org/ru/">Открыть 3D-демо на сайте →</a></strong> &nbsp;·&nbsp;
+  <a href="https://kurocat.org/media/wake-pet-9s-en.mp4">🐈‍⬛ MP4 9с со звуком</a> &nbsp;·&nbsp;
+  <a href="https://kurocat.org/media/whale-douyin-14s-ru.mp4">🐳 BigFish 1080P 60fps</a>
+</p>
 
 ---
 
