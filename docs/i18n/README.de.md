@@ -80,9 +80,7 @@
 
 <a id="mcp"></a>
 
-## 🤖 KI-Coding-Begleiter &amp; Dein Haustier mit Einem Prompt
-
-[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
+## 🤖 KI-Coding-Begleiter &amp; Dein Haustier mit Einem Prompt &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
 ### 📡 Live-Aufgabenfortschritt deiner KI-Agents auf dem Desktop (Zero-Token Native Hooks)
 

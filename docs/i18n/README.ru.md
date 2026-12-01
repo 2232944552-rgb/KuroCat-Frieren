@@ -80,9 +80,7 @@
 
 <a id="mcp"></a>
 
-## 🤖 AI-Компаньон для Кода и Свой Питомец в Один Промпт
-
-[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
+## 🤖 AI-Компаньон для Кода и Свой Питомец в Один Промпт &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
 ### 📡 Живой Прогресс Задач Агента прямо на Рабочем Столе (Нативные Hooks без Траты Токенов)
 

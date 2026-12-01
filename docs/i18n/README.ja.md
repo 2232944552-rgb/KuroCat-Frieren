@@ -80,9 +80,7 @@
 
 <a id="mcp"></a>
 
-## 🤖 AI コーディング相棒 &amp; ワンプロンプト愛猫カスタム
-
-[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
+## 🤖 AI コーディング相棒 &amp; ワンプロンプト愛猫カスタム &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
 ### 📡 エージェント連携・タスク進捗をデスクトップにリアルタイム表示（トークン消費ゼロ）
 

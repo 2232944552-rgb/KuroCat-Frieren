@@ -80,9 +80,7 @@
 
 <a id="mcp"></a>
 
-## 🤖 AI 코딩 동반자 &amp; 원클릭 반려동물 커스텀
-
-[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
+## 🤖 AI 코딩 동반자 &amp; 원클릭 반려동물 커스텀 &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
 ### 📡 에이전트 연결 시 데스크톱 실시간 작업 진행 표시 (토큰 0 네이티브 Hooks)
 

@@ -80,9 +80,7 @@
 
 <a id="mcp"></a>
 
-## 🤖 AI 编程伴侣 &amp; 一键定制你家毛孩子
-
-[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
+## 🤖 AI 编程伴侣 &amp; 一键定制你家毛孩子 &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
 ### 📡 连接 Agent，桌面实时显示任务进度（零 Token 原生 Hooks）
 

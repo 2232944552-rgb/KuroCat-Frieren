@@ -80,9 +80,7 @@
 
 <a id="mcp"></a>
 
-## 🤖 AI Coding Companion &amp; One-Prompt Custom Pet
-
-[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
+## 🤖 AI Coding Companion &amp; One-Prompt Custom Pet &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
 ### 📡 Live Agent Task Progress on Your Desktop (Zero-Token Native Hooks)
 
