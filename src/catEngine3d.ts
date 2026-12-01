@@ -3126,8 +3126,13 @@ export class KuroCatEngine3D {
     // Smart adaptive frame pacing:
     // - While active/busy: phase-locked pure VSync rAF (immediately respects 60/30 FPS cap across
     //   60/90/120/144/240 Hz live monitor switches with zero Windows unfocused setTimeout jitter!)
+    // - While a handover is preparing (`pending`): pace the stationary 3D cat at ~15 FPS so
+    //   slow/integrated GPUs (e.g. Loongson / WebKitGTK) devote main-thread & GPU bandwidth to
+    //   asset decoding + stage expansion; `onReady` immediately wakes full-speed playback.
     // - Idle awake: ~18 FPS (55ms); Deep sleep: ~12 FPS (85ms) via low-power timer
-    if (busy) {
+    const handoverPending =
+      this.film !== null && !this.film.visible && this.film.player.state === 'pending';
+    if (busy && !handoverPending) {
       if (gameEcoActive) {
         // Heavy GPU / CAD / game foreground: release VSync rAF between frames so Chromium's
         // compositor & Windows DWM/MPO/VRR stay idle instead of waking at 120-240 Hz over DirectX viewports.
@@ -3156,9 +3161,11 @@ export class KuroCatEngine3D {
     this.nextActiveFrameMs = 0;
     this.directRafMs = null;
     const workMs = performance.now() - workStart;
-    const targetMs = this.sleepAmt > 0.95
-      ? (gameEcoActive ? 110 : 85)
-      : (gameEcoActive ? 75 : 55);
+    const targetMs = handoverPending
+      ? 66
+      : this.sleepAmt > 0.95
+        ? (gameEcoActive ? 110 : 85)
+        : (gameEcoActive ? 75 : 55);
     const sleepMs = Math.max(4, Math.round(targetMs - workMs - this.refreshMs * 0.35));
 
     this.rafId = null;
@@ -3473,6 +3480,11 @@ export class KuroCatEngine3D {
         () => {
           if (!this.disposed) {
             this.onDeepSleep?.();
+          }
+        },
+        () => {
+          if (!this.disposed) {
+            this.wakeRendering();
           }
         },
       );
@@ -5372,6 +5384,9 @@ export class KuroCatEngine3D {
   private wakeRendering(): void {
     // Only interrupt idle/sleep timers so active 60 FPS / 30 FPS pacing is never defeated by high-Hz mouse storms!
     if (this.idleTimer === null || !this.isIdlePacing) return;
+    // While handover assets/stage are still preparing, ignore unrelated mouse wake storms so
+    // CPU/GPU stay focused on preparation; `onReady` wakes immediately once `player.isReady` is true.
+    if (this.film !== null && !this.film.visible && !this.film.player.isReady) return;
     window.clearTimeout(this.idleTimer);
     this.idleTimer = null;
     this.isIdlePacing = false;
