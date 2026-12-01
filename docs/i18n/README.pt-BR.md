@@ -31,7 +31,7 @@
   </p>
 
   <p>
-    <a href="https://pan.quark.cn/s/673684ea4103"><strong>☁️ Quark Drive (Win/Mac/Linux/Android)</strong></a> &nbsp;·&nbsp;
+    <a href="https://pan.quark.cn/s/673684ea4103"><strong>☁️ Quark Drive</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/pt/"><strong>🌐 Site Oficial e Demo 3D</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/pt/download/"><strong>📥 Downloads e SHA-256</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/pt/vs/bongo-cat/"><strong>⚡ vs Bongo Cat</strong></a> &nbsp;·&nbsp;

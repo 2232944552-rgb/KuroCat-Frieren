@@ -31,7 +31,7 @@
   </p>
 
   <p>
-    <a href="https://pan.quark.cn/s/673684ea4103"><strong>☁️ 夸克網盤分流（Win/Mac/Linux/Android）</strong></a> &nbsp;·&nbsp;
+    <a href="https://pan.quark.cn/s/673684ea4103"><strong>☁️ 夸克網盤分流</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/zh-tw/"><strong>🌐 官網線上試玩</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/zh-tw/download/"><strong>📥 官方下載與校驗</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/zh-tw/vs/bongo-cat/"><strong>⚡ vs Bongo Cat</strong></a> &nbsp;·&nbsp;
