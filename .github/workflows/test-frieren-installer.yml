@@ -31,7 +31,13 @@ jobs:
           if ($install.ExitCode -ne 0) { throw "Installer exit code $($install.ExitCode)" }
           $exe = Join-Path $dest 'KuroCat.exe'
           if (!(Test-Path $exe)) { throw 'Installed executable missing' }
-          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9222 --remote-debugging-address=127.0.0.1'
           $app = Start-Process -FilePath $exe -PassThru -WindowStyle Hidden
-          try { node scripts/test-frieren-launch.mjs; exit $LASTEXITCODE }
+          try {
+            node scripts/test-frieren-launch.mjs
+            if ($LASTEXITCODE -ne 0) {
+              Write-Host "App has exited: $($app.HasExited) (exit code: $($app.ExitCode))"
+              Get-Process KuroCat,msedgewebview2 -ErrorAction SilentlyContinue | Select-Object ProcessName,Id,MainWindowTitle
+              exit 1
+            }
+          }
           finally { if (!$app.HasExited) { Stop-Process -Id $app.Id } }
