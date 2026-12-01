@@ -66,7 +66,6 @@ SKIP_EXACT = {
     "base-passwd",
     "init-system-helpers",
     "lsb-base",
-    "shared-mime-info",
     "adwaita-icon-theme",
     "hicolor-icon-theme",
     "gtk-update-icon-cache",
@@ -77,10 +76,6 @@ SKIP_EXACT = {
     "libgdk-pixbuf2.0-bin",
     "libgdk-pixbuf2.0-common",
     "dconf-gsettings-backend",
-    "gsettings-desktop-schemas",
-    "iso-codes",
-    "xkb-data",
-    "fontconfig-config",
     "fonts-dejavu-core",
     "ucf",
     "sensible-utils",
@@ -269,7 +264,10 @@ def verify_pkg_config(sysroot: Path) -> None:
         ver = subprocess.check_output(
             ["pkg-config", "--modversion", mod], env=env, text=True
         ).strip()
-        print(f"  pkg-config {mod} => {ver}")
+        subprocess.check_output(
+            ["pkg-config", "--cflags", "--libs", mod], env=env, text=True
+        )
+        print(f"  pkg-config {mod} => {ver} (--cflags --libs OK)")
 
 
 def main() -> int:
@@ -284,7 +282,7 @@ def main() -> int:
     cache_dir = Path(args.cache_dir).resolve()
     deb_dir = cache_dir / "debs"
     index_gz = cache_dir / "Packages.gz"
-    marker = sysroot / ".kurocat-loongarch64-abi1-sysroot-v1"
+    marker = sysroot / ".kurocat-loongarch64-abi1-sysroot-v2"
 
     if marker.is_file() and not args.dry_run:
         print(f"==> Reusing cached LoongArch64 ABI 1.0 sysroot at {sysroot}")

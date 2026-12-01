@@ -576,11 +576,23 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Cache LoongArch64 ABI 1.0 toolchain & sysroot
+      - name: Cache LoongArch64 ABI 1.0 cross-toolchains (GCC 8.3 + Rust 1.99)
         uses: actions/cache@v4
         with:
-          path: .cache/loongarch64-abi1
-          key: loongarch64-abi1-gcc8.3-rc1.6-rust1.99.0-${{ hashFiles('scripts/build-loongarch64-abi1-sysroot.py') }}
+          path: |
+            .cache/loongarch64-abi1/dl
+            .cache/loongarch64-abi1/gcc
+            .cache/loongarch64-abi1/rust
+            .cache/loongarch64-abi1/hostbin
+          key: loongarch64-abi1-toolchains-gcc8.3-rc1.6-rust1.99.0
+
+      - name: Cache LoongArch64 ABI 1.0 GTK3/WebKitGTK-4.0 sysroot
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/loongarch64-abi1/sysroot
+            .cache/loongarch64-abi1/sysroot-cache
+          key: loongarch64-abi1-sysroot-${{ hashFiles('scripts/build-loongarch64-abi1-sysroot.py') }}
 
       - name: Cache Cargo registry for LoongArch64 build
         uses: actions/cache@v4
