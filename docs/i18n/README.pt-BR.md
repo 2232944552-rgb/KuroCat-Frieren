@@ -147,6 +147,7 @@ Olhe esta foto do meu pet e crie um pet de área de trabalho KuroCat personaliza
 | **🎨 Motor Duplo 3D / 2D Clássico**<br />6 gatos 3D + 🐳 BigFish com coleira 3D, plaquinha de peixe, headset gamer e ronronar de 24.5Hz. | **⌨️ Layouts 65% / 98 / 108 / MacBook**<br />Troca instantânea de teclado, trackpad Mac, controle e perspectiva com destaque independente do mouse. |
 | **🙈 Proteção de Senhas no Nível do SO**<br />Detecta campos de senha no Win / Mac / Linux / Android e cobre os olhos sem repassar teclas. | **🎥 Overlay OBS Alpha e Janela Live**<br />Fonte transparente `27421/obs` nativa sem tela verde e modo somente OBS. |
 | **🎮 Zero Travamentos em Jogos 3A e CAD**<br />Raw Input passivo para mouses de alto polling, economia 30 FPS automática e pausa segura anti-cheat. | **🪶 Ultraleve, Open Source e Atualizável**<br />Rust + Tauri v2 (~3 MB, ~76 MB RAM), fixação multimonitor e atualizações verificadas por SHA-256. |
+
 ---
 
 <a id="download"></a>

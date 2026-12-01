@@ -147,6 +147,7 @@ Mira esta foto de mi mascota y crea una mascota de escritorio KuroCat personaliz
 | **🎨 Motor Dual 3D / 2D Clásico**<br />6 gatos 3D + 🐳 BigFish con collar 3D, placa de pez personalizada, auriculares gaming y ronroneo de 24.5Hz. | **⌨️ Distribuciones 65% / 98 / 108 / Mac**<br />Cambio instantáneo de teclado, trackpad MacBook, gamepad y perspectiva con colores por clic. |
 | **🙈 Protección de Contraseñas a Nivel de SO**<br />Detecta campos de contraseña en Win / Mac / Linux / Android y cubre los ojos sin reenviar teclas. | **🎥 Overlay OBS Alpha y Ventana Live**<br />Fuente transparente `27421/obs` integrada sin croma más modo solo OBS. |
 | **🎮 Cero Tirones en Juegos 3A y CAD**<br />Raw Input pasivo para ratones de alto polling, ahorro automático 30 FPS y pausa segura anti-cheat. | **🪶 Ultraligero, Open Source y Actualizable**<br />Rust + Tauri v2 (~3 MB, ~76 MB RAM), fijación multimonitor y actualizaciones SHA-256. |
+
 ---
 
 <a id="download"></a>

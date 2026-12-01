@@ -147,6 +147,7 @@ Schau dir dieses Foto meines Haustiers an, erstelle daraus ein individuelles Kur
 | **🎨 3D-Figur / 2D-Klassik Dual-Engine**<br />6 flauschige 3D-Katzen + 🐳 BigFish mit 3D-Halsband, Fisch-Namensmarke, Gaming-Headset &amp; 24.5Hz Schnurren. | **⌨️ 65% / 98 / 108 / MacBook Layouts**<br />Sofortiger Wechsel von Layout, Mac-Trackpad, Gamepad &amp; Perspektive mit getrennten Maus-Highlights. |
 | **🙈 Passwort-Sichtschutz auf OS-Ebene**<br />Erkennt Passwortfelder unter Win / Mac / Linux / Android und verdeckt die Augen ohne Tastenweiterleitung. | **🎥 Natives OBS-Alpha-Overlay &amp; Live-Fenster**<br />Integrierte `27421/obs` transparente Browser-Quelle (ohne Chroma-Key) plus Nur-OBS-Modus. |
 | **🎮 Ruckelfrei in 3A-Games &amp; CAD**<br />Passives Raw Input für High-Polling-Mäuse, 30-FPS-Stromsparmodus &amp; Anti-Cheat-Pause per Klick. | **🪶 Ultraleichtes Open Source · Stille Updates**<br />Rust + Tauri v2 (~3 MB Installer, ~76 MB RAM), Multi-Monitor-Fixierung &amp; SHA-256 Auto-Updates. |
+
 ---
 
 <a id="download"></a>

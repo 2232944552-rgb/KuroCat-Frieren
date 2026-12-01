@@ -162,6 +162,7 @@ Custom skins are stored in `%APPDATA%\kuro-cat-pet\cats.json` (Windows) or `~/Li
 | **🎨 3D Figurine / 2D Classic Dual Engine**<br />6 fluffy 3D cats + 🐳 BigFish with 3D collar bells, custom fish name tags, gaming headsets &amp; 24.5Hz purring. | **⌨️ 65% / 98 / 108 / MacBook Layouts**<br />Instant layout, perspective, glass trackpad &amp; gamepad switching with independent L/R/M mouse highlights. |
 | **🙈 OS-Level Password Privacy Guard**<br />Detects password fields on Win / Mac / Linux / Android at the hook level, covering eyes without forwarding keys. | **🎥 Native OBS Alpha Overlay &amp; Live Window**<br />Built-in `27421/obs` transparent browser source (no chroma key needed) plus a dedicated chroma-key capture window. |
 | **🎮 Zero-Stutter 3A Gaming &amp; Heavy CAD**<br />Passive Raw Input for high-polling mice, automatic 30 FPS game power-saving &amp; one-click Anti-Cheat Safe Mode. | **🪶 Ultra-Light Open Source · Silent Updates**<br />Built with Rust + Tauri v2 (~3 MB installer, ~76 MB RAM), multi-monitor pinning &amp; SHA-256 verified auto-updates. |
+
 ---
 
 <a id="download"></a>
