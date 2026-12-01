@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="website/public/assets/kurocat-icon.png" alt="KuroCat" width="84" height="84" />
+  <img src="website/public/assets/kurocat-icon.png" alt="KuroCat" width="64" height="64" />
   <h1>KuroCat — 开源 3D 桌面打字小黑猫 &amp; AI 伴侣</h1>
   <p>
     <strong>免费开源的 3D / 2D 透明置顶桌面打字小黑猫 &amp; AI 编程伴侣 · 唯一官网 <a href="https://kurocat.org/">kurocat.org</a></strong><br />
@@ -20,36 +20,30 @@
 
   <p>
     <a href="https://kurocat.org/"><img src="https://img.shields.io/badge/Website-kurocat.org-d4f044?style=flat-square&logo=googlechrome&logoColor=111" alt="Official Website" /></a>
-    <a href="https://pan.quark.cn/s/673684ea4103"><img src="https://img.shields.io/badge/%E5%A4%B8%E5%85%8B%E7%BD%91%E7%9B%98-Win%20%7C%20Mac%20%7C%20Linux%20%7C%20Android-2563eb?style=flat-square&logo=icloud&logoColor=fff" alt="夸克网盘官方下载" /></a>
+    <a href="https://pan.quark.cn/s/673684ea4103"><img src="https://img.shields.io/badge/%E5%A4%B8%E5%85%8B%E7%BD%91%E7%9B%98-%E9%AB%98%E9%80%9F%E5%88%86%E6%B5%81-2563eb?style=flat-square&logo=icloud&logoColor=fff" alt="夸克网盘官方下载" /></a>
     <a href="https://github.com/qianyiai/KuroCat/releases/latest"><img src="https://img.shields.io/github/v/release/qianyiai/KuroCat?style=flat-square&color=38bdf8" alt="Latest Release" /></a>
     <a href="https://github.com/qianyiai/KuroCat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/qianyiai/KuroCat?style=flat-square&color=22c55e" alt="MIT License" /></a>
-    <img src="https://img.shields.io/badge/Platform-Win11%2F10%2F7%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-818cf8?style=flat-square" alt="Cross Platform" />
+    <img src="https://img.shields.io/badge/Platform-Win%20%C2%B7%20Mac%20%C2%B7%20Linux%20%C2%B7%20Android-818cf8?style=flat-square" alt="Cross Platform" />
+    <br />
+    <a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai%2FKuroCat | Trendshift" width="210" height="46" /></a>
   </p>
 
   <p>
-    <a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai%2FKuroCat | Trendshift" width="250" height="55"/></a>
-  </p>
-
-  <p>
-    <a href="https://pan.quark.cn/s/673684ea4103"><strong>☁️ 夸克网盘高速下载</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/"><strong>🌐 官网在线试玩</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/download/"><strong>📥 官方下载与校验</strong></a> &nbsp;·&nbsp;
+    <a href="https://pan.quark.cn/s/673684ea4103"><strong>☁️ 夸克网盘</strong></a> &nbsp;·&nbsp;
+    <a href="https://kurocat.org/"><strong>🌐 官网试玩</strong></a> &nbsp;·&nbsp;
+    <a href="https://kurocat.org/download/"><strong>📥 下载校验</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/vs/bongo-cat/"><strong>⚡ vs Bongo Cat</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/obs/"><strong>🎥 OBS 透明源</strong></a> &nbsp;·&nbsp;
+    <a href="https://kurocat.org/obs/"><strong>🎥 OBS 源</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/mcp/"><strong>🤖 AI / MCP</strong></a> &nbsp;·&nbsp;
     <a href="https://github.com/qianyiai/homebrew-tap"><strong>🍺 Homebrew</strong></a>
   </p>
-
-  <sub>🔒 唯一官方渠道：<a href="https://kurocat.org/"><strong>kurocat.org（唯一官网）</strong></a> · <a href="https://pan.quark.cn/s/673684ea4103"><strong>夸克网盘（KuroCat 谦一_官方）</strong></a> · <a href="https://github.com/qianyiai/KuroCat">GitHub</a> · <a href="https://github.com/qianyiai/homebrew-tap">Homebrew Tap</a> · <a href="https://kurocat.org/security/">防伪安全公告</a></sub>
 </div>
 
 > [!TIP]
-> **☁️ 官方夸克网盘高速分流（内含 Win10/11 / Win7 / macOS / Linux / Android 全平台安装包）**
->
-> 国内用户推荐优先从官方分享文件夹 [**「KuroCat 谦一_官方」→ 点此打开夸克网盘获取**](https://pan.quark.cn/s/673684ea4103)（打开「夸克网盘 APP」也可复制口令 `/~f3813cZv6O~:/` 直达）。不限速一站打包，点开获取即可免费支持作者持续开源维护！
+> **☁️ 夸克网盘高速分流**（Win / Mac / Linux / Android 全打包）：[**打开「KuroCat 谦一_官方」获取 →**](https://pan.quark.cn/s/673684ea4103)（口令 `/~f3813cZv6O~:/`），点开即可免费支持开源维护！
 
 > [!CAUTION]
-> **谨防假冒木马站 `kurocat.net`**：切勿下载或运行！唯一官网 [**kurocat.org**](https://kurocat.org/) · [**安全公告与自查**](https://kurocat.org/security/) · [`SECURITY.md`](./SECURITY.md)
+> **谨防假冒木马站 `kurocat.net`！** 切勿下载或运行 · 唯一官方：[**kurocat.org**](https://kurocat.org/) · [GitHub](https://github.com/qianyiai/KuroCat) · [Homebrew](https://github.com/qianyiai/homebrew-tap) · [**防伪安全公告**](https://kurocat.org/security/) · [`SECURITY.md`](./SECURITY.md)
 
 ## 🎬 实机演示
 
@@ -335,8 +329,8 @@ gh secret set MACOS_SIGNING_CERT_PASSWORD < /path/outside/repo/kurocat-signing/k
       <sub>微信扫码了解</sub>
     </td>
     <td>
-      <strong>神图 · 让短视频玩法更简单</strong> &nbsp;<code>友情推广</code><br /><br />
-      如果你在做 <strong>抖音 / 小红书 / 快手 / B站 / 知乎</strong> 自媒体或短视频变现，欢迎扫码体验「神图」小程序——品类丰富、上新快、转化高，支持零门槛免费教学。<br /><br />
+      <strong>神图 · 让短视频玩法更简单</strong> &nbsp;<code>友情推广</code><br />
+      如果你在做 <strong>抖音 / 小红书 / 快手 / B站 / 知乎</strong> 自媒体或短视频变现，欢迎扫码体验「神图」小程序——品类丰富、上新快、转化高，支持零门槛免费教学。<br />
       <code>🎬 多平台玩法覆盖</code> &nbsp; <code>⚡ 品类丰富 · 上新快</code> &nbsp; <code>📈 高转化变现</code> &nbsp; <code>🎓 免费上手教学</code>
     </td>
   </tr>

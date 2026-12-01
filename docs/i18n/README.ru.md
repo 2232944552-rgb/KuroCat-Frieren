@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../../website/public/assets/kurocat-icon.png" alt="KuroCat" width="84" height="84" />
+  <img src="../../website/public/assets/kurocat-icon.png" alt="KuroCat" width="64" height="64" />
   <h1>KuroCat — Open-Source 3D Чёрный Кот на Рабочий Стол &amp; AI-Компаньон</h1>
   <p>
     <strong>Бесплатный прозрачный 3D / 2D питомец поверх всех окон для печати и работы с ИИ</strong><br />
@@ -20,36 +20,30 @@
 
   <p>
     <a href="https://kurocat.org/ru/"><img src="https://img.shields.io/badge/Website-kurocat.org-d4f044?style=flat-square&logo=googlechrome&logoColor=111" alt="Official Website" /></a>
-    <a href="https://pan.quark.cn/s/673684ea4103"><img src="https://img.shields.io/badge/Quark_Drive-Win%20%7C%20Mac%20%7C%20Linux%20%7C%20Android-2563eb?style=flat-square&logo=icloud&logoColor=fff" alt="Official Quark Drive Mirror" /></a>
+    <a href="https://pan.quark.cn/s/673684ea4103"><img src="https://img.shields.io/badge/Quark_Drive-Fast_Mirror-2563eb?style=flat-square&logo=icloud&logoColor=fff" alt="Official Quark Drive Mirror" /></a>
     <a href="https://github.com/qianyiai/KuroCat/releases/latest"><img src="https://img.shields.io/github/v/release/qianyiai/KuroCat?style=flat-square&color=38bdf8" alt="Latest Release" /></a>
     <a href="https://github.com/qianyiai/KuroCat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/qianyiai/KuroCat?style=flat-square&color=22c55e" alt="MIT License" /></a>
-    <img src="https://img.shields.io/badge/Platform-Win11%2F10%2F7%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-818cf8?style=flat-square" alt="Cross Platform" />
+    <img src="https://img.shields.io/badge/Platform-Win%20%C2%B7%20Mac%20%C2%B7%20Linux%20%C2%B7%20Android-818cf8?style=flat-square" alt="Cross Platform" />
+    <br />
+    <a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai%2FKuroCat | Trendshift" width="210" height="46" /></a>
   </p>
 
   <p>
-    <a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai%2FKuroCat | Trendshift" width="250" height="55"/></a>
-  </p>
-
-  <p>
-    <a href="https://pan.quark.cn/s/673684ea4103"><strong>☁️ Quark Drive</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/ru/"><strong>🌐 Официальный сайт и 3D-демо</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/ru/download/"><strong>📥 Загрузки и SHA-256</strong></a> &nbsp;·&nbsp;
+    <a href="https://pan.quark.cn/s/673684ea4103"><strong>☁️ Quark</strong></a> &nbsp;·&nbsp;
+    <a href="https://kurocat.org/ru/"><strong>🌐 3D-демо</strong></a> &nbsp;·&nbsp;
+    <a href="https://kurocat.org/ru/download/"><strong>📥 Скачать</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/ru/vs/bongo-cat/"><strong>⚡ vs Bongo Cat</strong></a> &nbsp;·&nbsp;
-    <a href="https://kurocat.org/ru/obs/"><strong>🎥 OBS-оверлей</strong></a> &nbsp;·&nbsp;
+    <a href="https://kurocat.org/ru/obs/"><strong>🎥 OBS</strong></a> &nbsp;·&nbsp;
     <a href="https://kurocat.org/ru/mcp/"><strong>🤖 ИИ / MCP</strong></a> &nbsp;·&nbsp;
     <a href="https://github.com/qianyiai/homebrew-tap"><strong>🍺 Homebrew</strong></a>
   </p>
-
-  <sub>🔒 Единственные официальные каналы: <a href="https://kurocat.org/ru/"><strong>kurocat.org (Официальный сайт)</strong></a> · <a href="https://pan.quark.cn/s/673684ea4103"><strong>Quark Drive (Официальная папка)</strong></a> · <a href="https://github.com/qianyiai/KuroCat">GitHub</a> · <a href="https://github.com/qianyiai/homebrew-tap">Homebrew Tap</a> · <a href="https://kurocat.org/ru/security/">Безопасность</a></sub>
 </div>
 
 > [!TIP]
-> **☁️ Официальное зеркало Quark Drive (сборки для Win10/11 / Win7 / macOS / Linux / Android)**
->
-> Официальная папка [**「KuroCat 谦一_官方」в Quark Drive →**](https://pan.quark.cn/s/673684ea4103) (код для приложения Quark: `/~f3813cZv6O~:/`). Открытие официального зеркала также бесплатно поддерживает разработку!
+> **☁️ Официальное зеркало Quark Drive** (Win / Mac / Linux / Android): [**Открыть「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103) (код `/~f3813cZv6O~:/`)
 
 > [!CAUTION]
-> **Поддельный сайт с вирусом `kurocat.net`**: НИЧЕГО оттуда не скачивайте! Официально: [**kurocat.org**](https://kurocat.org/ru/) · [**Уведомление о безопасности**](https://kurocat.org/ru/security/) · [`SECURITY.md`](../../SECURITY.md)
+> **Поддельный сайт с вирусом `kurocat.net`** — НЕ скачивайте! Официально: [**kurocat.org**](https://kurocat.org/ru/) · [GitHub](https://github.com/qianyiai/KuroCat) · [Homebrew](https://github.com/qianyiai/homebrew-tap) · [**Безопасность**](https://kurocat.org/ru/security/) · [`SECURITY.md`](../../SECURITY.md)
 
 ## 🎬 Живые Демо
 
