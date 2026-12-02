@@ -250,14 +250,14 @@ def build_nsis_sidebar(win_icon: Image.Image, out_path: str) -> None:
 
     # Clean brand wordmark
     font_title = load_font(22, bold=True)
-    font_sub = load_font(11, bold=False)
+    font_sub = ImageFont.truetype("msyh.ttc", 11)
 
     title = "KuroCat"
     tb = draw.textbbox((0, 0), title, font=font_title)
     tw = tb[2] - tb[0]
     draw.text(((w - tw) // 2, 180), title, fill=(24, 25, 32, 255), font=font_title)
 
-    sub = "Desktop Companion"
+    sub = "芙莉莲桌宠"
     sb = draw.textbbox((0, 0), sub, font=font_sub)
     sw = sb[2] - sb[0]
     draw.text(((w - sw) // 2, 210), sub, fill=(116, 108, 98, 255), font=font_sub)

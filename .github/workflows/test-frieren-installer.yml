@@ -26,6 +26,7 @@ jobs:
         shell: pwsh
         run: |
           $installer = (Get-ChildItem installer/*-setup.exe -File -ErrorAction Stop).FullName
+          & ./scripts/test-setup-language.ps1 -Installer $installer
           $dest = Join-Path $env:RUNNER_TEMP 'FrierenInstalled'
           $install = Start-Process -FilePath $installer -ArgumentList "/S /D=$dest" -Wait -PassThru -WindowStyle Hidden
           if ($install.ExitCode -ne 0) { throw "Installer exit code $($install.ExitCode)" }
