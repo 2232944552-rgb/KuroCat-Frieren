@@ -39,12 +39,61 @@ const FOREARMS = {
     outline: [[0.63, 0.82], [0.761, 0.82], [0.82, 0.918], [0.82, 1.05], [0.630, 1.05], [0.630, 0.945], [0.644, 0.881]],
   },
 };
+// A separate outline follows the actual arm edge without taking hair or skirt pixels.
+const MOUSE_ARM = [[325,984],[486,984],[477,1008],[466,1031],[461,1060],[444,1100],
+      [435,1125],[430,1160],[422,1199],[268,1199],[268,1105],[300,1051],[308,1031],[319,1008]]
+      .map(([x, y]) => [x / 1312, y / 1199]);
 const FOREARM_TOP = 0.82;
 const PRESS_SCALE = 0.22;
 const EYES = [
   { x: 0.416, y: 0.390, rx: 0.091, ry: 0.062 },
   { x: 0.609, y: 0.372, rx: 0.092, ry: 0.062 },
 ];
+// Eye apertures traced beneath the lashes in the 1312 x 1199 idle drawing.
+const OPEN_EYES = [
+  { opening: new Path2D('M77 84 Q117 67 191 68 C195 91 188 115 176 125 Q143 136 111 130 Q85 123 77 84Z'), x: 151, y: 88 },
+  { opening: new Path2D('M325 55 Q370 43 435 51 Q437 84 412 101 Q385 117 355 109 Q334 102 325 55Z'), x: 370, y: 69 },
+];
+
+function drawGaze(ctx: CanvasRenderingContext2D, width: number, height: number, x: number, y: number) {
+  ctx.save();
+  ctx.scale(width / 1312, height / 1199);
+  ctx.translate(410, 375);
+  for (const eye of OPEN_EYES) {
+    ctx.save();
+    ctx.clip(eye.opening);
+    const white = ctx.createLinearGradient(0, eye.y - 28, 0, eye.y + 30);
+    white.addColorStop(0, '#d8ced0');
+    white.addColorStop(1, '#f9f3ee');
+    ctx.fillStyle = white;
+    ctx.fill(eye.opening);
+    ctx.translate(eye.x + 24 * x, eye.y + 11 * y);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 35, 44, 0, 0, 2 * Math.PI);
+    ctx.fillStyle = '#302e29';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(0, -1, 30, 42, 0, 0, 2 * Math.PI);
+    ctx.clip();
+    const iris = ctx.createLinearGradient(0, -23, 0, 34);
+    iris.addColorStop(0, '#50584e');
+    iris.addColorStop(0.62, '#777f68');
+    iris.addColorStop(1, '#cbd0ac');
+    ctx.fillStyle = iris;
+    ctx.fillRect(-32, -48, 64, 96);
+    ctx.fillStyle = '#c3c9ab';
+    ctx.beginPath();
+    ctx.ellipse(6, 35, 30, 24, -0.2, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.fillStyle = '#302d28';
+    ctx.beginPath();
+    ctx.ellipse(2, 4, 6, 8.5, -0.15, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
 const FACE = {
   blink: EYES,
   smile: [...EYES, { x: 0.524, y: 0.475, rx: 0.077, ry: 0.036 }],
@@ -262,13 +311,8 @@ export class FrierenRenderer {
 
     ctx.save();
     ctx.translate(g.x, g.y + bob);
-    // Pivot at the resting hands so the head leans with the cursor while typing stays registered.
     const lookX = pose.privacy || book ? 0 : pose.gazeX;
     const lookY = pose.privacy || book ? 0 : pose.gazeY;
-    ctx.translate(g.width / 2, g.height);
-    ctx.rotate(lookX * 0.054);
-    ctx.scale(1, 1 - lookY * 0.025);
-    ctx.translate(-g.width / 2, -g.height);
     const reach = pose.privacy || pose.leftHeld || book ? 0 : this.reach;
     const reaching = reach > 0.01;
     const traceArm = (outline: number[][]) => {
@@ -290,7 +334,7 @@ export class FrierenRenderer {
         ctx.save();
         ctx.beginPath();
         ctx.rect(0, 0, g.width, g.height);
-        if (reaching) traceArm(FOREARMS.left.outline);
+        if (reaching) traceArm(MOUSE_ARM);
         const seamOverlap = Math.ceil(1 / Math.min(unitX, unitY));
         for (const { start, end, pressed } of sleeves) {
           if (pressed && !(reaching && start === sleeves[0].start)) {
@@ -306,6 +350,7 @@ export class FrierenRenderer {
         }
       }
 
+      if (!face && !book) drawGaze(ctx, g.width, g.height, lookX, lookY);
       if (face && sprites[face].complete && sprites[face].naturalWidth) {
         ctx.beginPath();
         for (const area of FACE[face]) {
@@ -321,35 +366,48 @@ export class FrierenRenderer {
         if (reaching && outline === FOREARMS.left.outline) {
           const dx = (pose.mouseX - (g.x + g.width * 0.277)) * reach;
           const dy = (pose.mouseY - (g.y + bob + g.height * 0.975)) * reach;
-          const shoulder = g.height * FOREARM_TOP;
-          const wrist = g.height * 0.882;
-          const pivotX = g.width * 0.30;
-          const depth = wrist - shoulder;
-          // Turn the sleeve toward the mouse before extending it along its length.
-          // Keep the cuff and fingers rigid; both pieces meet on the same rotated seam.
-          const tipX = g.width * 0.277 - pivotX;
-          const tipY = g.height * 0.975 - wrist;
-          const aimX = tipX + dx;
-          const aimY = depth + tipY + dy;
-          const along = Math.sqrt(Math.max(1, aimX * aimX + aimY * aimY - tipX * tipX));
-          const angle = Math.atan2(aimY, aimX) - Math.atan2(along, tipX);
-          const length = Math.max(1, along - tipY);
-          for (const hand of [false, true]) {
-            ctx.save();
-            ctx.translate(pivotX, shoulder);
-            ctx.rotate(angle);
-            if (hand) ctx.translate(0, length - depth);
-            else ctx.scale(1, length / depth);
-            ctx.translate(-pivotX, -shoulder);
-            ctx.beginPath();
-            traceArm(outline);
-            ctx.clip();
-            ctx.beginPath();
-            ctx.rect(0, hand ? wrist : shoulder, g.width, hand ? g.height-wrist : wrist-shoulder+0.2);
-            ctx.clip();
-            ctx.drawImage(idle, 0, 0, g.width, g.height);
-            ctx.restore();
+          // Keep the proximal seam fixed. Only the cuff and hand rotate as one piece.
+          ctx.save();
+          ctx.scale(unitX, unitY);
+          const angle = reach * 0.86;
+          const c = Math.cos(angle), s = Math.sin(angle);
+          const tipX = g.width * 0.277 / unitX;
+          const tipY = g.height * 0.975 / unitY;
+          const targetX = tipX + dx / unitX;
+          const targetY = tipY + dy / unitY;
+          const atCuff = (x: number) => ({
+            x: targetX + (x - tipX) * c - (1008 - tipY) * s,
+            y: targetY + (x - tipX) * s + (1008 - tipY) * c,
+          });
+          const left = atCuff(324), right = atCuff(475);
+          ctx.fillStyle = '#ede9ef';
+          ctx.beginPath();
+          ctx.moveTo(333, 982);
+          ctx.bezierCurveTo(329, 993, left.x + 13*s, left.y - 13*c, left.x, left.y);
+          ctx.lineTo(right.x, right.y);
+          ctx.bezierCurveTo(right.x + 13*s, right.y - 13*c, 481, 997, 484, 982);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = '#453c39';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(333, 983);
+          ctx.bezierCurveTo(329, 993, left.x + 13*s, left.y - 13*c, left.x, left.y);
+          ctx.moveTo(484, 983);
+          ctx.bezierCurveTo(481, 997, right.x + 13*s, right.y - 13*c, right.x, right.y);
+          ctx.stroke();
+          ctx.translate(targetX, targetY);
+          ctx.rotate(angle);
+          ctx.translate(-tipX, -tipY);
+          ctx.beginPath();
+          for (const [i, [x, y]] of MOUSE_ARM.entries()) {
+            if (i === 0) ctx.moveTo(x * 1312, y * 1199);
+            else ctx.lineTo(x * 1312, y * 1199);
           }
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(idle, 0, 1007, 1312, 192, 0, 1007, 1312, 192);
+          ctx.restore();
           continue;
         }
         ctx.save();
