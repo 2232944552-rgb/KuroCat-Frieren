@@ -1650,10 +1650,12 @@ export class KuroCatEngine {
     }
     if (this.catBreed === 'frieren') {
       // Slightly off-axis view over a compact mechanical keyboard.
-      this.kbTiltRad = -0.75 * Math.PI / 180;
+      this.kbTiltRad = 1.6 * Math.PI / 180;
+      this.kbCenterY += 5;
+      if (this.mouseVisible && !this.pad.enabled) this.kbCenterX += 9;
       const layout = this.activeKeyLayout;
       const pitch = (this.kbWidth - 14) / layout.totalUnits;
-      this.kbHeight = 6 + layout.totalRows * pitch * 0.75;
+      this.kbHeight = 6 + layout.totalRows * pitch * 0.62;
     }
     if (!this.mouseVisible && !this.tabletActive) {
       this.kbCenterX = this.logicalW * 0.5;
@@ -4345,7 +4347,11 @@ export class KuroCatEngine {
     } else if (this.catBreed === 'frieren') {
       const bookBlocked = this.privacyMode || this.isDragging || peekWanted || peekClamped > 0.01 ||
         this.heldKeys.size > 0 || this.mouseLeftDown || this.mouseRightDown || this.mouseMiddleDown || this.petEnergy > 0.24;
-      this.frieren.update(now, this.lastAmbientAt, bookBlocked);
+      const usingMouse = this.mouseVisible && !this.tabletActive && !this.heldKeys.size &&
+        !this.privacyMode && (this.mouseLeftDown || this.mouseRightDown || now - this.lastMouseMoveAt < 650);
+      this.frieren.updatePointerPose(dt, usingMouse);
+      this.frieren.updatePetSound(this.petEnergy, this.privacyMode);
+      this.frieren.update(now, this.lastAmbientAt, bookBlocked || usingMouse);
     } else {
       // Plan A Gamepad 3-limb coordination: route signature 2D cat tail onto 3rd+ simultaneous control!
       if (this.gamepadActive && !this.privacyMode && !this.asleep && this.peekAmount < 0.22) {
@@ -4976,6 +4982,10 @@ export class KuroCatEngine {
         bodyBob: this.bodyBob,
         leftHeld: false,
         rightHeld: false,
+        gazeX: this.eyeLookX,
+        gazeY: this.eyeLookY,
+        mouseX: layout.mouseBtnX,
+        mouseY: layout.mouseBtnY,
       };
       if (isFrieren) {
         for (const { side } of this.heldKeys.values()) {

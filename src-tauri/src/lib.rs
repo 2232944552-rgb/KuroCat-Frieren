@@ -5794,17 +5794,17 @@ fn is_over_desk(rx: f64, ry: f64, layout: &str) -> bool {
 pub(crate) fn frieren_input_ovals(layout: &str, trackpad: bool) -> [[f64; 4]; 2] {
     // Approximate the front-end hit zones in frierenRenderer.ts and its keyboard-relative stage.
     let (keyboard_x, keyboard_y, keyboard_w, keyboard_h): (f64, f64, f64, f64) = match layout {
-        "108" => (290.0, 356.0, 398.0, 96.0),
-        "98" => (254.0, 355.0, 342.0, 96.0),
-        "macbook" => (214.0, 353.0, 266.0, 88.0),
-        _ => (214.0, 353.0, 266.0, 74.0),
+        "108" => (290.0, 361.0, 398.0, 71.6),
+        "98" => (254.0, 360.0, 342.0, 71.2),
+        "macbook" => (214.0, 358.0, 266.0, 68.5),
+        _ => (214.0, 358.0, 266.0, 54.8),
     };
     let (stage_w, stage_h) = base_dimensions(layout);
     let width = (keyboard_w * 0.99).min(280.0);
     let height = width * 1199.0 / 1312.0;
-    let trackpad_offset = if trackpad { 24.0 } else { 0.0 };
+    let trackpad_offset = if trackpad { 24.0 } else { 9.0 };
     let left = keyboard_x + trackpad_offset - width / 2.0;
-    let top = keyboard_y - keyboard_h * 0.19 - height;
+    let top = keyboard_y - keyboard_h * 0.31 - height;
     let oval = |x: f64, y: f64, rx: f64, ry: f64| {
         [
             (left + width * x) / stage_w,

@@ -1,4 +1,5 @@
 import idleUrl from './assets/frieren/idle.webp';
+import { catAudio } from './audio';
 import blinkUrl from './assets/frieren/blink.webp';
 import smileUrl from './assets/frieren/smile.webp';
 import bookClosedUrl from './assets/frieren/book-closed.webp';
@@ -21,6 +22,10 @@ interface FrierenPose {
   bodyBob: number;
   leftHeld: boolean;
   rightHeld: boolean;
+  gazeX: number;
+  gazeY: number;
+  mouseX: number;
+  mouseY: number;
 }
 
 const FOREARMS = {
@@ -69,6 +74,20 @@ export class FrierenRenderer {
   private bookSprites: Record<BookFrame, HTMLImageElement> | null = null;
   private pressedSleeves = new Map<Side, HTMLCanvasElement>();
   private pressedAt: Record<Side, number> = { left: -Infinity, right: -Infinity };
+  private reach = 0;
+  private petSoundPlayed = false;
+
+  public updatePointerPose(dt: number, holdingMouse: boolean): void {
+    this.reach += ((holdingMouse ? 1 : 0) - this.reach) * (1 - Math.exp(-12 * dt));
+  }
+
+  public updatePetSound(energy: number, privacy: boolean): void {
+    if (privacy || energy < 0.15) this.petSoundPlayed = false;
+    else if (energy > 0.30 && !this.petSoundPlayed) {
+      catAudio.playAgentNotice('done');
+      this.petSoundPlayed = true;
+    }
+  }
   private nextBlinkAt = 0;
   private blinkUntil = 0;
   private nextBookAt = 0;
@@ -95,6 +114,8 @@ export class FrierenRenderer {
   }
 
   public resetHands(): void {
+    this.reach = 0;
+    this.petSoundPlayed = false;
     this.pressedAt.left = -Infinity;
     this.pressedAt.right = -Infinity;
   }
@@ -158,7 +179,7 @@ export class FrierenRenderer {
     const width = Math.min(280, layout.kbWidth * 0.99);
     const height = width * aspect;
     const centerX = layout.kbCenterX;
-    const bottom = layout.kbCenterY - layout.kbHeight * 0.19;
+    const bottom = layout.kbCenterY - layout.kbHeight * 0.31;
     return { x: centerX - width / 2, y: bottom - height, width, height };
   }
 
@@ -241,6 +262,20 @@ export class FrierenRenderer {
 
     ctx.save();
     ctx.translate(g.x, g.y + bob);
+    // Pivot at the resting hands so the head leans with the cursor while typing stays registered.
+    const lookX = pose.privacy || book ? 0 : pose.gazeX;
+    const lookY = pose.privacy || book ? 0 : pose.gazeY;
+    ctx.translate(g.width / 2, g.height);
+    ctx.rotate(lookX * 0.054);
+    ctx.scale(1, 1 - lookY * 0.025);
+    ctx.translate(-g.width / 2, -g.height);
+    const reach = pose.privacy || pose.leftHeld || book ? 0 : this.reach;
+    const reaching = reach > 0.01;
+    const traceArm = (outline: number[][]) => {
+      ctx.moveTo(outline[0][0] * g.width, outline[0][1] * g.height);
+      for (const [x, y] of outline.slice(1)) ctx.lineTo(x * g.width, y * g.height);
+      ctx.closePath();
+    };
     if (layer === 'body') {
       if (book) {
         // The idle head carries the same blink and breathing through all book poses.
@@ -255,9 +290,10 @@ export class FrierenRenderer {
         ctx.save();
         ctx.beginPath();
         ctx.rect(0, 0, g.width, g.height);
+        if (reaching) traceArm(FOREARMS.left.outline);
         const seamOverlap = Math.ceil(1 / Math.min(unitX, unitY));
         for (const { start, end, pressed } of sleeves) {
-          if (pressed) {
+          if (pressed && !(reaching && start === sleeves[0].start)) {
             const top = (sourceTop + seamOverlap) * unitY;
             ctx.rect((start + seamOverlap) * unitX, top, (end - start - 2 * seamOverlap) * unitX, g.height - top);
           }
@@ -266,7 +302,7 @@ export class FrierenRenderer {
         ctx.drawImage(idle, 0, 0, g.width, g.height);
         ctx.restore();
         for (const { start, pressed } of sleeves) {
-          if (pressed) drawPressed(pressed, start);
+          if (pressed && !(reaching && start === sleeves[0].start)) drawPressed(pressed, start);
         }
       }
 
@@ -282,6 +318,40 @@ export class FrierenRenderer {
     } else {
       // Follow the sleeve seams so the cloth in the center stays behind the keyboard.
       for (const { start, end, pressed, outline } of sleeves) {
+        if (reaching && outline === FOREARMS.left.outline) {
+          const dx = (pose.mouseX - (g.x + g.width * 0.277)) * reach;
+          const dy = (pose.mouseY - (g.y + bob + g.height * 0.975)) * reach;
+          const shoulder = g.height * FOREARM_TOP;
+          const wrist = g.height * 0.882;
+          const pivotX = g.width * 0.30;
+          const depth = wrist - shoulder;
+          // Turn the sleeve toward the mouse before extending it along its length.
+          // Keep the cuff and fingers rigid; both pieces meet on the same rotated seam.
+          const tipX = g.width * 0.277 - pivotX;
+          const tipY = g.height * 0.975 - wrist;
+          const aimX = tipX + dx;
+          const aimY = depth + tipY + dy;
+          const along = Math.sqrt(Math.max(1, aimX * aimX + aimY * aimY - tipX * tipX));
+          const angle = Math.atan2(aimY, aimX) - Math.atan2(along, tipX);
+          const length = Math.max(1, along - tipY);
+          for (const hand of [false, true]) {
+            ctx.save();
+            ctx.translate(pivotX, shoulder);
+            ctx.rotate(angle);
+            if (hand) ctx.translate(0, length - depth);
+            else ctx.scale(1, length / depth);
+            ctx.translate(-pivotX, -shoulder);
+            ctx.beginPath();
+            traceArm(outline);
+            ctx.clip();
+            ctx.beginPath();
+            ctx.rect(0, hand ? wrist : shoulder, g.width, hand ? g.height-wrist : wrist-shoulder+0.2);
+            ctx.clip();
+            ctx.drawImage(idle, 0, 0, g.width, g.height);
+            ctx.restore();
+          }
+          continue;
+        }
         ctx.save();
         ctx.beginPath();
         ctx.moveTo(outline[0][0] * g.width, outline[0][1] * g.height);
